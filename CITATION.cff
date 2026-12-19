@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "Spectral rigidity and joint measurability of k-fold unbiased measurements"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GhoulRabbit/unbiased-measurement-spectra"
+url: "https://ghoulrabbit.github.io/unbiased-measurement-spectra/"
+preferred-citation:
+  type: report
+  title: "Spectral rigidity and joint measurability of k-fold unbiased measurements"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0"

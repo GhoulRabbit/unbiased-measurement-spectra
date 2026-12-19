@@ -1,0 +1,714 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\mx}{\lambda_{\max}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\aaout}{\mathbf a}
+\newcommand{\ww}{\mathbf w}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\vis}{\mathbf u}
+\newcommand{\qv}{\mathbf q}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ff}[2]{(#1)_{\underline{#2}}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\nor}[1]{\left\|#1\right\|_2}
+\hypersetup{pdftitle={Spectral rigidity and joint measurability of k-fold unbiased measurements},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Spectral rigidity and joint measurability\\of {\itshape k}-fold unbiased measurements\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that the algebraic and spectral definitions of $k$-fold unbiased
+measurements agree for every number of settings, outcome count and rank.
+This resolves a question of Designolle and Farkas. The even trace moments
+of orders $2,4,\ldots,2k$, averaged over the outcome strings, already
+characterize these measurements. For projective measurements, at the first order of failure the excess is a sum of squared compression errors.
+In the other direction the cyclic identities force a multiaffine formula
+for a matrix resolvent. It gives the conditional averages of all spectral
+projections and the entire region of compatible noise levels, with a
+separate visibility for each setting. Every supporting value is the largest
+zero of an explicit polynomial.
+
+\section{What a selected sum determines}
+
+Choose one outcome from each of four projective quantum measurements
+and add the four projections. Suppose we know the eigenvalues of every
+such sum. An overlap such as $P_1P_2P_3P_4P_1$ acts on the range of
+the first outcome. Even its Hermitian part can have many independent
+entries. Why should the eigenvalues of the sums prescribe a matrix
+identity on that range?
+
+The eigenvectors are dispensable. In fact a few scalar averages suffice. The first place where a new
+four-setting identity can fail, once every triple passes its test, is
+the eighth average trace moment. The discrepancy there is exactly four
+times the mean squared error of a compressed cubic polynomial, in the
+normalization below. The same relation holds at every order. It comes
+from adding one setting at a time and retaining the variance lost in
+a scalar replacement of a log determinant.
+
+Write $[m]=\{1,\ldots,m\}$. On a complex Hilbert space of dimension
+$d>0$ let $P_{a|i}\geq0$ and $\sum_{a=1}^n P_{a|i}=I$ for
+$i\in[k]$, with $n,k\geq2$. These are positive operator valued
+measurements. They are projective if all their effects are projections.
+Throughout, the labels $a_i$ are independent and uniform in $[n]$.
+This averaging convention concerns the choice of a string of labels,
+irrespective of the state to be measured. Abbreviate $P_i=P_{a_i|i}$
+and put
+\[
+ S(\ww)=\sum_{i=1}^k w_i P_i,\qquad S=S(\mathbf 1),\qquad
+ W_L=\sum_{\sigma}\ P_{\sigma(1)}\cdots P_{\sigma(|L|)} ,
+\]
+where $\sigma$ ranges over all orderings of $L\subseteq[k]$ and
+$W_\varnothing=I$. Set
+\[
+ \mu_{j,n}(u)=\left(1-\frac1n\frac{d}{du}\right)^j u^n,\qquad
+ p_{\ww}(u)=\prod_{i=1}^k\left(1-\frac{w_i}{n}\frac{d}{du}\right)u^n.
+\]
+For a monic polynomial $p$ write $s_m(p)$ for the sum of the $m$th
+powers of its roots, counted with multiplicity.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] For every outcome string and $i\in[k]$,
+\begin{equation}\label{cyclic}
+  P_i W_{[k]\setminus\{i\}} P_i
+      =\frac{(k-1)!}{n^{k-1}}P_i .
+\end{equation}
+\item[(ii)] The measurements are projective of common outcome rank
+$r=d/n$, and every string satisfies
+$\det(u I-S)=\mu_{k,n}(u)^r$.
+\item[(iii)] The following $k$ scalar equalities hold:
+\begin{equation}\label{mom}
+  \frac nd\,\E\Tr S^{2h}=s_{2h}(\mu_{k,n})
+                 \quad (1\leq h\leq k).
+\end{equation}
+\end{enumerate}
+Under these conditions, for every string and every real $\ww$,
+\begin{equation}\label{weighted}
+ \det(uI-S(\ww))=p_{\ww}(u)^r.
+\end{equation}
+\end{theorem}
+
+Conditions (i) and (ii) are respectively the algebraic and spectral
+definitions of a $k$-fold unbiased tuple ($k$-UM) in
+\cite[Definitions 1 and 2]{DF}. We use the term unbiased below in this
+sense. The scalar test allows zero effects and does not assume a rank
+or divisibility condition. The trace in \eqref{mom} is unnormalized.
+The multiplier $n/d$ reduces a spectrum of multiplicity $r$ to a list
+of $n$ numbers.
+
+For an application, a parent measurement is a family
+$G_{\aaout}\geq0$ with $\sum_{\aaout}G_{\aaout}=I$. Its $i$th marginal
+has effects $G_{a|i}=\sum_{\aaout:\,a_i=a}G_{\aaout}$. The inequality
+$G_{a|i}\geq u_iP_{a|i}$ permits arbitrary noise of weight $1-u_i$,
+since the positive differences sum to $(1-u_i)I$. Uniform noise of
+weight $1-v_i$ gives the more specific marginal
+$v_iP_{a|i}+(1-v_i)I/n$. Its coefficient on the selected range is
+$u_i=v_i+(1-v_i)/n$.
+
+\begin{theorem}\label{joint}
+For an unbiased tuple let $\lambda(\ww)$ be the largest zero of
+$p_{\ww}$ for $\ww\geq0$. For $\vis\in[1/n,1]^k$ the following conditions
+are equivalent.
+\begin{enumerate}
+\item[(a)] Some parent satisfies $G_{a|i}\geq u_iP_{a|i}$ for every $a,i$.
+\item[(b)] Some parent has the exact marginals
+\begin{equation}\label{exact}
+ G_{a|i}=u_iP_{a|i}+\frac{1-u_i}{n-1}(I-P_{a|i}).
+\end{equation}
+\item[(c)] For every $\ww\geq0$, one has
+$\ww\cdot\vis\leq \lambda(\ww)$.
+\end{enumerate}
+For $\ww\ne0$ the boundary value $\vis=\nabla\lambda(\ww)$ is realized
+by the top spectral projections of the selected weighted sums, each
+divided by $n^{k-1}$.
+\end{theorem}
+
+The equal-weight instance proves the conditional projection identity
+asked for in \cite[Eq.~(17)]{DF} in full generality. It gives
+$\lambda(\mathbf 1)/k$ for the common visibility with arbitrary noise,
+and $(n\lambda(\mathbf 1)/k-1)/(n-1)$ with uniform noise.
+
+\paragraph{Relation to earlier results.}
+Farkas introduced the higher unbiasedness condition for bases
+\cite{F}. For higher-rank pairs see \cite{FKN}. Designolle and Farkas
+proved the equivalence for rank one, two outcomes, and at most three
+settings \cite[Theorem 3]{DF}. Their Theorem 8 reduces a sharp
+compatibility bound to a conditional average of top projections.
+Appendix E verifies the needed moment reductions in low degrees.
+We answer both structural questions raised in their Section VI.
+The two directions use different features of the selected sum.
+A rank update produces a multiaffine numerator for the resolvent in
+Section~\ref{res}. A positive first error in a trace expansion recovers
+the operator identities in Section~\ref{error}. Section~\ref{noise}
+then treats unequal noise levels. For the robustness framework,
+spectral constructions and the two-basis boundary see
+\cite{DFK,DSFB,CCT}.
+
+The universal optimization over \emph{all} tuples poses another
+question. For example, a four-setting lower bound for the largest
+selected-sum norm is recorded in \cite{Dug}, and Ganz
+\cite{Ganz} treats the universal compatibility problem for three
+four-outcome measurements. Our characterizations apply to a given tuple.
+They leave open both the general universal optimization and the existence
+of unbiased tuples with $k>3$ and $n>2$.
+
+\section{A multiaffine resolvent}\label{res}
+
+Assume \eqref{cyclic}. Average over the labels outside $L\cup\{i\}$
+for any $L\subseteq[k]\setminus\{i\}$. Each averaged factor becomes
+$I/n$, and each ordering of the remaining factors occurs
+$(k-1)!/|L|!$ times. Hence
+\begin{equation}\label{sub}
+ P_i W_L P_i=\frac{|L|!}{n^{|L|}}P_i.
+\end{equation}
+The empty set gives $P_i^2=P_i$. Projections that sum to the identity
+are mutually orthogonal, as follows by compressing the sum to the
+range of each one. For distinct settings $i,j$ the singleton case gives
+$\Tr(P_iP_j)=\Tr(P_i)/n=\Tr(P_j)/n$. Comparing through a second setting
+also equates ranks within a setting. Thus all ranks equal $r=d/n$.
+These are the hereditary and rank observations of \cite{DF}.
+
+For a set $B$ of settings let $z_L=\prod_{i\in L}z_i$ and write
+$\ff{b}{m}=b(b-1)\cdots(b-m+1)$, with empty product one. Define
+\begin{align*}
+ D_B&=\sum_{L\subseteq B}(-1)^{|L|}\frac{\ff{n}{|L|}}{n^{|L|}}z_L,
+ &
+ D_B^-&=\sum_{L\subseteq B}(-1)^{|L|}\frac{\ff{n-1}{|L|}}{n^{|L|}}z_L,
+ \\
+ R_B&=\left(I-\sum_{i\in B}z_iP_i\right)^{-1}.
+\end{align*}
+All identities involving inverses may first be read near $\zz=0$.
+For $i\notin B$,
+\begin{equation}\label{recD}
+ D_{B\cup\{i\}}=D_B-z_iD_B^- .
+\end{equation}
+
+At two settings, $D_{\{1,2\}}=1-z_1-z_2+(1-1/n)z_1z_2$.
+The power series for $R_{\{1,2\}}$ includes alternating products of
+arbitrarily large length. Yet $D_{\{1,2\}}R_{\{1,2\}}$ has degree
+at most one in each variable. At three settings the cyclic identity
+only gives the sum of the two orders $P_2P_3$ and $P_3P_2$ compressed
+to the first range. To exploit this limited information we must remove
+the repeated factors \emph{before} comparing coefficients.
+
+\begin{lemma}\label{pencil}
+Write $P_i=V_iV_i^*$ with $V_i$ an isometry from the outcome space
+onto the selected range. For every $B$ the matrix $D_B R_B$ is
+multiaffine, and
+\begin{equation}\label{compress}
+ D_B V_i^*R_B V_i=D_B^- I_r \qquad (i\notin B).
+\end{equation}
+Moreover $\det(R_B^{-1})=D_B^r$.
+\end{lemma}
+
+\begin{proof}
+All three assertions hold for the empty set. Suppose they hold on all
+smaller sets. For any $y\in B$ put $T=B\setminus\{y\}$. The inverse
+update gives
+\[
+ R_B=R_T+z_yR_TV_y(I_r-z_yV_y^*R_TV_y)^{-1}V_y^*R_T.
+\]
+By \eqref{compress} on $T$, the middle inverse is $(D_T/D_B)I_r$.
+Consequently
+\[
+ D_B R_B=(D_T-z_yD_T^-)R_T+z_yD_T R_TP_yR_T .
+\]
+The right hand side is affine in $z_y$. The argument applies separately
+to each variable. The Taylor series thus contains only squarefree
+monomials, even if $|B|>n$. The corresponding determinant update gives
+\[
+ \det(R_B^{-1})=\det(R_T^{-1})\det(I_r-z_yV_y^*R_TV_y)=D_B^r.
+\]
+
+It remains to compress the numerator to an outside range. The
+coefficient of $z_L$ in $R_B$ is $W_L$. For $i\notin B$, equation
+\eqref{sub} makes its compression $|L|! I_r/n^{|L|}$. After multiplication
+by $D_B$ the coefficient of $z_L$, with $\ell=|L|$, becomes
+\[
+ \frac{I_r}{n^\ell}\sum_{a=0}^{\ell}
+   \binom{\ell}{a}(-1)^a\ff{n}{a}(\ell-a)!
+  =\frac{(-1)^\ell\ff{n-1}{\ell}}{n^\ell}I_r .
+\]
+Indeed, after division by $\ell!$ the scalar sum is the coefficient
+of $x^\ell$ in $(1-x)^n/(1-x)$. Multiaffinity exhausts the coefficients,
+proving \eqref{compress} and completing the induction.
+\end{proof}
+
+With $z_i=w_i/u$, expansion of the differential operators gives
+$u^nD_{[k]}(\ww/u)=p_{\ww}(u)$. The determinant identity now proves
+\eqref{weighted}, hence (i) implies (ii) in Theorem~\ref{main}.
+Clearly (ii) implies (iii).
+
+\begin{corollary}\label{cond}
+For a tuple satisfying \eqref{cyclic}, let $f$ be any function on
+the common spectrum of $S(\ww)$ at fixed real weights. Then
+\[
+ \E f(S(\ww))\in\mathbb C I,\qquad
+ \E[f(S(\ww))\mid a_i=a]\in\operatorname{span}\{I,P_{a|i}\}.
+\]
+The coefficients are the same for all labels $a$ of the given setting.
+\end{corollary}
+\begin{proof}
+Every squarefree coefficient of $D_{[k]}R_{[k]}$ is a fixed linear
+combination of products with distinct settings. Upon averaging a product,
+each unrevealed factor is replaced by $I/n$. For the conditional average
+this leaves at most one specified projection. The denominator is
+independent of the string. Substitute $z_i=tw_i$ and compare powers of
+$t$ to obtain the claim for all powers of $S(\ww)$. Polynomial
+interpolation on the distinct eigenvalues proves the assertion.
+\end{proof}
+
+The last argument also permits several revealed labels. The conditional
+operator then belongs to the span of $W_L$ for subsets of the revealed
+settings, as each ordering of the surviving labels has the same number
+of extensions. This reduction has no degree restriction.
+
+\section{The first missed moment}\label{error}
+
+We now assume only that the measurements are projective. The ranks
+may vary and may be zero. For a family $J$ of settings put
+$S_J=\sum_{i\in J}P_i$ and
+\[
+ M_m(J)=\frac nd\,\E\Tr S_J^m,\qquad
+ e_m(J)=M_m(J)-s_m(\mu_{|J|,n}).
+\]
+Choose an order of the settings. When $x\notin J$ is added, take $V_x$
+to be an isometry onto the selected range, now with domain of dimension
+$\Tr P_x$. A zero range contributes zero to every trace. For matrices
+on these spaces use the tracial average
+\[
+ \av{X}=\frac nd\,\E\Tr X,\qquad \nor{X}^2=\av{X^*X}.
+\]
+In particular $\av{I}=1$ since $\E\Tr P_x=d/n$. Expectations include
+the label of $x$.
+
+\subsection{Adding one measurement}
+
+Use power series near $t=0$ and let
+\[
+ F_J=-\frac nd\,\E\log\det(I-t S_J),\quad
+ d_j(t)=t^n\mu_{j,n}(1/t),\quad f_j=-\log d_j,\qquad j=|J|.
+\]
+Thus $[t^m](F_J-f_j)=e_m(J)/m$ for $m\geq1$. Define
+\[
+ \TT(g)=g-\log\left(1-t-\frac{t^2}{n}g'\right).
+\]
+The identity $d_{j+1}=(1-t)d_j+(t^2/n)d_j'$ gives
+$f_{j+1}=\TT(f_j)$.
+
+The corresponding matrix calculation has one extra term. Let
+\[
+ C=V_x^*(I-tS_J)^{-1}V_x,\qquad b=\av C=1+\frac tn F_J',
+ \qquad B=C-bI .
+\]
+To see the middle equality, average $P_x$ first. This gives
+$\av C=d^{-1}\E\Tr(I-tS_J)^{-1}$. Differentiation of $F_J$ gives
+the formula for $b$. The determinant lemma and additivity of the
+logarithm on scalar determinants now yield
+\begin{align}
+ F_{J\cup\{x\}}&=\TT(F_J)+\delta_{J,x},\label{plus}\\
+ \delta_{J,x}
+ &=\av{-\log(I-tC)}+\log(1-tb)
+   =\sum_{q\geq2}\frac1q
+     \left(\frac{t}{1-tb}\right)^q\av{B^q}. \label{series}
+\end{align}
+Indeed one factors out $1-tb$ from $I-tC$ and uses $\av B=0$.
+All matrix coefficients of $B$ are Hermitian and $B(0)=0$.
+If $B=t^a H+O(t^{a+1})$ with a nonzero leading coefficient, then
+\begin{equation}\label{leading}
+ \delta_{J,x}=\tfrac12 t^{2a+2}\nor H^2+O(t^{2a+3}).
+\end{equation}
+A nonzero error on a single outcome string suffices for strict
+positivity of this first coefficient. No sign claim about the higher
+coefficients is needed.
+
+There is also no loss in carrying the first error to later settings.
+If $g-\tilde g=O(t^s)$, $s\geq1$, then
+\begin{equation}\label{order}
+ \TT(g)-\TT(\tilde g)=g-\tilde g+O(t^{s+1}),
+\end{equation}
+since differentiation in the logarithm is accompanied by $t^2$.
+
+\subsection{An exact identity for the defect}
+
+For $x\in U$ define
+\[
+ H_{U,x}=V_x^* W_{U\setminus\{x\}} V_x
+             -\frac{(|U|-1)!}{n^{|U|-1}}I.
+\]
+An order on $[k]$ specifies a last element $x(U)$ for each nonempty
+$U$. The norm of $H_{U,x}$ uses the labels of $U$, with $x$ the
+distinguished setting.
+
+\begin{proposition}\label{defect}
+Let $2\leq h\leq k$. Suppose \eqref{sub} holds whenever $|L|+1<h$.
+Then $e_m([k])=0$ for $1\leq m<2h$ and, for any order,
+\begin{equation}\label{deceq}
+ e_{2h}([k])=h\sum_{\substack{U\subseteq[k]\\ |U|=h}}
+                     \nor{H_{U,x(U)}}^2 .
+\end{equation}
+In particular the right side can be averaged over orders, giving
+$\sum_{|U|=h}\sum_{x\in U}\nor{H_{U,x}}^2$.
+\end{proposition}
+
+\begin{proof}
+At an addition $(J,x)$ expand $V_x^*S_J^aV_x$ by the exact support $L$
+of a word, meaning the set of all settings occurring in it. The term
+with this support is
+\begin{equation}\label{exclusion}
+ \sum_{T\subseteq L}(-1)^{|L|-|T|} V_x^* S_T^a V_x.
+\end{equation}
+Each word is counted once if it uses all of $L$, and zero times
+otherwise. For $|L|\leq h-2$, every summand in \eqref{exclusion} is
+a scalar times the identity with the scalar independent of all labels.
+For $T\ne\varnothing$ this follows from Lemma~\ref{pencil} on the
+smaller tuple $T\cup\{x\}$, by setting every variable for $T$ equal
+to $t$. For $T=\varnothing$ it follows directly.
+
+Thus $B$ has zero coefficients below degree $h-1$. At degree $h-1$
+the only other terms use $h-1$ distinct settings. Their centered sum is
+\begin{equation}\label{orth}
+ [t^{h-1}]B=\sum_{\substack{L\subseteq J\\ |L|=h-1}}H_{L\cup\{x\},x}.
+\end{equation}
+Indeed, averaging each product of distinct factors replaces it by
+$n^{1-h}I$. More strongly, averaging over any single label of $L$
+annihilates its centered summand. Removing that label leaves
+$(h-1)W_{L\setminus\{i\}}/n$, whose compression has the required
+constant value by \eqref{sub}. This remains valid at $h=2$ by
+projectivity. For two different sets $L$ of the same size, average
+first over a label present in just one of them. Their summands in
+\eqref{orth} are therefore orthogonal for the averaged trace inner
+product.
+
+It follows from \eqref{series} that the coefficient of degree $2h$
+in the added error is one half the sum of the squared norms in
+\eqref{orth}, with every lower coefficient zero. Iterate \eqref{plus}
+from $F_\varnothing=f_0=0$. By \eqref{order} each such coefficient is
+preserved, and each $U$ enters once, at its last setting.
+Multiplying by $2h$ gives \eqref{deceq}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Start with arbitrary positive effects satisfying (iii). In the second
+moment the terms involving two different settings depend only on their
+averages. The target second power sum is $k+k(k-1)/n$ by the first
+two elementary symmetric coefficients. Consequently
+\[
+ s_2(\mu_{k,n})-\frac nd\E\Tr S^2
+   =\frac1d\sum_{i,a}\Tr(P_{a|i}-P_{a|i}^2).
+\]
+All summands are nonnegative since $0\leq P_{a|i}\leq I$. Equality
+forces every effect to be a projection. Apply Proposition~\ref{defect}
+successively for $h=2,\ldots,k$. The averaged formula forces every
+$H_{U,x}$ to vanish for every string. Conjugation by $V_x$ gives
+\eqref{sub}, ending with \eqref{cyclic}.
+\end{proof}
+
+\subsection{Approximate moment data}
+
+There is a dimension-independent, though generally nonsharp, estimate
+when no exact lower-order relations are available.
+
+\begin{proposition}\label{stab}
+For projective measurements let
+$\varepsilon=\max_{2\leq h\leq k}|e_{2h}([k])|\leq1$.
+For $2\leq h\leq k$ and $|U|=h$,
+\[
+ \max_{x\in U}\nor{H_{U,x}}\leq C_k\,\varepsilon^{\,1/2^{h-1}}.
+\]
+Here $C_k$ is independent of $n$, $d$ and the ranks. The estimate
+controls the identities in averaged squared norm. It makes no claim
+about distance to a tuple of exact solutions.
+\end{proposition}
+
+\begin{proof}
+Fix an order and index each addition by $j=|J|$. Write $B_{j,a}=[t^a]B$
+and $L_p=\max_{j,\,1\leq a\leq p}\nor{B_{j,a}}$, with $L_0=0$.
+We show that for $1\leq p\leq k-1$,
+\begin{equation}\label{approx}
+ \left|\frac{e_{2p+2}([k])}{2p+2}
+       -\frac12\sum_j\nor{B_{j,p}}^2\right|\leq C_k L_{p-1}.
+\end{equation}
+
+Every coefficient of $C$ through degree $2k$ has operator norm at
+most $\max(1,k^{2k})$, as $0\leq S_J\leq k I$. This bounds the scalar
+coefficients of $b$ and the operator coefficients of $B$ in terms of
+$k$. In \eqref{series} every term through degree $2p+2$ contains a
+factor $B_{j,a}$ with $a<p$, except the displayed quadratic contribution
+at degree $2p+2$. The trace of a product with such a factor is
+$O_k(L_{p-1})$ by Cauchy--Schwarz and $\av I=1$. Only a bounded
+number of terms occur at these degrees.
+
+For clarity, the effect of the scalar recursion on these bounds can be
+read off from
+\[
+ \TT(F_J)-\TT(f_j)
+ = E_J-\log\left(1-\frac{t^2 E_J'}{n(1-t-t^2 f_j'/n)}\right),
+ \qquad E_J=F_J-f_j.
+\]
+The coefficients of $f_j$ through any fixed degree are bounded in terms
+of $k$ at the degrees used here, since the coefficients of $d_j$ are
+bounded by $\binom{j}{a}$ in degree $a$. Those of $F_J$ are also
+bounded, using $S_J^a\leq k^{a-1} S_J$ and
+$(n/d)\E\Tr S_J=j$. In the logarithm each contribution of degree $m$
+contains an error coefficient of degree at most $m-1$. Induction over
+the additions gives errors $O_k(L_{p-1})$ below degree $2p+2$ and
+proves \eqref{approx} at that degree.
+
+It follows that $L_p\leq C_k\varepsilon^{1/2^p}$ by induction, uniformly
+in the order. For $L=U\setminus\{x\}$ use \eqref{exclusion} at degree
+$h-1$. This selects exactly $V_x^*W_LV_x$. Centering the sum subtracts
+$(h-1)! I/n^{h-1}$. Each centered term is some $B_{j,h-1}$ for the
+order that starts with $T$ followed by $x$. The triangle inequality
+over the $2^{h-1}$ subsets completes the proof.
+\end{proof}
+
+\section{The compatibility region}\label{noise}
+
+\subsection{The boundary measurements}
+
+Assume the equivalent conditions of Theorem~\ref{main}. Fix
+$0\ne\ww\geq0$. The largest zero $\lambda(\ww)$ of $p_{\ww}$ is
+positive and simple. Indeed, apply the factors of its defining
+differential operator one at a time. If $p$ has only real nonnegative
+zeros and $c>0$, away from these zeros the equation for $p-cp'$ reads
+\[
+ \sum_{\rho}\frac{1}{u-\rho}=\frac1c
+\]
+with multiplicities in the sum. The left side decreases strictly between
+consecutive distinct poles and above the last pole. There is one simple
+solution in each such interval and one above the largest pole. A root of
+multiplicity $m$ persists with multiplicity $m-1$, accounting for the
+whole degree. Zero weights leave the polynomial unchanged. This also
+gives a smooth root near any such $\ww$, including the faces of the
+nonnegative orthant.
+
+Let $\Pi_{\aaout}$ denote the top projection of $S(\ww)$ for the
+string $\aaout$. Equation~\eqref{weighted} gives rank $r$ for this
+projection. Corollary~\ref{cond} now implies
+\begin{align}
+ \E\Pi_{\aaout}&=I/n,\nonumber\\
+ \E[\Pi_{\aaout}\mid a_i=a]
+  &=q_iP_{a|i}+\frac{1-q_i}{n-1}(I-P_{a|i}).\label{q}
+\end{align}
+The trace fixes the second coefficient in terms of the first.
+We next identify the first one.
+
+\begin{lemma}\label{gradient}
+For every string and every setting $i$,
+\[
+ \partial_i\lambda(\ww)=\frac1r\Tr(P_i\Pi_{\aaout})=q_i,
+ \qquad 1/n\leq q_i\leq1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The top eigenspace stays isolated locally, of constant multiplicity $r$,
+by \eqref{weighted} and simplicity of the scalar root. Its projection
+is differentiable, for instance by integration of the resolvent around
+a small circle. Differentiate
+$\Tr(S(\ww)\Pi_{\aaout})=r\lambda(\ww)$. The derivative of a projection
+is off diagonal for the splitting into its range and kernel, as follows
+by differentiating $\Pi^2=\Pi$. Since $S(\ww)$ is block diagonal for
+this splitting, $\Tr(S(\ww)\partial_i\Pi_{\aaout})=0$. This gives
+the first equality. Average conditionally and use \eqref{q} to obtain
+the second.
+
+For $w_i=0$ the top projection is independent of $a_i$, so $q_i=1/n$.
+Holding the other coordinates fixed, the largest eigenvalue of an
+affine Hermitian pencil is convex. Its derivative is nondecreasing.
+If all other weights vanish, $\lambda=w_i$ for $w_i>0$. This proves
+the lower bound in all cases. The upper bound follows from $P_i\leq I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Take $G_{\aaout}=\Pi_{\aaout}/n^{k-1}$. The first line of \eqref{q}
+normalizes the parent and the second gives exactly \eqref{exact} with
+$\vis=\qv$. Moreover
+\[
+ \ww\cdot\qv=\frac1r\Tr(S(\ww)\Pi_{\aaout})=\lambda(\ww).
+\]
+Thus this parent attains the proposed supporting value.
+
+Condition (b) implies (a). For (a) implies (c), multiply the marginal
+inequalities by the corresponding projections under the trace, sum
+over outcomes, and insert the weights. This gives
+\[
+ d\sum_i w_i u_i
+ \leq \sum_{i,a}w_i\Tr(P_{a|i}G_{a|i})
+ =\sum_{\aaout}\Tr(S(\ww)G_{\aaout})\leq d\lambda(\ww).
+\]
+The last step uses positivity and $\sum_{\aaout}G_{\aaout}=I$.
+
+Let $K$ be the set of vectors satisfying (b) in the given box. It
+is compact and convex, by the finite-dimensional parent constraints.
+A coordinate can be reduced towards $1/n$ by replacing the corresponding
+reported label by an independent uniform one with suitable probability.
+This stochastic operation leaves the other marginals unchanged.
+Thus $K$ is downward closed inside the box. The closed convex set
+$K-\mathbb R_+^k$ intersects the box in $K$. A strictly separating
+linear functional for a point outside this larger set has a nonnegative
+normal when written as an upper bound, since the set is unbounded
+downwards. Its supremum is exactly $\lambda(\ww)$ by the two calculations
+above. This proves (c) implies (b).
+\end{proof}
+
+If arbitrary-noise visibilities below $1/n$ are of interest, replace
+each of them by $1/n$ before testing (c). A uniform replacement is
+available on any reported coordinate without affecting the others.
+For equal weights symmetry makes all $q_i$ equal to
+$\lambda(\mathbf1)/k$, proving the equal-noise assertion.
+
+\subsection{Two ways to read the boundary}
+
+For two outcomes the polynomial is
+\[
+ p_{\ww}(u)=u^2-u\sum_iw_i+\tfrac12\sum_{i<j}w_iw_j.
+\]
+Its largest root is $(\|\ww\|_1+\|\ww\|_2)/2$.
+The exact uniform-noise visibilities $v_i=2u_i-1\geq0$ are therefore
+compatible precisely on $\sum_i v_i^2\leq1$, by Cauchy--Schwarz and
+the test $\ww=\mathbf v$. Here the vector norms are Euclidean and
+$\ell^1$ norms as indicated.
+
+For three four-outcome measurements of the type in
+\cite[Eq.~(14)]{DF}, equal weights give the common arbitrary-noise
+visibility $(1+\cos(\pi/9))/3$. Giving the settings weights $2,3,5$
+yields instead
+\[
+ p_{\ww}(u)=u\bigl(u^3-10u^2+\tfrac{93}{4}u-\tfrac{45}{4}\bigr).
+\]
+Write $\lambda$ for its largest zero and $D=3\lambda^2-20\lambda+93/4$.
+The first coordinate of the supporting tuple is
+\[
+ q_1=\frac{\lambda^2-6\lambda+45/8}{D}.
+\]
+The other two follow by interchanging the weights in the derivative
+of $u^3-(\sum w_i)u^2+\tfrac34(\sum_{i<j}w_iw_j)u-\tfrac38w_1w_2w_3$.
+The same parent procedure thus gives a point on the asymmetric
+boundary without optimizing over parent matrices.
+
+\section{Verification on a fourth setting}\label{check}
+
+We give a finite example showing that the eighth moment in
+Theorem~\ref{main} is needed in general for $k=4$. Take the four
+measurements of \cite[Appendix C]{DF}. We detail the computation to
+specify both the normalization and the size of the failure. Work in
+$\mathbb H^4$, represented on $\mathbb C^8$ by sending the quaternion
+units $\mathsf i,\mathsf j,\mathsf k$ to
+$i\sigma_x,-i\sigma_y,i\sigma_z$ in terms of the Pauli matrices.
+A quaternionic line has complex rank two.
+
+Let $P$ be the coordinate measurement. With
+$H=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)^{\otimes2}$,
+take the projections onto the columns of $\operatorname{diag}(E)H/2$
+for each of the three choices
+\[
+ E=(1,1,1,1),\quad (1,\mathsf i,\mathsf j,\mathsf k),\quad
+ (1,\mathsf j,\mathsf k,\mathsf i).
+\]
+Call the resulting measurements $Q,R,T$. Every triple is unbiased.
+For a string of four labels take $X$ to be the selected projection
+of $T$, and put $Y=X W_{\{P,Q,R\}}X-(6/4^3)X$, using the settings as
+indices. Direct computation gives
+\[
+ \frac1{4^4}\sum_{\aaout}\frac12\Tr(Y^2)=\frac3{1024}.
+\]
+Thus the moments up to degree seven agree with the target, while
+$e_8=3/256$ by Proposition~\ref{defect}. This calculation also gives
+an explicit obstruction for the four measurements in their given
+positions.
+
+Here is a way to reproduce the numbers using only integers. In each
+string replace each projection by four times itself, compute the six
+products of length five in the sandwich, and subtract $24$ times the
+scaled outside projection. This is $4^5Y$. The sum of the real parts of the diagonal
+entries of its square, in quaternionic coordinates, is half the complex trace of $(4^5Y)^2$. Of the 256 real traces, 192 equal $1024$ and 64 equal $9216$.
+Their sum divided by $4^{14}$ gives $3/1024$. The accompanying program \texttt{check.py}
+also computes all eight power sums directly and compares them to
+Newton sums. It checks the cyclic identities on the four triples, the
+weighted polynomial identity and the conditional span through degree
+eight on those triples, and the fourth-moment gap $3/8$ for $(P,P)$.
+The tests use the Python standard library and exact arithmetic.
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit proofs
+and reproducible tests. Astra, an OpenAI Codex assistant, identified the
+questions in \cite{DF}, developed the resolvent and moment arguments,
+derived the noise region, examined related work, and wrote the
+manuscript and the verification program.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CCT}
+C. Carmeli, G. Cassinelli and A. Toigo,
+\emph{Constructing extremal compatible quantum observables by means
+of two mutually unbiased bases},
+\href{https://arxiv.org/abs/1904.09451}{arXiv:1904.09451} (2019).
+
+\bibitem{DF}
+S. Designolle and M. Farkas,
+\emph{$k$-fold unbiased measurements and maximal incompatibility},
+\href{https://arxiv.org/abs/2609.20728v1}{arXiv:2609.20728v1} (2026).
+
+\bibitem{DFK}
+S. Designolle, M. Farkas and J. Kaniewski,
+\emph{Incompatibility robustness of quantum measurements: a unified
+framework}, New J. Phys. \textbf{21} (2019), 113053.
+\href{https://arxiv.org/abs/1906.00448}{arXiv:1906.00448}.
+
+\bibitem{DSFB}
+S. Designolle, P. Skrzypczyk, F. Fröwis and N. Brunner,
+\emph{Quantifying measurement incompatibility of mutually unbiased
+bases}, Phys. Rev. Lett. \textbf{122} (2019), 050402.
+\href{https://arxiv.org/abs/1805.09609}{arXiv:1805.09609}.
+
+\bibitem{Dug}
+Dugongue, \emph{Four projective measurements of arbitrary rank},
+\href{https://github.com/Dugongue/FourProjectiveMeasurements}{GitHub
+repository}, consulted 19 December 2026.
+
+\bibitem{F}
+M. Farkas, \emph{$n$-fold unbiased bases: an extension of the MUB condition},
+\href{https://arxiv.org/abs/1706.04446}{arXiv:1706.04446} (2017).
+
+\bibitem{FKN}
+M. Farkas, J. Kaniewski and A. Nayak,
+\emph{Mutually unbiased measurements, Hadamard matrices, and superdense
+coding}, IEEE Trans. Inform. Theory \textbf{69} (2023), 3814--3824.
+\href{https://arxiv.org/abs/2204.11886}{arXiv:2204.11886}.
+
+\bibitem{Ganz}
+D. Ganz, \emph{Sharp universal incompatibility of three four-outcome
+quantum measurements}, \href{https://hexagonmath.org/2612.00398v1}{Hexagon
+2612.00398v1} (2026).
+\end{thebibliography}
+\end{document}
