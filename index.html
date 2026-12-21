@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spectral rigidity and joint measurability of k-fold unbiased measurements · Zirun Nie</title>
-<meta name="description" content="Designolle and Farkas on algebraic and spectral k-fold unbiased measurements. Exact moment defects, arbitrary outcome rank and the full region of unequal noise levels.">
+<meta name="description" content="Designolle–Farkas k-fold unbiased measurements at arbitrary rank. A finite moment test, the signed joint measurability region, a semidefinite lift, the full face structure and Lean 4 proofs of the measurement theorems.">
 <meta name="citation_title" content="Spectral rigidity and joint measurability of k-fold unbiased measurements">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/19">
@@ -29,32 +29,42 @@ nav a:first-child:hover{background:#183d39}
 a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
 [lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
 footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+a,code{overflow-wrap:anywhere}
+nav a{display:inline-block}
+h2{font-size:clamp(1.42rem,3vw,1.75rem)}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Spectral rigidity and joint measurability of k-fold unbiased measurements", "headline": "Spectral rigidity and joint measurability of k-fold unbiased measurements", "author": {"@type": "Person", "name": "Zirun Nie", "affiliation": {"@type": "Organization", "name": "Qiuzhen College, Tsinghua University"}}, "datePublished": "2026-12-19", "dateModified": "2026-12-22", "version": "2.0", "url": "https://ghoulrabbit.github.io/unbiased-measurement-spectra/", "description": "Designolle–Farkas k-fold unbiased measurements at arbitrary rank. A finite moment test, the signed joint measurability region, a semidefinite lift, the full face structure and Lean 4 proofs of the measurement theorems.", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://ghoulrabbit.github.io/unbiased-measurement-spectra/paper.pdf"}}</script>
 </head>
 <body><main>
 <header>
-<div class="series">Quantum measurement theory · Preprint 1.0</div>
+<div class="series">Quantum measurement theory · Preprint 2.0</div>
 <h1>Spectral rigidity and joint measurability of k-fold unbiased measurements</h1>
-<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>22 December 2026 · First version 19 December 2026</p>
 </header>
-<nav aria-label="Paper and reproducibility">
+<nav aria-label="Research files">
 <a href="paper.pdf">Read the paper</a>
-<a href="paper.tex">Source</a>
-<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0">Version 1.0</a>
-<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/v1.0/check.py">Exact tests</a>
+<a href="paper.tex">LaTeX</a>
+<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/v2.0/lean/README.md">Lean proofs</a>
+<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0">Version 2.0</a>
+<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/archive/refs/tags/v2.0.zip">Archive</a>
 </nav>
-<h2>Do the algebraic and spectral definitions of k-fold unbiased measurements agree at arbitrary rank?</h2>
-<p><a href="https://arxiv.org/abs/2609.20728v1">Designolle and Farkas, arXiv:2609.20728v1</a>, Definitions 1 and 2 and Section VI, ask about the relation between two definitions of a k-UM. One specifies what all the cyclic products add up to on each outcome space. The other prescribes the spectrum of the sum of one outcome per setting.</p>
-<p>Theorem 1.1 proves equivalence for every k and n. Even moments of orders 2 through 2k, averaged over all strings of labels, suffice. The first missed identity can be detected by a sum of squared errors. For four settings with four outcomes each, a rank-two example passes the first seven moments and misses the eighth by 3/256 in the paper’s normalization.</p>
-<h2>How much noise makes these quantum measurements compatible?</h2>
-<p>Theorem 1.2 gives the full joint measurability region with a separate depolarizing noise level on each measurement, as well as a test for arbitrary noise. Its supporting value at nonnegative weights is the largest root of the polynomial obtained by applying one differential operator per setting to a monomial. The top spectral projections supply the parent and prove the conditional identity in Equation (17) of the original paper.</p>
-<p>This resolves the structural and conditional moment questions for a given tuple. Universal optimization of incompatibility over all tuples and existence at k greater than three with more than two outcomes are separate questions.</p>
-<h2 lang="zh">多重无偏量子测量的代数条件与谱条件是否等价？</h2>
-<p lang="zh">本文回答 Designolle 与 Farkas 第六节的结构问题。对任意测量数、结果数及投影秩，代数定义与谱定义等价。平均偶数阶迹矩已经足够检验无偏性。每台仪器可有不同的噪声强度，用一个多项式的最大根就能描述联合可测的全部边界。</p>
+<h2>Do the algebraic and spectral definitions of <i>k</i>-fold unbiased measurements agree at arbitrary rank?</h2>
+<p><a href="https://arxiv.org/abs/2609.20728v1">Designolle and Farkas</a> gave two definitions and asked about their equivalence in Section VI. Pick one outcome at each setting. How can the spectrum of their sum force an operator identity on every outcome space?</p>
+<p><a href="paper.pdf#page=2">Theorem 1.1</a> proves equivalence from arbitrary positive operator-valued measurements. With <i>k</i> settings, just the averaged even moments of orders 2 through 2<i>k</i> suffice. All real weighted spectra then follow. <a href="paper.pdf#page=8">Proposition 3.1</a> gives the first defect as a sum of squares. The <a href="paper.pdf#page=18">four-setting example</a> passes seven moments and misses the eighth by 3/256.</p>
+<h2>How much unequal noise allows a joint measurement?</h2>
+<p>For one fixed string of projections, vary the density matrix and collect the expectation vectors. <a href="paper.pdf#page=3">Theorem 1.2</a> identifies this set with the exact joint measurement region, even for negative depolarizing parameters. It also equals the score region of arbitrary parents.</p>
+<p>Every signed supporting value is the largest root obtained by applying the factors 1 − (<i>w</i>ᵢ/<i>n</i>) d/d<i>t</i> to <i>t</i><sup><i>n</i></sup>. The top projections give a parent, proving the conditional identity in <a href="https://arxiv.org/abs/2609.20728v1">Eq. (17)</a> at equal weights. For arbitrary noise use the nonnegative tests in <a href="paper.pdf#page=11">Section 4.2</a>.</p>
+<h2>Can one test compatibility by a single matrix inequality?</h2>
+<p>A <a href="paper.pdf#page=13">chain of density matrices</a> gives a semidefinite lift independent of the outcome rank. Setting <i>m</i> coordinates to zero gives a scaled copy of a smaller body. For at least two settings, only the binary case has a direct linear matrix inequality in the original variables. The obstruction is a <a href="paper.pdf#page=16">nonexposed extreme point</a>. A <a href="paper.pdf#page=17">sharp coordinate estimate</a> controls nearly optimal scores. These results also describe the abstract body when no measurement realization is known.</p>
+<section lang="zh">
+<h2>多重无偏量子测量的谱刚性与联合可测性</h2>
+<p>Designolle 与 Farkas 在第六节提出，多重无偏测量的代数条件和谱条件在任意秩下是否等价？两者等价。每台仪器各取一个结果，把这些效应矩阵相加。对所有选法取平均，只须检查第 2、4、…、2k 阶迹矩。对投影测量，第一次偏离的大小可精确写成一组平方和。</p><p>不同测量加上不同强度的噪声，何时存在一次联合测量？只要固定每台仪器的一个结果，让同一个量子态在这些投影上取期望，就能得到整个相容区域。每个测量可有负的去极化参数。即使尚未知相应的测量是否存在，标量多项式定义的区域也有一个小型半正定表示。至少两台仪器、每台至少三个结果时，任何这样的表示都需要辅助变量。</p>
+</section>
 <h2>Verification</h2>
-<p>Exact checks use only the Python standard library. Run <code>python check.py</code>. Compile <code>paper.tex</code> twice with XeLaTeX using Times New Roman and TeX Gyre Termes Math.</p>
-
+<p>The <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/v2.0/lean/README.md">Lean 4 guide</a> covers the measurement results in Theorems 1.1 and 1.2 and Eq. (17) of the source paper. The quantitative defect, stability, lift, faces and coordinate estimate have separate proofs in the manuscript.</p>
+<p><a href="lean/verification.txt">Lean audit</a> · <a href="check.py">Exact checks</a> · <a href="check_geometry.py">Geometry checks</a> · <a href="checks.txt">Results</a> · <a href="SHA256SUMS">SHA-256</a></p>
 <footer>
-<p>Zirun Nie (2026). <cite>Spectral rigidity and joint measurability of k-fold unbiased measurements</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0">https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0</a></p>
-<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks.</p>
+<p>Zirun Nie (2026). <cite>Spectral rigidity and joint measurability of k-fold unbiased measurements</cite>. <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0">Version 2.0</a>, 22 December 2026. <a href="CITATION.cff">Cite</a> · <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0">Original version</a></p>
+<p>The author set the research goals and asked for full proofs and reproducible checks. Astra, an OpenAI assistant in Codex, identified the questions, developed the arguments and wrote the manuscript and tests. For this revision GPT-6.3 Astra derived the signed region and its geometry and wrote the Lean proofs.</p>
 </footer></main></body></html>

@@ -40,20 +40,24 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Spectral rigidity and joint measurability\\of {\itshape k}-fold unbiased measurements\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 19 December 2026
+\vspace{3pt}Version 2.0, 22 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove that the algebraic and spectral definitions of $k$-fold unbiased
-measurements agree for every number of settings, outcome count and rank.
-This resolves a question of Designolle and Farkas. The even trace moments
-of orders $2,4,\ldots,2k$, averaged over the outcome strings, already
-characterize these measurements. For projective measurements, at the first order of failure the excess is a sum of squared compression errors.
-In the other direction the cyclic identities force a multiaffine formula
-for a matrix resolvent. It gives the conditional averages of all spectral
-projections and the entire region of compatible noise levels, with a
-separate visibility for each setting. Every supporting value is the largest
-zero of an explicit polynomial.
+We characterize $k$-fold unbiased measurements by the first $k$
+even trace moments of a random sum of outcomes. At the first failed
+test for a projective tuple, the excess is exactly a sum of squared
+operator errors. This gives the equivalence of algebraic and spectral
+unbiasedness asked for by Designolle and Farkas. We also identify the
+full compatibility region for independently depolarized measurements,
+including negative parameters. It equals the joint expectation region
+of one fixed string of projections. Its support function is the largest
+root of an explicit polynomial. We give a semidefinite representation
+whose block sizes depend only on the number of outcomes, classify the
+faces and bound the error in each coordinate of a nearly optimal point.
+For at least two settings and three or more outcomes, any such
+semidefinite description requires auxiliary variables. These geometric
+results hold even when the existence of an unbiased tuple is unknown.
 
 \section{What a selected sum determines}
 
@@ -64,7 +68,7 @@ the first outcome. Even its Hermitian part can have many independent
 entries. Why should the eigenvalues of the sums prescribe a matrix
 identity on that range?
 
-The eigenvectors are dispensable. In fact a few scalar averages suffice. The first place where a new
+A few scalar averages suffice. The first place where a new
 four-setting identity can fail, once every triple passes its test, is
 the eighth average trace moment. The discrepancy there is exactly four
 times the mean squared error of a compressed cubic polynomial, in the
@@ -74,7 +78,7 @@ a scalar replacement of a log determinant.
 
 Write $[m]=\{1,\ldots,m\}$. On a complex Hilbert space of dimension
 $d>0$ let $P_{a|i}\geq0$ and $\sum_{a=1}^n P_{a|i}=I$ for
-$i\in[k]$, with $n,k\geq2$. These are positive operator valued
+$i\in[k]$, with $n,k\geq2$. These are positive operator-valued
 measurements. They are projective if all their effects are projections.
 Throughout, the labels $a_i$ are independent and uniform in $[n]$.
 This averaging convention concerns the choice of a string of labels,
@@ -94,7 +98,7 @@ For a monic polynomial $p$ write $s_m(p)$ for the sum of the $m$th
 powers of its roots, counted with multiplicity.
 
 \begin{theorem}\label{main}
-The following conditions are equivalent.
+The following three conditions are equivalent.
 \begin{enumerate}
 \item[(i)] For every outcome string and $i\in[k]$,
 \begin{equation}\label{cyclic}
@@ -104,7 +108,7 @@ The following conditions are equivalent.
 \item[(ii)] The measurements are projective of common outcome rank
 $r=d/n$, and every string satisfies
 $\det(u I-S)=\mu_{k,n}(u)^r$.
-\item[(iii)] The following $k$ scalar equalities hold:
+\item[(iii)] The scalar test consists of the following $k$ equalities.
 \begin{equation}\label{mom}
   \frac nd\,\E\Tr S^{2h}=s_{2h}(\mu_{k,n})
                  \quad (1\leq h\leq k).
@@ -124,61 +128,120 @@ or divisibility condition. The trace in \eqref{mom} is unnormalized.
 The multiplier $n/d$ reduces a spectrum of multiplicity $r$ to a list
 of $n$ numbers.
 
-For an application, a parent measurement is a family
-$G_{\aaout}\geq0$ with $\sum_{\aaout}G_{\aaout}=I$. Its $i$th marginal
-has effects $G_{a|i}=\sum_{\aaout:\,a_i=a}G_{\aaout}$. The inequality
-$G_{a|i}\geq u_iP_{a|i}$ permits arbitrary noise of weight $1-u_i$,
-since the positive differences sum to $(1-u_i)I$. Uniform noise of
-weight $1-v_i$ gives the more specific marginal
-$v_iP_{a|i}+(1-v_i)I/n$. Its coefficient on the selected range is
-$u_i=v_i+(1-v_i)/n$.
-
-\begin{theorem}\label{joint}
-For an unbiased tuple let $\lambda(\ww)$ be the largest zero of
-$p_{\ww}$ for $\ww\geq0$. For $\vis\in[1/n,1]^k$ the following conditions
-are equivalent.
-\begin{enumerate}
-\item[(a)] Some parent satisfies $G_{a|i}\geq u_iP_{a|i}$ for every $a,i$.
-\item[(b)] Some parent has the exact marginals
+A parent measurement has positive effects $G_{\aaout}$ indexed by
+strings, with $\sum_{\aaout}G_{\aaout}=I$. Its marginals are
+$G_{a|i}=\sum_{\aaout:\,a_i=a}G_{\aaout}$. Consider all vectors
+$\vis$ for which one parent has the exact marginals
 \begin{equation}\label{exact}
  G_{a|i}=u_iP_{a|i}+\frac{1-u_i}{n-1}(I-P_{a|i}).
 \end{equation}
-\item[(c)] For every $\ww\geq0$, one has
-$\ww\cdot\vis\leq \lambda(\ww)$.
-\end{enumerate}
-For $\ww\ne0$ the boundary value $\vis=\nabla\lambda(\ww)$ is realized
-by the top spectral projections of the selected weighted sums, each
-divided by $n^{k-1}$.
+Call this set $K(P)$. In the usual parametrization the right side is
+$v_iP_{a|i}+(1-v_i)I/n$, with $v_i=(nu_i-1)/(n-1)$.
+At $u_i=1/n$ the report is uniform. At $u_i=0$ it excludes the
+measured label and chooses uniformly among the other $n-1$ labels.
+Thus the negative values of $v_i$ have an operational meaning.
+
+Write $\lambda(\ww)$ for the largest root of $p_{\ww}$ and define
+\[
+ K_{n,k}=\{\vis\in\mathbb R^k:\ww\cdot\vis\leq\lambda(\ww)
+                            \text{ for all }\ww\in\mathbb R^k\}.
+\]
+One can ask about $K_{n,k}$ without assuming a measurement model.
+The polynomial has only real roots, as will also follow from the
+rank-one recursion in Section~\ref{lift}.
+
+\begin{theorem}\label{joint}
+For an unbiased tuple, fix any one string of outcomes $P_1,\ldots,P_k$.
+Then
+\begin{align}
+ K(P)=K_{n,k}
+ &=\{(\Tr\rho P_i)_{i=1}^k:\rho\geq0,\ \Tr\rho=1\}\label{one}\\
+ &=\left\{\left(\frac1d\sum_a\Tr(P_{a|i}G_{a|i})\right)_{i=1}^k:
+                         G\text{ is a parent}\right\}.\nonumber
+\end{align}
+For each real $\ww$, let $\Pi_{\aaout}$ be the projection onto the
+entire top eigenspace of $S(\ww)$ for the string $\aaout$, and put
+$\alpha=\Tr\Pi_{\aaout}/d$. A parent attaining $\lambda(\ww)$ in
+\eqref{exact} is
+\begin{equation}\label{optimal}
+                  G_{\aaout}=\Pi_{\aaout}/(n^k\alpha).
+\end{equation}
+If any $w_i>0$, then $\alpha=1/n$. In this case the unique maximizing
+vector is $\nabla\lambda(\ww)$.
+
+For $\vis\in[0,1]^k$, some parent satisfies $G_{a|i}\geq u_iP_{a|i}$
+for every $a,i$ if and only if $\ww\cdot\vis\leq\lambda(\ww)$ for all
+$\ww\geq0$, or equivalently if
+$(\max\{u_i,1/n\})_{i=1}^k\in K_{n,k}$.
 \end{theorem}
 
-The equal-weight instance proves the conditional projection identity
-asked for in \cite[Eq.~(17)]{DF} in full generality. It gives
-$\lambda(\mathbf 1)/k$ for the common visibility with arbitrary noise,
-and $(n\lambda(\mathbf 1)/k-1)/(n-1)$ with uniform noise.
+The inequality on the marginals allows arbitrary noise, since the
+positive differences sum to $(1-u_i)I$. At equal weights the theorem
+gives the conditional projection identity in \cite[Eq.~(17)]{DF}.
+The optimal common visibility is $\lambda(\mathbf1)/k$ with arbitrary
+noise and $(n\lambda(\mathbf1)/k-1)/(n-1)$ with uniform noise.
+
+The difference between signed tests and positive tests is visible
+already for two measurements with four outcomes. Suppressing the first
+label completely forces $u_2\leq3/4$. Testing only nonnegative weights
+would allow $(0,1)$, since the second measurement can be reported
+perfectly while the first is randomized. The missing bound comes from
+giving the first coordinate an increasingly large negative weight.
+This limiting operation describes every flat face.
+
+\begin{theorem}\label{geometry}
+Let $n,k\geq2$, with no existence assumption on the measurements.
+The support function of $K_{n,k}$ is $\lambda$. Membership admits a
+semidefinite lift with $k+2(k-1)(n-1)$ real symmetric positive
+semidefinite blocks of order $n$, together with scalar linear constraints.
+For $\varnothing\ne J\subseteq[k]$ put
+$F_J=\{\vis\in K_{n,k}:u_i=0\text{ for }i\in J\}$ and $m=|J|$.
+The face is empty for $m\geq n$. Otherwise, in the remaining coordinates,
+\begin{equation}\label{smaller}
+                F_J=\frac{n-m}{n}\,K_{n-m,k-m}.
+\end{equation}
+Here $K_{1,l}=\{\mathbf1\}$ and $K_{b,0}$ is a singleton.
+The positive-dimensional proper faces are precisely the $F_J$ with
+$1\leq m\leq\min(n-2,k-1)$, all exposed and of dimension $k-m$.
+An extreme point is nonexposed precisely when its zero set $J$ is
+nonempty and $F_J$ has positive dimension. In particular $K_{n,k}$
+is a spectrahedron in its own coordinates if and only if $n=2$.
+\end{theorem}
+
+The lift uses a chain of density matrices. It applies more generally
+when the initial polynomial $u^n$ is replaced by the characteristic
+polynomial of an arbitrary real symmetric matrix. A two-dimensional
+projection of the same body gives a sharp coordinate estimate in
+Section~\ref{loss}.
 
 \paragraph{Relation to earlier results.}
-Farkas introduced the higher unbiasedness condition for bases
-\cite{F}. For higher-rank pairs see \cite{FKN}. Designolle and Farkas
-proved the equivalence for rank one, two outcomes, and at most three
-settings \cite[Theorem 3]{DF}. Their Theorem 8 reduces a sharp
-compatibility bound to a conditional average of top projections.
-Appendix E verifies the needed moment reductions in low degrees.
-We answer both structural questions raised in their Section VI.
-The two directions use different features of the selected sum.
-A rank update produces a multiaffine numerator for the resolvent in
-Section~\ref{res}. A positive first error in a trace expansion recovers
-the operator identities in Section~\ref{error}. Section~\ref{noise}
-then treats unequal noise levels. For the robustness framework,
-spectral constructions and the two-basis boundary see
-\cite{DFK,DSFB,CCT}.
+Farkas introduced higher unbiasedness for bases \cite{F}. For pairs
+of higher-rank measurements see \cite{FKN}. Designolle and Farkas
+established the equivalence in rank one, for two outcomes and for
+up to three settings \cite[Theorem 3]{DF}. Their Theorem 8 reduces
+the equal-noise question to the conditional average in their Eq.~(17).
+Our first version \cite{vone} answered both questions, with the moment
+test and unequal nonnegative weights. Zhang and Cui \cite[Theorem B]{ZC}
+also proved the equivalence and the equal-weight identity. Their
+reverse implication integrates a differential inequality for determinant
+roots. We retain the first error in a logarithmic determinant expansion,
+which gives the exact defect in Proposition~\ref{defect}.
 
-The universal optimization over \emph{all} tuples poses another
-question. For example, a four-setting lower bound for the largest
-selected-sum norm is recorded in \cite{Dug}, and Ganz
-\cite{Ganz} treats the universal compatibility problem for three
-four-outcome measurements. Our characterizations apply to a given tuple.
-They leave open both the general universal optimization and the existence
-of unbiased tuples with $k>3$ and $n>2$.
+The maximum over strings of a general projective tuple is a different
+optimization problem. For the selected-sum lower bound see
+\cite{Dug,ZC,ZClayers} and the general resolvent argument in \cite{Chen}.
+For universal compatibility of three four-outcome measurements see
+\cite{Ganz}. We do not assume that an unbiased tuple exists at every
+$(n,k)$ or that the visibility of such a tuple is universally optimal.
+
+The compatibility question for two mutually unbiased bases, including
+negative parameters, was solved by Carmeli, Heinosaari and Toigo
+\cite[Theorem 4]{CHT}. See also \cite{CCT} for its boundary and
+\cite{DFK,DSFB} for incompatibility measures and spectral constructions.
+The new step from pairs to general unbiased tuples is the equality
+of three sets in \eqref{one}. It allows a single fixed string to
+replace a family of $n^k$ unknown effects. Sections~\ref{lift}--\ref{loss}
+then work solely with the scalar polynomial.
 
 \section{A multiaffine resolvent}\label{res}
 
@@ -491,130 +554,498 @@ order that starts with $T$ followed by $x$. The triangle inequality
 over the $2^{h-1}$ subsets completes the proof.
 \end{proof}
 
-\section{The compatibility region}\label{noise}
+\section{From one string to all marginals}\label{noise}
 
-\subsection{The boundary measurements}
+Assume Theorem~\ref{main}(i). For the moment fix a real weight
+vector $\ww$ of any sign. All strings give the same multiset of
+eigenvalues by \eqref{weighted}. In particular the top eigenspace
+has the same positive dimension $d\alpha$ on every string. The value
+of $\alpha$ matters. If $w_1=-1$ and the other weights vanish,
+the top projection is $I-P_1$ and $\alpha=(n-1)/n$.
 
-Assume the equivalent conditions of Theorem~\ref{main}. Fix
-$0\ne\ww\geq0$. The largest zero $\lambda(\ww)$ of $p_{\ww}$ is
-positive and simple. Indeed, apply the factors of its defining
-differential operator one at a time. If $p$ has only real nonnegative
-zeros and $c>0$, away from these zeros the equation for $p-cp'$ reads
+\subsection{Three descriptions of the region}
+
+For any parent $G$ call $s_i(G)=d^{-1}\sum_a\Tr(P_{a|i}G_{a|i})$
+its $i$th score. A parent with marginals \eqref{exact} has scores
+$\vis$. Conversely, the variational bound on the selected sum gives
+\begin{equation}\label{support}
+ d\,\ww\cdot\mathbf s(G)
+   =\sum_{\aaout}\Tr(S(\ww)G_{\aaout})
+   \leq\lambda(\ww)\sum_{\aaout}\Tr G_{\aaout}=d\lambda(\ww).
+\end{equation}
+Here and below, inside a sum over strings, $S(\ww)$ is evaluated
+on the string in the summand. Positivity of each $G_{\aaout}$
+suffices even when $\lambda(\ww)$ is negative.
+
+Apply Corollary~\ref{cond} to the indicator of the largest eigenvalue.
+The trace of the unconditional average gives $\E\Pi_{\aaout}=\alpha I$.
+Consequently \eqref{optimal} is a parent. Its $i$th marginal is
+$\E[\Pi_{\aaout}\mid a_i=a]/(n\alpha)$. The corollary puts this in
+the span of $I$ and $P_{a|i}$ with coefficients independent of $a$.
+Writing it as $q_iP_{a|i}+b_i(I-P_{a|i})$ and summing over $a$
+gives $q_i+(n-1)b_i=1$. Thus it has the exact form \eqref{exact}.
+Each term in \eqref{support} attains its upper bound.
+
+The parent set is compact and convex. Its image under the score map
+is therefore compact and convex, as is the score image of the closed
+convex subset with exact marginals. These two images have the same
+support function by the construction above. For any one fixed string,
+the maximum of $\Tr(\rho S(\ww))$ over density matrices $\rho$ is
+also $\lambda(\ww)$. Separation of compact convex sets now gives
+\eqref{one} and the score identity.
+
+\subsection{Arbitrary noise and the uniform floor}
+
+If $G_{a|i}\geq u_iP_{a|i}$ then $s_i(G)\geq u_i$ by taking traces
+against the projections. This gives all the tests with $\ww\geq0$.
+To see their sufficiency, let $\ww^+$ denote the coordinatewise
+positive part. Coordinates with zero weight may be reset to $1/n$
+by replacing the corresponding reported labels with independent
+uniform labels. Thus a maximizer for $\ww^+$ yields
 \[
- \sum_{\rho}\frac{1}{u-\rho}=\frac1c
+ \lambda(\ww)\ \geq\ \lambda(\ww^+)+
+                         \frac1n\sum_{w_i<0}w_i .
 \]
-with multiplicities in the sum. The left side decreases strictly between
-consecutive distinct poles and above the last pole. There is one simple
-solution in each such interval and one above the largest pole. A root of
-multiplicity $m$ persists with multiplicity $m-1$, accounting for the
-whole degree. Zero weights leave the polynomial unchanged. This also
-gives a smooth root near any such $\ww$, including the faces of the
-nonnegative orthant.
-
-Let $\Pi_{\aaout}$ denote the top projection of $S(\ww)$ for the
-string $\aaout$. Equation~\eqref{weighted} gives rank $r$ for this
-projection. Corollary~\ref{cond} now implies
-\begin{align}
- \E\Pi_{\aaout}&=I/n,\nonumber\\
- \E[\Pi_{\aaout}\mid a_i=a]
-  &=q_iP_{a|i}+\frac{1-q_i}{n-1}(I-P_{a|i}).\label{q}
-\end{align}
-The trace fixes the second coefficient in terms of the first.
-We next identify the first one.
-
-\begin{lemma}\label{gradient}
-For every string and every setting $i$,
+We also need to raise coordinates below the uniform level. For
+$\ww\geq0$ let $B=\{i:u_i<1/n\}$ and set the weights on $B$ to
+zero to obtain $\ww'$. Resetting the coordinates in $B$ as above
+gives $\lambda(\ww)\geq\lambda(\ww')+\sum_{i\in B}w_i/n$.
+Hence the nonnegative tests pass for $\widehat u_i=\max\{u_i,1/n\}$
+whenever they pass for $\vis$. For general signed $\ww$,
 \[
- \partial_i\lambda(\ww)=\frac1r\Tr(P_i\Pi_{\aaout})=q_i,
- \qquad 1/n\leq q_i\leq1 .
+ \ww\cdot\widehat{\mathbf u}
+ \leq\ww^+\cdot\widehat{\mathbf u}+\frac1n\sum_{w_i<0}w_i
+ \leq\lambda(\ww).
 \]
+So $\widehat{\mathbf u}\in K(P)$, and its exact parent satisfies
+the original inequalities. This proves the arbitrary-noise statement
+of Theorem~\ref{joint}.
+
+\subsection{Why the optimal vector can be unique at high rank}
+
+We record the root argument in a form that also applies to the abstract
+body $K_{n,k}$. For $w_i=0$ the corresponding factor in the defining
+operator is the identity.
+
+\begin{lemma}\label{roots}
+Let $m$ be the number of nonzero weights. Every nonzero root of
+$p_{\ww}$ is simple. A multiple root occurs exactly when $m\leq n-2$,
+and then it is zero of multiplicity $n-m$. The largest root is multiple
+exactly when $m\leq n-2$ and all weights are nonpositive.
 \end{lemma}
+\begin{proof}
+For a polynomial $p$ with real roots and $c\ne0$, the roots of
+$p-cp'$ away from those of $p$ solve
+$\sum_\rho (u-\rho)^{-1}=1/c$, with repetitions in the sum.
+The left side decreases strictly on each gap. There is one simple
+solution in each gap and one beyond the largest root for $c>0$ or
+below the smallest for $c<0$. Each old root of multiplicity $b$
+persists with multiplicity $b-1$, accounting for the whole degree.
+Beginning with $u^n$, only the original zero can persist with
+multiplicity greater than one. When the weights are nonpositive
+the roots are nonpositive. With a positive weight and $m<n$, apply
+that factor last. There is still a zero before the last step, so the
+new largest root is strictly positive.
+\end{proof}
+
+A simple largest root varies analytically in a neighborhood by
+the implicit function theorem. At any differentiability point of a
+support function the maximizing vector $\qv$ is unique and equals
+the gradient. Indeed
+$\lambda(\ww+t\mathbf v)\geq\lambda(\ww)+t\mathbf v\cdot\qv$
+for both signs of $t$. If some weight is positive, Lemma~\ref{roots}
+and \eqref{weighted} give $\alpha=1/n$, proving the remaining
+assertions of Theorem~\ref{joint}. For every unit vector in a top
+eigenspace, its expectations are maximizing by \eqref{one}.
+Polarization therefore gives the stronger identity
+\begin{equation}\label{topscalar}
+ \Pi_{\aaout}P_i\Pi_{\aaout}=q_i\Pi_{\aaout},\qquad
+ q_i=\frac1r\Tr(P_i\Pi_{\aaout}).
+\end{equation}
+At equal positive weights symmetry makes all $q_i$ equal, hence each
+is $\lambda(\mathbf1)/k$.
+
+There is a direct matrix proof of the positive-weight assertion,
+useful for the formal verification. Write $\Pi=\Pi_{\aaout}$.
+Compressing the resolvent to any selected $P_i$ gives a scalar there.
+Indeed, with the $i$th term omitted this is Lemma~\ref{pencil}, and
+adding it back changes the compressed scalar $b$ to
+$b/(1-z_i b)$ by the inverse update. Interpolation gives
+$P_i\Pi P_i=c_iP_i$. If $w_j>0$, a unit vector in the top space
+has expectation at least $1/n$ on $P_j$. Otherwise a change of
+the $j$th label, whose mean expectation is $1/n$, would beat the
+common largest eigenvalue. Thus $P_j$ is injective on the top space.
+Also $c_j>0$, so $\Pi$ is injective on the range of $P_j$.
+The ranks agree. The map $\Pi P_i$ between these equal-dimensional
+ranges has every singular value equal to $\sqrt{c_i}$, which gives
+\eqref{topscalar} even for $c_i=0$. Finally, uniqueness gives
+differentiability directly. If $\qv'$ maximizes at $\ww+\mathbf h$,
+then
+\[
+ 0\leq\lambda(\ww+\mathbf h)-\lambda(\ww)-\qv\cdot\mathbf h
+       \leq(\qv'-\qv)\cdot\mathbf h .
+\]
+Compactness and uniqueness imply $\qv'\to\qv$ since every cluster
+point maximizes at $\ww$. This proves the Fréchet derivative formula
+without differentiating an eigenvector.
+
+\section{A chain of small semidefinite constraints}\label{lift}
+
+Equation~\eqref{one} reduces the compatibility problem to a single
+$d$-dimensional state. A tuple of large rank may still have $d$ far
+larger than $n$. We now remove $d$ from the description.
+
+Let $\mathbf e=n^{-1/2}\mathbf1\in\mathbb R^n$. Write
+$\ell(A)$ for the eigenvalues of a real symmetric matrix in
+nonincreasing order, $\operatorname{diag} A$ for its diagonal vector,
+and $\operatorname{Diag} b$ for the diagonal matrix with entries $b$.
+If $a,b$ are decreasing vectors, write $a\prec b$ when their sums
+are equal and each partial sum of $a$ is at most the corresponding
+partial sum of $b$. All density matrices in this section are real
+symmetric, positive semidefinite and of trace one.
+
+To compute the roots, begin with $b_0=0$ and successively form
+\begin{equation}\label{chain}
+ A_i=\operatorname{Diag} b_{i-1}+w_i\mathbf e\mathbf e^{\mathsf T},
+ \qquad b_i=\ell(A_i)\quad(1\leq i\leq k).
+\end{equation}
+For $p(t)=\prod_j(t-b_{i-1,j})$, the determinant lemma gives
+\[
+ \det(tI-A_i)=p(t)\left(1-\frac{w_i}n\sum_j\frac1{t-b_{i-1,j}}\right)
+             =p(t)-\frac{w_i}n p'(t).
+\]
+The identity extends across the poles as a polynomial identity.
+Thus $b_k$ lists the roots of $p_{\ww}$. This is a rank-one
+case of finite free additive convolution, for which see \cite{Marcus}.
+The matrices in \eqref{chain} depend nonlinearly on the previous
+spectra. To obtain linear constraints, we run the optimization in
+the opposite direction.
+
+\begin{proposition}\label{liftprop}
+For $n,k\geq1$, $K_{n,k}$ consists of the vectors
+$u_i=\mathbf e^{\mathsf T}X_i\mathbf e$ obtained from $k$ density
+matrices satisfying
+\begin{equation}\label{maj}
+ d_i=\operatorname{diag} X_i\ \text{decreasing},\qquad
+             \ell(X_i)\prec d_{i+1}\quad(1\leq i<k),
+\end{equation}
+where every diagonal, including $d_k$, is ordered. The support
+function is $\lambda$.
+
+More generally, let $B$ be any real symmetric matrix of order $n$
+and start \eqref{chain} at $b_0=\ell(B)$. The largest root of
+\[
+ \prod_{i=1}^k\left(1-\frac{w_i}{n}\frac d{dt}\right)\det(tI-B)
+\]
+equals the maximum of
+$\Tr(BX_0)+\sum_i w_i\mathbf e^{\mathsf T}X_i\mathbf e$
+subject to \eqref{maj} and one more density matrix $X_0$
+satisfying $\ell(X_0)\prec d_1$. Its diagonal need not be ordered.
+\end{proposition}
 
 \begin{proof}
-The top eigenspace stays isolated locally, of constant multiplicity $r$,
-by \eqref{weighted} and simplicity of the scalar root. Its projection
-is differentiable, for instance by integration of the resolvent around
-a small circle. Differentiate
-$\Tr(S(\ww)\Pi_{\aaout})=r\lambda(\ww)$. The derivative of a projection
-is off diagonal for the splitting into its range and kernel, as follows
-by differentiating $\Pi^2=\Pi$. Since $S(\ww)$ is block diagonal for
-this splitting, $\Tr(S(\ww)\partial_i\Pi_{\aaout})=0$. This gives
-the first equality. Average conditionally and use \eqref{q} to obtain
-the second.
+For a decreasing probability vector $d$ and any symmetric $A$,
+\begin{equation}\label{fan}
+ \max_{\ell(X)\prec d}\Tr(AX)=\ell(A)\cdot d ,
+\end{equation}
+where $X$ ranges over density matrices. Indeed, in an eigenbasis
+of $A$ the diagonal of $X$ is a doubly stochastic average of its
+eigenvalues, with weights the squares of entries of an orthogonal
+matrix. The sum of its first $j$ entries is therefore at most the sum
+of the $j$ largest eigenvalues of $X$. Summation by parts against
+$\ell(A)$ gives the bound. Putting $d$ on that diagonal gives equality.
 
-For $w_i=0$ the top projection is independent of $a_i$, so $q_i=1/n$.
-Holding the other coordinates fixed, the largest eigenvalue of an
-affine Hermitian pencil is convex. Its derivative is nondecreasing.
-If all other weights vanish, $\lambda=w_i$ for $w_i>0$. This proves
-the lower bound in all cases. The upper bound follows from $P_i\leq I$.
+For $A_i$ in \eqref{chain}, a maximizing $X_i$ in \eqref{fan} can
+always be chosen with decreasing diagonal in the original basis.
+Conjugation by a permutation preserves its eigenvalues and the value
+of $\mathbf e^{\mathsf T}X_i\mathbf e$. Sorting its diagonal can only
+increase the contribution $b_{i-1}\cdot d_i$. This is the step that
+allows us to pass from one matrix to the next.
+
+Set $d_{k+1}=(1,0,\ldots,0)$, which majorizes the spectrum of every
+density matrix. By \eqref{fan},
+\[
+ b_{i-1}\cdot d_i+w_i u_i
+       =\Tr(A_i X_i)\leq b_i\cdot d_{i+1}.
+\]
+Sum the inequalities. The intermediate terms cancel, leaving
+$b_0\cdot d_1+\ww\cdot\vis\leq b_{k,1}$. Starting with $i=k$,
+choose each $X_i$ to give equality for the already determined
+$d_{i+1}$, sorting its diagonal as above. For the general case
+apply \eqref{fan} once more to $B$ and $d_1$. This proves the
+maximum formula.
+
+For completeness, the majorizations are convex semidefinite
+constraints. For $j=1,\ldots,n-1$ the inequality
+$\sum_{a=1}^j\ell_a(X_i)\leq\sum_{a=1}^j d_{i+1,a}$
+is equivalent to the existence of a scalar $s$ and a symmetric $Z$
+with
+\begin{equation}\label{sdp}
+ Z\succeq0,\qquad Z\succeq X_i-sI,\qquad
+              js+\Tr Z\leq\sum_{a=1}^j d_{i+1,a}.
+\end{equation}
+Indeed, summing in the first $j$ eigenvectors proves necessity
+of the eigenvalue bound. Conversely take $s=\ell_j(X_i)$ and let
+$Z$ be the positive part of $X_i-sI$. This is the standard
+partial-sum construction used in spectral lifts, as in \cite[Lemmas~7 and~8]{SP}.
+The feasible chains in the $X_i$ variables form a compact convex
+set by closedness of the eigenvalue inequalities and \eqref{sdp}.
+For $B=0$ its image has support $\lambda$ and hence equals $K_{n,k}$.
+The $k$ positivity constraints and the two blocks in each of
+$(k-1)(n-1)$ tests give the count in Theorem~\ref{geometry}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{joint}]
-Take $G_{\aaout}=\Pi_{\aaout}/n^{k-1}$. The first line of \eqref{q}
-normalizes the parent and the second gives exactly \eqref{exact} with
-$\vis=\qv$. Moreover
-\[
- \ww\cdot\qv=\frac1r\Tr(S(\ww)\Pi_{\aaout})=\lambda(\ww).
-\]
-Thus this parent attains the proposed supporting value.
+The description has rational coefficients since
+$\mathbf e^{\mathsf T}X_i\mathbf e=n^{-1}\sum_{a,b}(X_i)_{ab}$.
+For example, with $n=4$ and $k=3$ there are fifteen blocks of
+order four. The same system applies to every realization, whatever
+the common outcome rank. The order of settings in the chain is
+arbitrary because the differential operators commute.
 
-Condition (b) implies (a). For (a) implies (c), multiply the marginal
-inequalities by the corresponding projections under the trace, sum
-over outcomes, and insert the weights. This gives
-\[
- d\sum_i w_i u_i
- \leq \sum_{i,a}w_i\Tr(P_{a|i}G_{a|i})
- =\sum_{\aaout}\Tr(S(\ww)G_{\aaout})\leq d\lambda(\ww).
-\]
-The last step uses positivity and $\sum_{\aaout}G_{\aaout}=I$.
+\section{The faces under coordinate suppression}\label{faces}
 
-Let $K$ be the set of vectors satisfying (b) in the given box. It
-is compact and convex, by the finite-dimensional parent constraints.
-A coordinate can be reduced towards $1/n$ by replacing the corresponding
-reported label by an independent uniform one with suitable probability.
-This stochastic operation leaves the other marginals unchanged.
-Thus $K$ is downward closed inside the box. The closed convex set
-$K-\mathbb R_+^k$ intersects the box in $K$. A strictly separating
-linear functional for a point outside this larger set has a nonnegative
-normal when written as an upper bound, since the set is unbounded
-downwards. Its supremum is exactly $\lambda(\ww)$ by the two calculations
-above. This proves (c) implies (b).
+For $n\geq2$ the support values at $\mathbf e_i$ and
+$-\mathbf e_i$, now denoting the coordinate directions in
+$\mathbb R^k$, are $1$ and $0$. Thus $K_{n,k}\subset[0,1]^k$.
+Its width in any nonzero direction is positive. Indeed,
+$p_{-\ww}(t)=(-1)^n p_{\ww}(-t)$, so the width is the difference
+between the largest and smallest roots. The first two coefficients
+give the variance of the $n$ roots as
+\begin{equation}\label{width}
+ \frac{n-1}{n^2}\sum_i w_i^2 .
+\end{equation}
+To check this, the sum of the roots is $\sum_i w_i$ and the sum of
+their pairwise products is $(1-1/n)\sum_{i<j}w_iw_j$. In particular
+$K_{n,k}$ has dimension $k$. When $n=1$ its support is
+$\sum_iw_i$ and it is the single point $\mathbf1$.
+
+\subsection{A large penalty deletes outcomes}
+
+Let $m=|J|>0$. If $m\geq n$, the largest root for weights
+$-\mathbf1_J$ is strictly negative. The first $n$ negative steps
+in Lemma~\ref{roots} remove the original zero and leave only
+negative roots. Further negative steps preserve strict negativity.
+This excludes $F_J$. If $m<n$, the largest root is zero and $F_J$
+is precisely the exposed face at $-\mathbf1_J$.
+
+For weights $\mathbf y$ on the remaining coordinates, the support
+function of $F_J$ is
+\begin{equation}\label{penalty}
+          \lim_{t\to+\infty}\lambda(-t\mathbf1_J,\mathbf y).
+\end{equation}
+In fact these maxima decrease and dominate the face maximum.
+For maximizing vectors $\vis(t)$ the penalty
+$t\sum_{i\in J}u_i(t)$ stays bounded, since the other coordinates
+are bounded. Every cluster point thus belongs to $F_J$ and gives
+the reverse bound.
+
+Put $b=n-m$. In the following display the subscript after the comma
+specifies the degree used in defining $p$. Coefficientwise in $z$,
+\begin{align*}
+ t^{-m}p_{(-t\mathbf1_J,\mathbf y),n}(z)
+ &=\prod_{i\notin J}\left(1-\frac{y_i}{n}\partial_z\right)
+                    (t^{-1}+n^{-1}\partial_z)^m z^n\\
+ &\longrightarrow
+     \frac{\ff n m}{n^m}\,p_{(b/n)\mathbf y,b}(z).
+\end{align*}
+The degree falls, so we justify the passage to the largest root.
+The finite limit $L$ in \eqref{penalty} is a zero of the limit
+polynomial by evaluation. For any $x>L$, all polynomials on the
+left for sufficiently large $t$ have positive coefficients when
+expanded in $z-x$, since all their roots are less than $x$. The
+limit has nonnegative coefficients in $z-x$ and a positive leading
+coefficient. It has no root greater than $x$. Letting $x$ decrease
+to $L$ proves that $L$ is its largest root. By homogeneity the
+result is the support of $(b/n)K_{b,k-m}$, proving \eqref{smaller}.
+The argument includes $m=k<n$ by taking the other list empty.
+
+\subsection{Exposed and nonexposed extreme points}
+
+A face of a convex body has the property that whenever it contains
+an interior point of a segment of the body, it contains the whole
+segment. An exposed face is the set maximizing a linear functional.
+An extreme point is a singleton face, and is exposed if one functional
+has it as its unique maximizer.
+
+When the top root is simple the exposed face is a singleton by
+differentiability. A multiple top root at a nonzero normal requires
+nonpositive weights supported on $m\leq n-2$ settings by
+Lemma~\ref{roots}. Its exposed face is $F_J$ for precisely that
+support $J$. By \eqref{smaller} and \eqref{width} it has dimension
+$k-m$. In the case $m=n-1$ the same formula gives a singleton.
+
+Every nonempty proper face is contained in a proper exposed face.
+To see this, choose a relative interior point of the face, take
+a supporting hyperplane there and extend the segment from any other
+point of the face a little past the chosen point inside the face.
+Both endpoints must lie on the hyperplane. If the original face
+has positive dimension, the containing exposed face is some $F_J$.
+If the containment is strict, apply the same argument inside the
+smaller body \eqref{smaller}. Each step sets more coordinates to
+zero and the scale factors telescope. This proves the assertion
+about all positive-dimensional proper faces.
+
+It remains to decide which singleton faces are exposed. Suppose
+the largest root $\lambda$ is simple. Delete the $i$th factor
+from the differential operator and call the resulting polynomial
+$Q_i$. Implicit differentiation gives
+\begin{equation}\label{derivative}
+ q_i=\partial_i\lambda(\ww)
+      =\frac{Q_i'(\lambda)}{n p_{\ww}'(\lambda)} .
+\end{equation}
+If $q_i=0$, the identity
+$p_{\ww}=Q_i-(w_i/n)Q_i'$ implies that $\lambda$ is a multiple
+root of $Q_i$. Thus $\lambda=0$, $w_i\ne0$, and the deleted list
+has exactly $n-2$ nonzero entries, since the last step reduces the
+multiplicity to one. All active weights must be negative by the
+last argument in Lemma~\ref{roots}. The maximizing point is then
+the singleton $F_{\operatorname{supp}\ww}$, with all other
+coordinates equal to $1/n$.
+
+Now let $\vis$ be extreme and let $J$ be its zero set. If $J$ is
+empty, any supporting hyperplane there exposes $\vis$ alone, since
+every positive-dimensional exposed face has a zero coordinate.
+If $F_J$ is a singleton, $-\mathbf1_J$ exposes it. In the remaining
+case a simple top root is ruled out by \eqref{derivative} and the
+preceding paragraph. A multiple top root would give a maximizing
+face containing $F_J$, since its active indices must all belong
+to $J$. Thus $\vis$ is nonexposed.
+
+\subsection{When a lift is necessary}
+
+A spectrahedron in the original coordinates is a set
+$\{\vis:L(\vis)\succeq0\}$ for some symmetric affine matrix pencil
+$L$. Several inequalities can be combined by block diagonal sum.
+For $n\geq3$ and $k\geq2$, the face $F_{\{1\}}$ has dimension $k-1$.
+Its unique maximizer of $u_2$ is
+\[
+       (0,(n-1)/n,1/n,\ldots,1/n).
+\]
+Indeed, by \eqref{smaller} we need the maximizer at a coordinate
+direction in degree $b=n-1$. Its largest root is $1$ and is simple.
+The other coordinates are $1/b$ by \eqref{derivative}, since inserting
+an extra weight $s$ changes the polynomial $p$ to $p-(s/b)p'$.
+The displayed point is extreme in a face and hence in the whole body.
+Its zero set is exactly $\{1\}$, so it is nonexposed.
+
+Every extreme point of a spectrahedron is exposed \cite{RG}.
+Here is the short argument. At an extreme point $\vis$ let $Q$ be
+the orthogonal projection onto $\ker L(\vis)$. The affine functional
+$\Tr(QL(\mathbf v))$ is nonnegative on the spectrahedron and vanishes
+at $\vis$. Any other zero $\mathbf v$ would have
+$\ker L(\vis)\subseteq\ker L(\mathbf v)$ by positivity. On the
+orthogonal complement $L(\vis)$ is positive definite, so the segment
+from $\mathbf v$ to $\vis$ would extend past $\vis$ while remaining
+feasible. This contradicts extremality.
+
+For $n=2$ the ball formula proved in Section~\ref{loss} gives an
+explicit pencil. With $\mathbf x=2\vis-\mathbf1$ the condition is
+\[
+   \begin{pmatrix}1&\mathbf x^{\mathsf T}\\ \mathbf x&I_k\end{pmatrix}
+          \succeq0,
+\]
+by taking the Schur complement of $I_k$. This completes the proof
+of Theorem~\ref{geometry}.
+
+\begin{example}
+For $n=4,k=3$ the face $u_1=0$ is $(3/4)K_{3,2}$ in the last
+two coordinates. The point $(0,3/4,1/4)$ is nonexposed. The edge $u_1=u_2=0$ is the exposed interval $0\leq u_3\leq1/2$.
+Its upper endpoint is nonexposed, while the origin is exposed by
+$(-1,-1,-1)$.
+\end{example}
+
+\section{How much does near optimality determine?}\label{loss}
+
+An exposed optimum may be hard to distinguish from a nearby point
+using only a measured score. We give a bound in the units of the
+individual coordinates. The only spectral gap needed is a gap of the
+degree-$n$ polynomial, independent of the rank of a realization.
+
+\begin{proposition}\label{regret}
+Suppose $n\geq2$ and $p_{\ww}$ has a simple largest root $\lambda$.
+Let $\Delta$ be the difference between its two largest roots and
+$\qv=\nabla\lambda(\ww)$. For every $\vis\in K_{n,k}$ and every $i$,
+\begin{align}
+ \frac{\lambda-\ww\cdot\vis}{\Delta}
+ &\geq \left(\sqrt{q_i(1-u_i)}-\sqrt{(1-q_i)u_i}\right)^2
+ \geq (q_i-u_i)^2.\label{distance}
+\end{align}
+For $n=2$ the first bound is attained at every prescribed value
+of $u_i\in[0,1]$. The constant in the last bound is optimal uniformly
+in $n,k,\ww$.
+\end{proposition}
+
+\begin{proof}
+Perform the recursion \eqref{chain} with setting $i$ last. Put
+$A=\operatorname{Diag} b_{k-1}+w_i E$ with
+$E=\mathbf e\mathbf e^{\mathsf T}$. For real $a,b$ the largest
+eigenvalue of $aE+bA$ is $\lambda(a\mathbf e_i+b\ww)$.
+Indeed, multiplying the preceding weights by $b$ multiplies their
+list of roots by $b$ as a multiset. A permutation to restore order
+fixes $E$. The same statement holds at $b=0$.
+
+It follows by equality of support functions in the plane that
+\begin{equation}\label{planar}
+ \{(u_i,\ww\cdot\vis):\vis\in K_{n,k}\}
+       =\{(\Tr XE,\Tr XA):X\text{ a real density matrix of order }n\}.
+\end{equation}
+Choose $X$ representing the indicated point, let $z$ be a real unit
+top eigenvector of $A$ and put $s=z^{\mathsf T}Xz$.
+At $X=zz^{\mathsf T}$ the second coordinate is maximal, so
+$z^{\mathsf T}Ez=q_i$. The spectral gap gives
+$\Tr XA\leq \lambda-\Delta(1-s)$. On the other hand, by splitting
+$z$ with $E$ and $I-E$,
+\[
+ \sqrt s=\|X^{1/2}z\|
+ \leq \sqrt{u_i q_i}+\sqrt{(1-u_i)(1-q_i)}.
+\]
+Here the squared operator norm of $X^{1/2}E$ is bounded by its
+squared Hilbert--Schmidt norm $\Tr XE$, and likewise for $I-E$.
+Subtract the square from one to obtain the first inequality.
+Multiplying the difference of square roots in \eqref{distance}
+by the corresponding sum gives $q_i-u_i$. The sum is at most
+one by Cauchy--Schwarz.
+
+For $n=2$ the spectral inequality is an equality. Choose a unit
+vector with components of lengths $\sqrt{u_i}$ and $\sqrt{1-u_i}$
+along the two lines of $E$ and $I-E$, with signs chosen to agree
+with $z$. Its pure state realizes equality in the first bound
+by \eqref{planar}. Finally, for $\ww=\mathbf e_i$ we have
+$q_i=1$, $\Delta=1$ and a point with $u_i=0$, giving equality
+throughout.
 \end{proof}
 
-If arbitrary-noise visibilities below $1/n$ are of interest, replace
-each of them by $1/n$ before testing (c). A uniform replacement is
-available on any reported coordinate without affecting the others.
-For equal weights symmetry makes all $q_i$ equal to
-$\lambda(\mathbf1)/k$, proving the equal-noise assertion.
+For instance, a score loss of at most one hundredth of the gap
+puts every coordinate within $0.1$ of its target. At a target
+coordinate equal to zero or one the first bound improves $0.1$
+to $0.01$. At a multiple largest root a whole face can attain the
+same score, as in the preceding section.
 
-\subsection{Two ways to read the boundary}
+\subsection{Two examples of the support formula}
 
-For two outcomes the polynomial is
+For two outcomes,
 \[
- p_{\ww}(u)=u^2-u\sum_iw_i+\tfrac12\sum_{i<j}w_iw_j.
+ p_{\ww}(u)=u^2-u\sum_iw_i+\tfrac12\sum_{i<j}w_iw_j,\qquad
+ \lambda(\ww)=\tfrac12\left(\sum_iw_i+\|\ww\|_2\right).
 \]
-Its largest root is $(\|\ww\|_1+\|\ww\|_2)/2$.
-The exact uniform-noise visibilities $v_i=2u_i-1\geq0$ are therefore
-compatible precisely on $\sum_i v_i^2\leq1$, by Cauchy--Schwarz and
-the test $\ww=\mathbf v$. Here the vector norms are Euclidean and
-$\ell^1$ norms as indicated.
+Thus $K_{2,k}$ is the ball of radius $1/2$ centered at
+$\mathbf1/2$. In visibility coordinates $v_i=2u_i-1$ the test
+is $\sum_i v_i^2\leq1$, including all signs.
 
-For three four-outcome measurements of the type in
-\cite[Eq.~(14)]{DF}, equal weights give the common arbitrary-noise
-visibility $(1+\cos(\pi/9))/3$. Giving the settings weights $2,3,5$
-yields instead
+For three four-outcome measurements as in \cite[Eq.~(14)]{DF},
+equal weights give a common arbitrary-noise visibility
+$(1+\cos(\pi/9))/3$. Taking weights $2,3,5$ gives
 \[
  p_{\ww}(u)=u\bigl(u^3-10u^2+\tfrac{93}{4}u-\tfrac{45}{4}\bigr).
 \]
-Write $\lambda$ for its largest zero and $D=3\lambda^2-20\lambda+93/4$.
-The first coordinate of the supporting tuple is
-\[
- q_1=\frac{\lambda^2-6\lambda+45/8}{D}.
-\]
+Write $\lambda$ for its largest zero and
+$D=3\lambda^2-20\lambda+93/4$. From \eqref{derivative}
+the first coordinate at the maximum is
+$q_1=(\lambda^2-6\lambda+45/8)/D$.
 The other two follow by interchanging the weights in the derivative
-of $u^3-(\sum w_i)u^2+\tfrac34(\sum_{i<j}w_iw_j)u-\tfrac38w_1w_2w_3$.
-The same parent procedure thus gives a point on the asymmetric
-boundary without optimizing over parent matrices.
+of $u^3-(\sum w_i)u^2+\tfrac34(\sum_{i<j}w_iw_j)u
+-\tfrac38w_1w_2w_3$. Formula~\eqref{optimal} realizes this asymmetric
+point without a search over parents.
 
 \section{Verification on a fourth setting}\label{check}
 
@@ -657,14 +1088,50 @@ also computes all eight power sums directly and compares them to
 Newton sums. It checks the cyclic identities on the four triples, the
 weighted polynomial identity and the conditional span through degree
 eight on those triples, and the fourth-moment gap $3/8$ for $(P,P)$.
-The tests use the Python standard library and exact arithmetic.
+These tests use the Python standard library and exact arithmetic.
+A second program, \texttt{check\_geometry.py}, compares the spectra
+in \eqref{chain} with the differential recurrence, constructs
+maximizing chains and checks the coordinate bounds numerically.
+It also verifies the leading polynomial in the penalty limit
+using exact finite differences in the penalty parameter.
+
+\subsection{Scope of the formal proofs}
+
+The Lean 4 files use finite index types for the settings, outcomes
+and matrix coordinates. The state variable $d\rho$ has normalized
+trace one. All theorem names below are in the namespace
+\texttt{Unbiased.Measurements}. The theorem \texttt{rigidity} proves
+Theorem~\ref{main}, including \eqref{weighted} for any subtuple. The formal proof uses finite powers and compressions.
+The quantitative identity for the defect in Proposition~\ref{defect}
+and its stability consequences are proved here by the logarithmic
+expansion.
+
+For Theorem~\ref{joint}, \texttt{signed\_compatibility} gives both
+equalities in \eqref{one} and the signed tests. Theorems
+\texttt{sharp} and \texttt{arbitrary\_noise} give the attaining parent
+and the criterion with a uniform floor. With at least one positive
+weight, \texttt{gradient\_parent} identifies the Fréchet derivative
+with the scores of the normalized top projections. The theorem
+\texttt{equation17} gives the conditional projection identity of
+\cite[Eq.~(17)]{DF} for each setting and each label.
+
+The formal proofs end with these measurement results. The lift, face
+classification and coordinate bound in Sections~\ref{lift}--\ref{loss}
+are separate mathematical arguments. The distribution includes the
+sources and a rebuild log for 62 modules and their aggregate import.
+The axiom check covers 318 theorems and lemmas and 95 definitions
+and abbreviations. It reports only propositional extensionality,
+classical choice and soundness of quotients.
 
 \section*{Acknowledgment}
-The author set the research objective and requested explicit proofs
-and reproducible tests. Astra, an OpenAI Codex assistant, identified the
-questions in \cite{DF}, developed the resolvent and moment arguments,
-derived the noise region, examined related work, and wrote the
-manuscript and the verification program.
+The author set the research objectives and asked for explicit proofs
+and reproducible checks, with particular emphasis on formalizing the
+main theorems. Astra, an OpenAI assistant in Codex, identified the
+questions in \cite{DF}, developed the moment and resolvent arguments,
+and wrote the first manuscript and its verification program. For this
+revision Astra (GPT-6.3 Astra) derived the signed region, the
+semidefinite lift and its geometric consequences, checked related
+work, wrote the Lean proofs and tests, and revised the manuscript.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -673,6 +1140,16 @@ C. Carmeli, G. Cassinelli and A. Toigo,
 \emph{Constructing extremal compatible quantum observables by means
 of two mutually unbiased bases},
 \href{https://arxiv.org/abs/1904.09451}{arXiv:1904.09451} (2019).
+
+\bibitem{CHT}
+C. Carmeli, T. Heinosaari and A. Toigo,
+\emph{Quantum incompatibility witnesses},
+\href{https://arxiv.org/abs/1812.02985}{arXiv:1812.02985} (2018).
+
+\bibitem{Chen}
+bochencs, \emph{The selected-sum inequality at arbitrary projection rank},
+\href{https://github.com/bochencs/pc90448-selected-projector-sum-designolle-farkas-bound/blob/f2e85d7ed4cf04d24c21d89132b49b0303b90e8c/PROOF.md}{GitHub manuscript},
+19 December 2026.
 
 \bibitem{DF}
 S. Designolle and M. Farkas,
@@ -710,5 +1187,40 @@ coding}, IEEE Trans. Inform. Theory \textbf{69} (2023), 3814--3824.
 D. Ganz, \emph{Sharp universal incompatibility of three four-outcome
 quantum measurements}, \href{https://hexagonmath.org/2612.00398v1}{Hexagon
 2612.00398v1} (2026).
+
+\bibitem{Marcus}
+A. W. Marcus, \emph{Polynomial convolutions and (finite) free
+probability}, \href{https://arxiv.org/abs/2108.07054}{arXiv:2108.07054}
+(2021).
+
+\bibitem{vone}
+Z. Nie, \emph{Spectral rigidity and joint measurability of $k$-fold
+unbiased measurements},
+\href{https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/8d02d6c2928021bced31ec461f947e08e9fbe656}{version 1.0},
+19 December 2026.
+
+\bibitem{RG}
+M. Ramana and A. J. Goldman,
+\emph{Some geometric results in semidefinite programming},
+\href{https://doi.org/10.1007/BF01100204}{J. Global Optim. \textbf{7}
+(1995), 33--50}.
+
+\bibitem{SP}
+J. Saunderson and P. A. Parrilo,
+\emph{Polynomial-sized semidefinite representations of derivative
+relaxations of spectrahedral cones},
+\href{https://arxiv.org/abs/1208.1443}{arXiv:1208.1443} (2012).
+
+\bibitem{ZC}
+X. Zhang and Z. Cui, \emph{Selected sums of projectors and higher
+unbiasedness},
+\href{https://github.com/DelicateNorman/measurement-selected-sums/blob/b7fdec0e17848dd32624649d7e24a223d0399bd9/submission/proof.md}{GitHub manuscript},
+19 December 2026.
+
+\bibitem{ZClayers}
+X. Zhang and Z. Cui, \emph{Selected sums for 128 settings or
+sufficiently many outcomes},
+\href{https://github.com/DelicateNorman/measurement-layers/tree/86da194ddde3d7034f927fc15040922b7b1e842e}{GitHub manuscript},
+consulted 21 December 2026.
 \end{thebibliography}
 \end{document}

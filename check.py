@@ -104,7 +104,8 @@ def main():
             for u in range(3):
                 assert cycle(A[u:]+A[:u])==Z
         test(triple,[2,3,5])
-    test([P,Q,R],[0,3,1])
+    for w in ([0,3,1], [-2,0,0], [-2,1,-5], [-5,-1,-3], [0,0,0]):
+        test([P,Q,R],w)
     assert gap([P,P])>0
     assert gap([P,Q,R])==0
     from collections import Counter
@@ -117,4 +118,6 @@ def main():
     assert gap([P,Q,R,T])==F(3,256)
     print("All exact checks passed.")
 if __name__=="__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so assertions remain enabled.")
     main()

@@ -1,0 +1,21 @@
+Weighted spectra and conditional powers [2, 3, 5] OK
+Weighted spectra and conditional powers [2, 3, 5] OK
+Weighted spectra and conditional powers [2, 3, 5] OK
+Weighted spectra and conditional powers [2, 3, 5] OK
+Weighted spectra and conditional powers [0, 3, 1] OK
+Weighted spectra and conditional powers [-2, 0, 0] OK
+Weighted spectra and conditional powers [-2, 1, -5] OK
+Weighted spectra and conditional powers [-5, -1, -3] OK
+Weighted spectra and conditional powers [0, 0, 0] OK
+First possible gap 4 3/8
+First possible gap 6 0
+Fourth compression counts [(1024, 192), (9216, 64)]
+First possible gap 8 3/256
+All exact checks passed.
+Feasible backward chains and support optima: 1408
+Planar projection tests in five directions: 2128
+Coordinate loss comparisons: 4356
+Binary equality cases: 520
+Exact leading penalty coefficients and monotone limits: 112
+Worked examples for n = 4 passed.
+All geometry checks passed.
