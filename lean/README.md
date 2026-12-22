@@ -6,7 +6,7 @@ The entry point [Unbiased.lean](Unbiased.lean) imports [Rigidity](Unbiased/Rigid
 
 In the namespace `Unbiased.Measurements`, I is the finite type of k settings, L the finite type of n labels and D a nonempty finite type of d matrix coordinates. The effects are complex positive semidefinite matrices summing to the identity at each setting. Theorem 1.1 starts at k ≥ 2 and the formal statement also allows n = 1. The compatibility results use k,n ≥ 2. The normalized trace is Tr/d. A state variable T is d times a density matrix, so its normalized trace is one. The coordinate u used by `channel` is the coefficient on the selected projection in Eq. (4).
 
-## Which statements were checked?
+## Verified measurement theorems
 
 | Paper | Declaration or file | Scope |
 |---|---|---|
