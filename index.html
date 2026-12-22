@@ -49,13 +49,13 @@ h2{font-size:clamp(1.42rem,3vw,1.75rem)}
 <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0">Version 2.0</a>
 <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/archive/refs/tags/v2.0.zip">Archive</a>
 </nav>
-<h2>Do the algebraic and spectral definitions of <i>k</i>-fold unbiased measurements agree at arbitrary rank?</h2>
+<h2>Algebraic and spectral criteria for k-fold unbiasedness</h2><p>Do the algebraic and spectral definitions of <i>k</i>-fold unbiased measurements agree at arbitrary rank?</p>
 <p><a href="https://arxiv.org/abs/2609.20728v1">Designolle and Farkas</a> gave two definitions and asked about their equivalence in Section VI. Pick one outcome at each setting. How can the spectrum of their sum force an operator identity on every outcome space?</p>
 <p><a href="paper.pdf#page=2">Theorem 1.1</a> proves equivalence from arbitrary positive operator-valued measurements. With <i>k</i> settings, just the averaged even moments of orders 2 through 2<i>k</i> suffice. All real weighted spectra then follow. <a href="paper.pdf#page=8">Proposition 3.1</a> gives the first defect as a sum of squares. The <a href="paper.pdf#page=18">four-setting example</a> passes seven moments and misses the eighth by 3/256.</p>
-<h2>How much unequal noise allows a joint measurement?</h2>
+<h2>Joint measurability under unequal noise</h2><p>How much unequal noise allows a joint measurement?</p>
 <p>For one fixed string of projections, vary the density matrix and collect the expectation vectors. <a href="paper.pdf#page=3">Theorem 1.2</a> identifies this set with the exact joint measurement region, even for negative depolarizing parameters. It also equals the score region of arbitrary parents.</p>
 <p>Every signed supporting value is the largest root obtained by applying the factors 1 − (<i>w</i>ᵢ/<i>n</i>) d/d<i>t</i> to <i>t</i><sup><i>n</i></sup>. The top projections give a parent, proving the conditional identity in <a href="https://arxiv.org/abs/2609.20728v1">Eq. (17)</a> at equal weights. For arbitrary noise use the nonnegative tests in <a href="paper.pdf#page=11">Section 4.2</a>.</p>
-<h2>Can one test compatibility by a single matrix inequality?</h2>
+<h2>Direct linear matrix inequalities for compatibility</h2><p>Can one test compatibility by a single matrix inequality?</p>
 <p>A <a href="paper.pdf#page=13">chain of density matrices</a> gives a semidefinite lift independent of the outcome rank. Setting <i>m</i> coordinates to zero gives a scaled copy of a smaller body. For at least two settings, only the binary case has a direct linear matrix inequality in the original variables. The obstruction is a <a href="paper.pdf#page=16">nonexposed extreme point</a>. A <a href="paper.pdf#page=17">sharp coordinate estimate</a> controls nearly optimal scores. These results also describe the abstract body when no measurement realization is known.</p>
 <section lang="zh">
 <h2>多重无偏量子测量的谱刚性与联合可测性</h2>
@@ -66,5 +66,5 @@ h2{font-size:clamp(1.42rem,3vw,1.75rem)}
 <p><a href="lean/verification.txt">Lean audit</a> · <a href="check.py">Exact checks</a> · <a href="check_geometry.py">Geometry checks</a> · <a href="checks.txt">Results</a> · <a href="SHA256SUMS">SHA-256</a></p>
 <footer>
 <p>Zirun Nie (2026). <cite>Spectral rigidity and joint measurability of k-fold unbiased measurements</cite>. <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0">Version 2.0</a>, 22 December 2026. <a href="CITATION.cff">Cite</a> · <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0">Original version</a></p>
-<p>The author set the research goals and asked for full proofs and reproducible checks. Astra, an OpenAI assistant in Codex, identified the questions, developed the arguments and wrote the manuscript and tests. For this revision GPT-6.3 Astra derived the signed region and its geometry and wrote the Lean proofs.</p>
+<p>I set the research goals and asked for full proofs and reproducible checks. I wrote part of the abstract and the closing text. Astra, an AI assistant from OpenAI, identified the questions, developed the arguments and wrote the manuscript and tests. For this revision Astra (GPT-6.3 Astra) derived the signed region and its geometry and wrote the Lean proofs.</p>
 </footer></main></body></html>
