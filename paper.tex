@@ -59,7 +59,7 @@ For at least two settings and three or more outcomes, any such
 semidefinite description requires auxiliary variables. These geometric
 results hold even when the existence of an unbiased tuple is unknown.
 
-\section{What a selected sum determines}
+\section{Spectral conditions for unbiased measurements}
 
 Choose one outcome from each of four projective quantum measurements
 and add the four projections. Suppose we know the eigenvalues of every
@@ -354,7 +354,7 @@ operator then belongs to the span of $W_L$ for subsets of the revealed
 settings, as each ordering of the surviving labels has the same number
 of extensions. This reduction has no degree restriction.
 
-\section{The first missed moment}\label{error}
+\section{The first nonzero moment defect}\label{error}
 
 We now assume only that the measurements are projective. The ranks
 may vary and may be zero. For a family $J$ of settings put
@@ -554,7 +554,7 @@ order that starts with $T$ followed by $x$. The triangle inequality
 over the $2^{h-1}$ subsets completes the proof.
 \end{proof}
 
-\section{From one string to all marginals}\label{noise}
+\section{Joint measurability and marginal constraints}\label{noise}
 
 Assume Theorem~\ref{main}(i). For the moment fix a real weight
 vector $\ww$ of any sign. All strings give the same multiset of
@@ -621,7 +621,7 @@ So $\widehat{\mathbf u}\in K(P)$, and its exact parent satisfies
 the original inequalities. This proves the arbitrary-noise statement
 of Theorem~\ref{joint}.
 
-\subsection{Why the optimal vector can be unique at high rank}
+\subsection{Uniqueness of the maximizing vector}
 
 We record the root argument in a form that also applies to the abstract
 body $K_{n,k}$. For $w_i=0$ the corresponding factor in the defining
@@ -689,7 +689,7 @@ Compactness and uniqueness imply $\qv'\to\qv$ since every cluster
 point maximizes at $\ww$. This proves the Fréchet derivative formula
 without differentiating an eigenvector.
 
-\section{A chain of small semidefinite constraints}\label{lift}
+\section{Semidefinite representation}\label{lift}
 
 Equation~\eqref{one} reduces the compatibility problem to a single
 $d$-dimensional state. A tuple of large rank may still have $d$ far
@@ -819,7 +819,7 @@ their pairwise products is $(1-1/n)\sum_{i<j}w_iw_j$. In particular
 $K_{n,k}$ has dimension $k$. When $n=1$ its support is
 $\sum_iw_i$ and it is the single point $\mathbf1$.
 
-\subsection{A large penalty deletes outcomes}
+\subsection{The limit under a diverging coordinate penalty}
 
 Let $m=|J|>0$. If $m\geq n$, the largest root for weights
 $-\mathbf1_J$ is strictly negative. The first $n$ negative steps
@@ -911,7 +911,7 @@ preceding paragraph. A multiple top root would give a maximizing
 face containing $F_J$, since its active indices must all belong
 to $J$. Thus $\vis$ is nonexposed.
 
-\subsection{When a lift is necessary}
+\subsection{Necessity of auxiliary variables}
 
 A spectrahedron in the original coordinates is a set
 $\{\vis:L(\vis)\succeq0\}$ for some symmetric affine matrix pencil
@@ -954,7 +954,7 @@ Its upper endpoint is nonexposed, while the origin is exposed by
 $(-1,-1,-1)$.
 \end{example}
 
-\section{How much does near optimality determine?}\label{loss}
+\section{Coordinate estimates for nearly optimal measurements}\label{loss}
 
 An exposed optimum may be hard to distinguish from a nearby point
 using only a measured score. We give a bound in the units of the
@@ -1095,7 +1095,7 @@ maximizing chains and checks the coordinate bounds numerically.
 It also verifies the leading polynomial in the penalty limit
 using exact finite differences in the penalty parameter.
 
-\subsection{Scope of the formal proofs}
+\subsection{Scope of the Lean proofs}
 
 The Lean 4 files use finite index types for the settings, outcomes
 and matrix coordinates. The state variable $d\rho$ has normalized
@@ -1124,14 +1124,7 @@ and abbreviations. It reports only propositional extensionality,
 classical choice and soundness of quotients.
 
 \section*{Acknowledgment}
-The author set the research objectives and asked for explicit proofs
-and reproducible checks, with particular emphasis on formalizing the
-main theorems. Astra, an OpenAI assistant in Codex, identified the
-questions in \cite{DF}, developed the moment and resolvent arguments,
-and wrote the first manuscript and its verification program. For this
-revision Astra (GPT-6.3 Astra) derived the signed region, the
-semidefinite lift and its geometric consequences, checked related
-work, wrote the Lean proofs and tests, and revised the manuscript.
+I set the research objectives and asked for explicit proofs and reproducible checks, with particular emphasis on formalizing the main theorems. I wrote part of the abstract and the closing text. Astra, an AI assistant from OpenAI, identified the questions in \cite{DF}, developed the moment and resolvent arguments, and wrote the first manuscript and its verification program. For this revision Astra (GPT-6.3 Astra) derived the signed region, the semidefinite lift and its geometric consequences, checked related work, wrote the Lean proofs and tests, and revised the manuscript.
 
 \begin{thebibliography}{99}
 \raggedright
