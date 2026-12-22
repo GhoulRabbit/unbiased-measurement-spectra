@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spectral rigidity and joint measurability of k-fold unbiased measurements · Zirun Nie</title>
-<meta name="description" content="Designolle–Farkas k-fold unbiased measurements at arbitrary rank. A finite moment test, the signed joint measurability region, a semidefinite lift, the full face structure and Lean 4 proofs of the measurement theorems.">
+<meta name="description" content="Designolle–Farkas k-fold unbiased measurements at arbitrary rank. A finite moment test, the signed joint measurability region, a semidefinite lift, the full face structure and Lean 4 proofs of Theorems 1.1–1.3.">
 <meta name="citation_title" content="Spectral rigidity and joint measurability of k-fold unbiased measurements">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/19">
@@ -34,7 +34,7 @@ a,code{overflow-wrap:anywhere}
 nav a{display:inline-block}
 h2{font-size:clamp(1.42rem,3vw,1.75rem)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Spectral rigidity and joint measurability of k-fold unbiased measurements", "headline": "Spectral rigidity and joint measurability of k-fold unbiased measurements", "author": {"@type": "Person", "name": "Zirun Nie", "affiliation": {"@type": "Organization", "name": "Qiuzhen College, Tsinghua University"}}, "datePublished": "2026-12-19", "dateModified": "2026-12-22", "version": "2.0", "url": "https://ghoulrabbit.github.io/unbiased-measurement-spectra/", "description": "Designolle–Farkas k-fold unbiased measurements at arbitrary rank. A finite moment test, the signed joint measurability region, a semidefinite lift, the full face structure and Lean 4 proofs of the measurement theorems.", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://ghoulrabbit.github.io/unbiased-measurement-spectra/paper.pdf"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Spectral rigidity and joint measurability of k-fold unbiased measurements", "headline": "Spectral rigidity and joint measurability of k-fold unbiased measurements", "author": {"@type": "Person", "name": "Zirun Nie", "affiliation": {"@type": "Organization", "name": "Qiuzhen College, Tsinghua University"}}, "datePublished": "2026-12-19", "dateModified": "2026-12-22", "version": "2.0", "url": "https://ghoulrabbit.github.io/unbiased-measurement-spectra/", "description": "Designolle–Farkas k-fold unbiased measurements at arbitrary rank. A finite moment test, the signed joint measurability region, a semidefinite lift, the full face structure and Lean 4 proofs of Theorems 1.1–1.3.", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://ghoulrabbit.github.io/unbiased-measurement-spectra/paper.pdf"}}</script>
 </head>
 <body><main>
 <header>
@@ -45,7 +45,8 @@ h2{font-size:clamp(1.42rem,3vw,1.75rem)}
 <nav aria-label="Research files">
 <a href="paper.pdf">Read the paper</a>
 <a href="paper.tex">LaTeX</a>
-<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/v2.0/lean/README.md">Lean proofs</a>
+<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/main/lean/README.md">Theorems 1.1 and 1.2</a>
+<a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/main/lean-geometry/README.md">Theorem 1.3</a>
 <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0">Version 2.0</a>
 <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/archive/refs/tags/v2.0.zip">Archive</a>
 </nav>
@@ -62,8 +63,8 @@ h2{font-size:clamp(1.42rem,3vw,1.75rem)}
 <p>Designolle 与 Farkas 在第六节提出，多重无偏测量的代数条件和谱条件在任意秩下是否等价？两者等价。每台仪器各取一个结果，把这些效应矩阵相加。对所有选法取平均，只须检查第 2、4、…、2k 阶迹矩。对投影测量，第一次偏离的大小可精确写成一组平方和。</p><p>不同测量加上不同强度的噪声，何时存在一次联合测量？只要固定每台仪器的一个结果，让同一个量子态在这些投影上取期望，就能得到整个相容区域。每个测量可有负的去极化参数。即使尚未知相应的测量是否存在，标量多项式定义的区域也有一个小型半正定表示。至少两台仪器、每台至少三个结果时，任何这样的表示都需要辅助变量。</p>
 </section>
 <h2>Verification</h2>
-<p>The <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/v2.0/lean/README.md">Lean 4 guide</a> covers the measurement results in Theorems 1.1 and 1.2 and Eq. (17) of the source paper. The quantitative defect, stability, lift, faces and coordinate estimate have separate proofs in the manuscript.</p>
-<p><a href="lean/verification.txt">Lean audit</a> · <a href="check.py">Exact checks</a> · <a href="check_geometry.py">Geometry checks</a> · <a href="checks.txt">Results</a> · <a href="SHA256SUMS">SHA-256</a></p>
+<p>The <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/main/lean/README.md">measurement library</a> proves Theorems 1.1 and 1.2 and Eq. (17) of Designolle and Farkas. The <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/main/lean-geometry/README.md">geometry library</a> proves Theorem 1.3 for all n, k ≥ 2. The proof supplement was added on 23 December 2026. Propositions 3.1, 3.2 and 7.1 have separate proofs in the paper.</p>
+<p><a href="lean/verification.txt">Measurement audit</a> · <a href="lean-geometry/verification.txt">Geometry audit</a> · <a href="check.py">Exact checks</a> · <a href="check_geometry.py">Geometry checks</a> · <a href="checks.txt">Results</a> · <a href="SHA256SUMS">SHA-256</a></p>
 <footer>
 <p>Zirun Nie (2026). <cite>Spectral rigidity and joint measurability of k-fold unbiased measurements</cite>. <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0">Version 2.0</a>, 22 December 2026. <a href="CITATION.cff">Cite</a> · <a href="https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0">Original version</a></p>
 <p>I set the research goals and asked for full proofs and reproducible checks. I wrote part of the abstract and the closing text. Astra, an AI assistant from OpenAI, identified the questions, developed the arguments and wrote the manuscript and tests. For this revision Astra (GPT-6.3 Astra) derived the signed region and its geometry and wrote the Lean proofs.</p>

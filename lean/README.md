@@ -17,7 +17,7 @@ In the namespace `Unbiased.Measurements`, I is the finite type of k settings, L 
 | At least one weight positive | [top_rank](Unbiased/TopRank.lean), [exposed_direction](Unbiased/ExposedDirection.lean), [peak_gradient and gradient_parent](Unbiased/Gradient.lean) | The top rank is d/n. There is a unique maximizing vector. The Fréchet derivative is its linear score functional. Other weights may be negative. |
 | Designolle–Farkas Eq. (17) | [equation17](Unbiased/EqualSetting.lean) | For each setting and label the sum of the equal-weight top projections over strings carrying that label, divided by n^(k−1), equals the specified channel with coefficient λ(1)/k. |
 
-The formal proof of the moment criterion uses a finite-power argument. The logarithmic expansion and the quantitative estimates of Propositions 3.1 and 3.2 are separate arguments in the paper. The abstract lift and face theorem, Proposition 7.1 and the quaternionic example lie outside the formal proofs. The examples have separate executable checks. No theorem here establishes existence of unbiased tuples at every k,n.
+The formal proof of the moment criterion uses a finite-power argument. The logarithmic expansion and the quantitative estimates of Propositions 3.1 and 3.2 are separate arguments in the paper. The separate [geometry library](../lean-geometry/README.md) proves Theorem 1.3, including the semidefinite lift, the faces and the criterion for a direct matrix inequality. Proposition 7.1 and the quaternionic example are treated in the paper. The examples have separate executable checks. No theorem here establishes existence of unbiased tuples at every k,n.
 
 ## Rebuild
 

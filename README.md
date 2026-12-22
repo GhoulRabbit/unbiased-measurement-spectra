@@ -2,7 +2,7 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 22 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Lean proof guide](lean/README.md) · [Manuscript page](https://ghoulrabbit.github.io/unbiased-measurement-spectra/) · [Version 2.0](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0) · [Original version](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0)
+[Paper](paper.pdf) · [Source](paper.tex) · [Theorems 1.1 and 1.2](lean/README.md) · [Theorem 1.3](lean-geometry/README.md) · [Manuscript page](https://ghoulrabbit.github.io/unbiased-measurement-spectra/) · [Version 2.0](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0) · [Original version](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0)
 
 ## Algebraic and spectral criteria for k-fold unbiasedness
 
@@ -41,9 +41,11 @@ Designolle 与 Farkas 在第六节提出，多重无偏测量的代数条件和�
 - Compile [paper.tex](paper.tex) three times with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 - Run `python check.py` for the integer quaternion calculations, signed examples and exact moment errors. This uses the Python standard library.
 - Run `python check_geometry.py` for the matrix recursion, majorization witnesses, projected pencils, loss bounds and exact finite differences in the large-penalty limit. The floating-point checks are numerical tests. The runs here used Python 3.12.14 and NumPy 2.3.5. [Run output](checks.txt) and [SHA-256 manifest](SHA256SUMS) are included.
-- The [Lean guide](lean/README.md) maps Theorems 1.1 and 1.2 and the original Eq. (17) to the source. The explicit defect and stability estimates and the results of Sections 5–7 have mathematical proofs in the paper. They are outside the Lean audit.
+- The [measurement proofs](lean/README.md) cover Theorems 1.1 and 1.2 and Eq. (17) of Designolle and Farkas. The [geometry proof](lean-geometry/README.md) establishes Theorem 1.3 for all n, k ≥ 2. Its final declaration is [Lift96.geometry](lean-geometry/LiftProof/Geometry.lean). See the [measurement audit](lean/verification.txt) and the [geometry audit](lean-geometry/verification.txt). Propositions 3.1, 3.2 and 7.1 have separate proofs in the paper.
 
 ## Version history
+
+The Lean supplement of 23 December 2026 adds a proof of Theorem 1.3 to the two proofs accompanying Version 2.0. Both proof directories build independently. They share the determinant identity in RowDet.lean. The versioned manuscript and archives are unchanged.
 
 [Version 1.0](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0) appeared on 19 December 2026 with the equivalence, moment test, defect identity and nonnegative noise analysis. [Version 2.0](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0) adds signed compatibility, the realization by one string, the geometric results, the formal proofs and an updated comparison with related work. [Download the versioned archive](https://github.com/GhoulRabbit/unbiased-measurement-spectra/archive/refs/tags/v2.0.zip).
 
