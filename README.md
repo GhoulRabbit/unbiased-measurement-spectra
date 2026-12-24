@@ -1,6 +1,6 @@
 # Spectral rigidity and joint measurability of k-fold unbiased measurements
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 22 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · Revised 24 December 2026
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Theorems 1.1 and 1.2](lean/README.md) · [Theorem 1.3](lean-geometry/README.md) · [Manuscript page](https://ghoulrabbit.github.io/unbiased-measurement-spectra/) · [Version 2.0](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0) · [Original version](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0)
 
@@ -44,6 +44,8 @@ Designolle 与 Farkas 在第六节提出，多重无偏测量的代数条件和�
 - The [measurement proofs](lean/README.md) cover Theorems 1.1 and 1.2 and Eq. (17) of Designolle and Farkas. The [geometry proof](lean-geometry/README.md) establishes Theorem 1.3 for all n, k ≥ 2. Its final declaration is [Lift96.geometry](lean-geometry/LiftProof/Geometry.lean). See the [measurement audit](lean/verification.txt) and the [geometry audit](lean-geometry/verification.txt). Propositions 3.1, 3.2 and 7.1 have separate proofs in the paper.
 
 ## Version history
+
+The revision of 24 December 2026 identifies the scope of the Lean proofs in the section on formal verification and links to the [proofs and verification scripts](https://github.com/GhoulRabbit/unbiased-measurement-spectra/archive/6e020cc25bbd16579bfb73ab5db38163a3681c91.zip) in the Acknowledgment. The mathematical statements and proofs are unchanged.
 
 The Lean supplement of 23 December 2026 adds a proof of Theorem 1.3 to the two proofs accompanying Version 2.0. Both proof directories build independently. They share the determinant identity in RowDet.lean. The versioned manuscript and archives are unchanged.
 

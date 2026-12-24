@@ -40,7 +40,7 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Spectral rigidity and joint measurability\\of {\itshape k}-fold unbiased measurements\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 22 December 2026
+\vspace{3pt}Version 2.0, revised 24 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -1099,7 +1099,8 @@ using exact finite differences in the penalty parameter.
 
 The Lean 4 files use finite index types for the settings, outcomes
 and matrix coordinates. The state variable $d\rho$ has normalized
-trace one. All theorem names below are in the namespace
+trace one. The results for
+Theorems~\ref{main} and~\ref{joint} are in the namespace
 \texttt{Unbiased.Measurements}. The theorem \texttt{rigidity} proves
 Theorem~\ref{main}, including \eqref{weighted} for any subtuple. The formal proof uses finite powers and compressions.
 The quantitative identity for the defect in Proposition~\ref{defect}
@@ -1115,16 +1116,24 @@ with the scores of the normalized top projections. The theorem
 \texttt{equation17} gives the conditional projection identity of
 \cite[Eq.~(17)]{DF} for each setting and each label.
 
-The formal proofs end with these measurement results. The lift, face
-classification and coordinate bound in Sections~\ref{lift}--\ref{loss}
-are separate mathematical arguments. The distribution includes the
-sources and a rebuild log for 62 modules and their aggregate import.
-The axiom check covers 318 theorems and lemmas and 95 definitions
-and abbreviations. It reports only propositional extensionality,
-classical choice and soundness of quotients.
+The separate Lean project \texttt{lean-geometry} proves
+Theorem~\ref{geometry} as \texttt{Lift96.geometry}. It verifies the support function,
+the semidefinite lift, the classification of faces and extreme points,
+and the criterion for $K_{n,k}$ to be a spectrahedron. The coordinate
+estimate in Section~\ref{loss} is proved separately in the text.
+Both axiom audits list only propositional extensionality, classical
+choice and soundness of quotients.
 
 \section*{Acknowledgment}
 I set the research objectives and asked for explicit proofs and reproducible checks, with particular emphasis on formalizing the main theorems. I wrote part of the abstract and the closing text. Astra, an AI assistant from OpenAI, identified the questions in \cite{DF}, developed the moment and resolvent arguments, and wrote the first manuscript and its verification program. For this revision Astra (GPT-6.3 Astra) derived the signed region, the semidefinite lift and its geometric consequences, checked related work, wrote the Lean proofs and tests, and revised the manuscript.
+
+The Lean~4 proofs, verification logs and the scripts \texttt{check.py}
+and \texttt{check\_geometry.py} are publicly available at
+\href{https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/6e020cc25bbd16579bfb73ab5db38163a3681c91}{\nolinkurl{github.com/GhoulRabbit/unbiased-measurement-spectra}},
+commit \href{https://github.com/GhoulRabbit/unbiased-measurement-spectra/archive/6e020cc25bbd16579bfb73ab5db38163a3681c91.zip}{\texttt{6e020cc25bbd}}.
+The directory \texttt{lean} contains the proofs of Theorems~\ref{main}
+and~\ref{joint}. The proof of Theorem~\ref{geometry} is in
+\texttt{lean-geometry}.
 
 \begin{thebibliography}{99}
 \raggedright
