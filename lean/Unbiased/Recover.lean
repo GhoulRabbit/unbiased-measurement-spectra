@@ -11,7 +11,7 @@ theorem eval_block (P : I → Ω → R) (ω : Ω) (m : ℕ) (J : Finset I) :
     block P m J ω = block (fun i => P i ω) m J := by
   induction m generalizing J with
   | zero => by_cases h : J = ∅ <;> simp [block,h]
-  | succ m ih => simp only [block,sum_apply,Pi.mul_apply,Pi.add_apply,ih]
+  | succ m ih => simp only [block,Finset.sum_apply,Pi.mul_apply,Pi.add_apply,ih]
 
 theorem eval_W (P : I → Ω → R) (ω : Ω) (J : Finset I) :
     W P J ω = W (fun i => P i ω) J := eval_block _ _ _ _
@@ -44,7 +44,7 @@ theorem even_to_algebraic (tests : M.EvenTest (Fintype.card I)) : M.Algebraic :=
   intro a x
   have h : (univ.erase x).card < Fintype.card I :=
     (card_erase_lt_of_mem (mem_univ x)).trans_eq card_univ
-  exact M.truncated tests _ _ (not_mem_erase _ _) h a
+  exact M.truncated tests _ _ (notMem_erase _ _) h a
 
 end Measurements
 end Unbiased

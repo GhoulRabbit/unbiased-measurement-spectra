@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · Revised 24 D
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Theorems 1.1 and 1.2](lean/README.md) · [Theorem 1.3](lean-geometry/README.md) · [Manuscript page](https://ghoulrabbit.github.io/unbiased-measurement-spectra/) · [Version 2.0](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v2.0) · [Original version](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/v1.0)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [algebra and spectra](lean/README.md) and [geometry](lean-geometry/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/unbiased-measurement-spectra/tree/9133ff24fff0383f2fb535ce5e1822e47d0b1c93). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Algebraic and spectral criteria for k-fold unbiasedness
 
 Do algebraic and spectral k-fold unbiased measurements agree at arbitrary rank?
@@ -40,8 +42,8 @@ Designolle 与 Farkas 在第六节提出，多重无偏测量的代数条件和�
 
 - Compile [paper.tex](paper.tex) three times with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 - Run `python check.py` for the integer quaternion calculations, signed examples and exact moment errors. This uses the Python standard library.
-- Run `python check_geometry.py` for the matrix recursion, majorization witnesses, projected pencils, loss bounds and exact finite differences in the large-penalty limit. The floating-point checks are numerical tests. The runs here used Python 3.12.14 and NumPy 2.3.5. [Run output](checks.txt) and [SHA-256 manifest](SHA256SUMS) are included.
-- The [measurement proofs](lean/README.md) cover Theorems 1.1 and 1.2 and Eq. (17) of Designolle and Farkas. The [geometry proof](lean-geometry/README.md) establishes Theorem 1.3 for all n, k ≥ 2. Its final declaration is [Lift96.geometry](lean-geometry/LiftProof/Geometry.lean). See the [measurement audit](lean/verification.txt) and the [geometry audit](lean-geometry/verification.txt). Propositions 3.1, 3.2 and 7.1 have separate proofs in the paper.
+- Run `python check_geometry.py` for the matrix recursion, majorization witnesses, projected pencils, loss bounds and exact finite differences in the large-penalty limit. The floating-point checks are numerical tests. The runs here used Python 3.12.14 and NumPy 2.3.5. [Run output](checks.txt) and [Original checksums](https://github.com/GhoulRabbit/unbiased-measurement-spectra/blob/9133ff24fff0383f2fb535ce5e1822e47d0b1c93/SHA256SUMS) are included.
+- The [measurement proofs](lean/README.md) cover Theorems 1.1 and 1.2 and Eq. (17) of Designolle and Farkas. The [geometry proof](lean-geometry/README.md) establishes Theorem 1.3 for all n, k ≥ 2. Its final declaration is [Lift96.geometry](lean-geometry/LiftProof/Geometry.lean). See the [measurement audit](lean/verification-4.37.1.json) and the [geometry audit](lean-geometry/verification-4.37.1.json). Propositions 3.1, 3.2 and 7.1 have separate proofs in the paper.
 
 ## Version history
 

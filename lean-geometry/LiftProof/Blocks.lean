@@ -26,12 +26,12 @@ theorem initial_const {t : ℕ} (ht : t ≤ n) (s : ℝ) :
 theorem diag_sub (x y : Vec n) :
     diagonal (fun i => x i-y i) = diagonal x - diagonal y := by
   ext i j
-  by_cases e : i=j <;> simp [diagonal_apply,e]
+  by_cases e : i=j <;> simp [e]
 
 theorem diag_const (s : ℝ) :
     diagonal (fun _ : Fin n => s) = s • (1 : Mat n) := by
   ext i j
-  by_cases e : i=j <;> simp [diagonal_apply,one_apply,e]
+  by_cases e : i=j <;> simp [e]
 
 theorem resolution.shift (ha : resolution A x U) (s : ℝ) :
     A - s • (1 : Mat n) = U * diagonal (fun i => x i - s) * Uᵀ := by
@@ -53,9 +53,9 @@ theorem le_of_test {t : ℕ} (ht : t ≤ n) (ha : resolution A x U) {c : ℝ}
   by_cases hi : i.val < t
   · have v := dpos h1 i
     simp only [Matrix.sub_apply,diagonal_apply_eq] at v
-    rw [if_pos hi,if_pos hi]
+    rw [ite_eq_left hi,ite_eq_left hi]
     linarith
-  · rw [if_neg hi,if_neg hi,zero_add]
+  · rw [ite_eq_right hi,ite_eq_right hi,zero_add]
     exact dpos h0 i
 
 theorem test_of_le {t : ℕ} (ht : t < n) (ha : resolution A x U) {c : ℝ}
@@ -76,10 +76,10 @@ theorem test_of_le {t : ℕ} (ht : t < n) (ha : resolution A x U) {c : ℝ}
     intro i _
     by_cases hi : i.val < t
     · have hi' : s ≤ x i := ha.1 (Fin.le_def.mpr hi.le)
-      simp only [z,if_pos hi,max_eq_left (sub_nonneg.mpr hi')]
+      simp only [z,ite_eq_left hi,max_eq_left (sub_nonneg.mpr hi')]
       linarith
     · have hi' : x i ≤ s := ha.1 (Fin.le_def.mpr (le_of_not_gt hi))
-      simp only [z,if_neg hi,max_eq_right (sub_nonpos.mpr hi'),add_zero,le_refl]
+      simp only [z,ite_eq_right hi,max_eq_right (sub_nonpos.mpr hi'),add_zero,le_refl]
 
 theorem test_iff {t : ℕ} (ht : t < n) (ha : resolution A x U) {a : ℝ} :
     Test A t a ↔ initial x t ≤ a := ⟨le_of_test ht.le ha,test_of_le ht ha⟩

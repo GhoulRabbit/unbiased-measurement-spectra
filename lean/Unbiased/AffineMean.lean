@@ -17,7 +17,7 @@ variable {x : I} {E : L → R} {F G : Labels I L → R}
 
 theorem one (x : I) (E : L → R) : AffineMean x E 1 := by
   refine ⟨1,0,fun b => ?_⟩
-  simpa only [one_smul,zero_smul,add_zero] using
+  simpa only [one_smul,zero_smul,add_zero] using!
     (pin_const x b (1:R))
 
 omit [Nonempty L] in

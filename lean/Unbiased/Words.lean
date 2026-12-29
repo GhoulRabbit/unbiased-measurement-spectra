@@ -23,11 +23,11 @@ theorem pair_subsets (f : Finset I → R) (J : Finset I) (x : I) (hx : x ∈ J) 
       (∑ T ∈ (insert x A).powerset, if x ∈ T then f T + f (T.erase x) else 0) =
         ∑ T ∈ (insert x A).powerset, f T := by
     rw [sum_powerset_insert ha, sum_powerset_insert ha]
-    have z : ∀ T ∈ A.powerset, x ∉ T := fun _ h => not_mem_mono (mem_powerset.mp h) ha
-    rw [sum_eq_zero (fun T h => if_neg (z T h)), zero_add, add_comm, ← sum_add_distrib]
+    have z : ∀ T ∈ A.powerset, x ∉ T := fun _ h => notMem_mono (mem_powerset.mp h) ha
+    rw [sum_eq_zero (fun T h => ite_eq_right (z T h)), zero_add, add_comm, ← sum_add_distrib]
     refine sum_congr rfl fun T h => ?_
-    rw [if_pos (mem_insert_self _ _), erase_insert (z T h)]
-  simpa only [insert_erase hx] using step (J.erase x) (not_mem_erase _ _)
+    rw [ite_eq_left (mem_insert_self _ _), erase_insert (z T h)]
+  simpa only [insert_erase hx] using step (J.erase x) (notMem_erase _ _)
 
 theorem split_words (P : I → R) (J : Finset I) (k : ℕ) :
     (∑ x ∈ J, P x)^k = ∑ T ∈ J.powerset, block P k T := by
@@ -54,7 +54,7 @@ theorem short_zero (P : I → R) (k : ℕ) (J : Finset I) (h : k < J.card) :
     block P k J = 0 := by
   induction k generalizing J with
   | zero =>
-    rw [block,if_neg (by intro e; simp [e] at h)]
+    rw [block,ite_eq_right (by intro e; simp [e] at h)]
   | succ k ih =>
     rw [block]
     refine sum_eq_zero fun x hx => ?_

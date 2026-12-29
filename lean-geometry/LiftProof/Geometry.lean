@@ -22,13 +22,13 @@ theorem geometry (hn : 2 ≤ n) (hk : 2 ≤ k) :
     (∀ u ∈ (K n k).extremePoints ℝ, u ∉ (K n k).exposedPoints ℝ ↔
       (zeros u).Nonempty ∧ 0 < dimA (sectionSet n (zeros u))) ∧
     (DirectSpectra (K n k) ↔ n = 2) := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   refine ⟨exact_support,lift_iff,block_count _ _,?_,coordinate_section n,K_one,?_,?_,
     fun _ hu => extreme_geometry hn (by omega) hu,direct_iff_two hn hk⟩
   · intro J
     rw [← Set.not_nonempty_iff_eq_empty,section_nonempty,not_lt]
   · intro b hb
-    haveI : NeZero b := ⟨by omega⟩
+    have : NeZero b := ⟨by omega⟩
     exact K_empty_index b
   · intro A
     rw [positive_faces hn]

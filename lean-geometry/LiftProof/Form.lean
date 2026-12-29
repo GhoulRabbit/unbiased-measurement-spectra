@@ -15,11 +15,11 @@ theorem after_step (M : Fin (k+1) → Mat n) (d : Vec n) (i : Fin k) :
     after M d i.castSucc =
       after (fun j : Fin k => M j.castSucc) (M (Fin.last k)).diag i := by
   rw [after,after]
-  simp only [Fin.coe_castSucc]
-  rw [dif_pos (show i.val+1 < k+1 by omega)]
+  simp only [Fin.val_castSucc]
+  rw [dite_eq_left (show i.val+1 < k+1 by omega)]
   by_cases h : i.val+1 < k
-  · rw [dif_pos h]; rfl
-  · rw [dif_neg h]
+  · rw [dite_eq_left h]; rfl
+  · rw [dite_eq_right h]
     have e : (⟨i.val+1,by omega⟩ : Fin (k+1)) = Fin.last k := by
       apply Fin.ext
       simp only [Fin.val_last]
@@ -96,7 +96,7 @@ theorem realizes_sdp [NeZero n] {M : Fin k → Mat n} {u : Vec k} :
     refine ⟨fun i => ⟨(h i).1.1,(h i).1.2.1,(h i).2⟩,?_⟩
     intro i hi
     have h' := (h i).1
-    rw [after,dif_pos hi] at h'
+    rw [after,dite_eq_left hi] at h'
     exact ((permitted_sdp (h ⟨i.val+1,hi⟩).1.prob).mp h').2.2
   rintro ⟨p,q⟩ i
   refine ⟨?_,(p i).2.2⟩

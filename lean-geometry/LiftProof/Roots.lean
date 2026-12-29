@@ -61,7 +61,7 @@ theorem apex_prob (n : ℕ) [NeZero n] : Prob (apex n) := by
     by_cases hj : j = 0
     · have hi : i = 0 := le_antisymm (hj ▸ hij) (Fin.le_def.mpr (Nat.zero_le _))
       simp [hi,hj]
-    simp only [apex,if_neg hj]
+    simp only [apex,ite_eq_right hj]
     split <;> norm_num
   · intro i
     unfold apex

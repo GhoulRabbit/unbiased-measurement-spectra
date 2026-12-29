@@ -29,7 +29,7 @@ theorem dev_piece (mass : ∀ i, τ.tr (P i) = q) (w : I → ℝ)
   refine sum_eq_zero fun T ht => ?_
   rw [map_smul]
   have eq : deviation τ (P x) (N P q T) = 0 := sub_eq_zero.mpr
-    ((h.compress_N x T (not_mem_mono (mem_powerset.mp ht) hx)).trans
+    ((h.compress_N x T (notMem_mono (mem_powerset.mp ht) hx)).trans
       (congrArg (· • P x) (h.trace_N τ mass T).symm))
   rw [eq,smul_zero]
 

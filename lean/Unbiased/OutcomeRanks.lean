@@ -11,14 +11,15 @@ theorem projection_trace {A : Mat D} (h : A.IsHermitian) (p : A*A=A) :
     A.trace.re = (A.rank:ℝ) := by
   classical
   let U : Mat D := h.eigenvectorUnitary
-  have ri : U * star U = 1 := unitary.coe_mul_star_self _
-  have hd : star U * A * U = asDiag h.eigenvalues := h.star_mul_self_mul_eq_diagonal
+  have ri : U * star U = 1 := Unitary.coe_mul_star_self _
+  have hd : star U * A * U = asDiag h.eigenvalues := by
+    simpa only [U, asDiag, Unitary.conjStarAlgAut_star_apply] using! h.conjStarAlgAut_star_eigenvectorUnitary
   have hp : asDiag h.eigenvalues * asDiag h.eigenvalues = asDiag h.eigenvalues := by
     rw [← hd, mul_assoc (star U * A) U, ← mul_assoc U, ← mul_assoc U, ri, one_mul,
       ← mul_assoc,mul_assoc (star U),p]
   have id (i : D) : h.eigenvalues i = if h.eigenvalues i ≠ 0 then 1 else 0 := by
     have eq := congrArg (fun T : Mat D => T i i) hp
-    simp only [asDiag,Matrix.diagonal_mul_diagonal,Pi.mul_apply,
+    simp only [asDiag,Matrix.diagonal_mul_diagonal,
       Matrix.diagonal_apply_eq] at eq
     have u : h.eigenvalues i * h.eigenvalues i = h.eigenvalues i := by exact_mod_cast eq
     split
@@ -36,7 +37,7 @@ variable {I L : Type*} [Nonempty D] [Fintype I] [DecidableEq I]
 
 theorem trace_outcome (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
     (x : I) (a : L) : (normalized D).tr (M.effect x a) = freq L := by
-  letI : Nontrivial I := Fintype.one_lt_card_iff_nontrivial.mp hk
+  let : Nontrivial I := Fintype.one_lt_card_iff_nontrivial.mp hk
   obtain ⟨y,hy⟩ := exists_ne x
   have step (b : L) : (normalized D).tr (M.effect y b * M.effect x a) =
       freq L * (normalized D).tr (M.effect y b) := by

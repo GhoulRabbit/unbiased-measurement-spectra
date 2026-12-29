@@ -23,7 +23,7 @@ theorem drop_stationary (hn : 2 ≤ n) (ha : IsGreatest (RootSet n (extend w s))
   cases n with
   | zero => omega
   | succ n =>
-    haveI : NeZero n := ⟨by omega⟩
+    have : NeZero n := ⟨by omega⟩
     have hh : (derivative (rootPoly (n+1) w)).eval a = 0 := by
       rw [shiftPoly,eval_mul,eval_C] at hd
       exact (mul_eq_zero.mp hd).resolve_left (by positivity)
@@ -38,7 +38,7 @@ theorem drop_stationary (hn : 2 ≤ n) (ha : IsGreatest (RootSet n (extend w s))
       by_contra! h
       have hi := increasing_strict (Q:=rootPoly (n+1) w) (a:=a)
         (fun _ h' => critical_pos hy (hl.trans_lt h'))
-      exact (hi Set.left_mem_Ici h.le h).ne
+      exact (hi (Set.mem_Ici.mpr le_rfl) h.le h).ne
         (he.trans (show (rootPoly (n+1) w).eval t = 0 from ht).symm)
     obtain ⟨b,hb,hbound⟩ := top_above_prefix _ _ _ ha
     rw [hb.unique hQ] at hbound
@@ -49,7 +49,7 @@ theorem drop_stationary (hn : 2 ≤ n) (ha : IsGreatest (RootSet n (extend w s))
 theorem multiple_nonpos (hn : 2 ≤ n) (ha : IsGreatest (RootSet n w) a)
     (hd : (derivative (rootPoly n w)).eval a = 0) :
     a = 0 ∧ ∀ i, w i ≤ 0 := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   induction k with
   | zero =>
     have he : (rootPoly n w).eval a = 0 := ha.1
@@ -68,7 +68,7 @@ theorem multiple_nonpos (hn : 2 ≤ n) (ha : IsGreatest (RootSet n w) a)
 
 theorem touches_zero (hn : 2 ≤ n) (hu : u ∈ Winners n w) (i : Fin k) (hi : u i = 0) :
     score w u = 0 ∧ ∀ j, w j ≤ 0 := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   cases k with
   | zero => exact Fin.elim0 i
   | succ k =>

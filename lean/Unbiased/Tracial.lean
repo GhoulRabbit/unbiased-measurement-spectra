@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Star.SelfAdjoint
-import Mathlib.Data.Real.Star
+import Mathlib.Basic.Real.Star
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing

@@ -21,7 +21,7 @@ theorem raise_supports (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
     {u : I → ℝ} (s : PositiveSupports L u) : Supports L (raiseFloor L u) := by
   intro w
   let keep (i : I) := 0 ≤ w i ∧ freq L ≤ u i
-  letI : DecidablePred keep := fun i => inferInstanceAs (Decidable (0 ≤ w i ∧ freq L ≤ u i))
+  let : DecidablePred keep := fun i => inferInstanceAs (Decidable (0 ≤ w i ∧ freq L ≤ u i))
   let v (i : I) := if keep i then w i else 0
   have vp (i) : 0 ≤ v i := by
     unfold v
@@ -36,12 +36,12 @@ theorem raise_supports (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
       w i * raiseFloor L u i - w i * M.expect c T i ≤
         v i * u i - v i * M.expect a T i := by
     by_cases e0 : keep i
-    · simp only [v,e0,if_true,raiseFloor,max_eq_left e0.2,expect,c,le_refl]
+    · simp only [v,e0,ite_true,raiseFloor,max_eq_left e0.2,expect,c,le_refl]
     · have h0 : w i * max (u i) (freq L) ≤ w i * freq L := by
         by_cases hw : 0 ≤ w i
         · rw [max_eq_right (le_of_not_ge fun hu => e0 ⟨hw,hu⟩)]
         · exact mul_le_mul_of_nonpos_left (le_max_right _ _) (le_of_not_ge hw)
-      simp only [v,if_neg e0,zero_mul,sub_self,sub_nonpos,raiseFloor,c,expect]
+      simp only [v,ite_eq_right e0,zero_mul,sub_self,sub_nonpos,raiseFloor,c,expect]
       exact h0.trans (hb i)
   have combined := sum_le_sum (s := univ) fun i _ => point i
   rw [sum_sub_distrib,sum_sub_distrib,att] at combined

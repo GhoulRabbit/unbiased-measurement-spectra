@@ -24,7 +24,7 @@ theorem compareX {p : ℕ} (ha : s.Accurate p) (full : t.Scalar) (hw : s.w = t.w
   | succ i ih =>
     rw [s.X_succ,t.X_succ,s.mixed ha i j (by omega),t.scalar_factor full,
       ih (j+1) (by omega), ih 0 (by omega), hm j (by omega)]
-    rw [if_neg (show ¬(i+0 = 2*p+1 ∧ p<i) by omega), add_zero]
+    rw [ite_eq_right (show ¬(i+0 = 2*p+1 ∧ p<i) by omega), add_zero]
     split_ifs <;> first | omega | ring
 
 omit [StarModule ℝ R] in
@@ -56,6 +56,6 @@ theorem compare_increment {p : ℕ} (ha : s.Accurate p) (full : t.Scalar) (hw : 
     split_ifs <;> first | rfl | omega
   · refine sum_eq_zero fun i hi => ?_
     have := mem_range.mp hi
-    rw [s.compareX t ha full hw hm _ _ (by omega), if_neg (by omega), add_zero, sub_self]
+    rw [s.compareX t ha full hw hm _ _ (by omega), ite_eq_right (by omega), add_zero, sub_self]
 
 end Unbiased.Step

@@ -1,6 +1,6 @@
 import Unbiased.CompactFields
 import Unbiased.Signed
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 
 /-! Closedness via the image of the compact parent space, followed by
 a finite-dimensional separation lemma in coordinates. -/
@@ -23,7 +23,7 @@ theorem compact_parents : IsCompact {G : Reports I L D | Parent G} := by
       fun h => ⟨h.1.1,h.2⟩⟩
   rw [eq]
   exact fields_compact.inter_right (isClosed_eq
-    (continuous_finset_sum _ (fun a _ => continuous_apply a)) continuous_const)
+    (continuous_finsetSum _ (fun a _ => continuous_apply a)) continuous_const)
 
 omit [DecidableEq L] [Nonempty D] in
 theorem Parent.combine {F G : Reports I L D} (f : Parent F) (g : Parent G)
@@ -40,7 +40,7 @@ theorem closed_exact : IsClosed {u | M.Exact u} := by
   let m (G : Reports I L D) (x : I) (b : L) := marginal x b G
   let c (u : I → ℝ) (x : I) (b : L) := channel (Fintype.card L) (u x) (M.effect x b)
   have cm : Continuous m := continuous_pi fun x => continuous_pi fun b =>
-    continuous_finset_sum _ fun a _ => continuous_apply a
+    continuous_finsetSum _ fun a _ => continuous_apply a
   have cc : Continuous c := by
     refine continuous_pi fun x => continuous_pi fun b => ?_
     exact ((continuous_apply x).smul continuous_const).add
@@ -71,7 +71,7 @@ theorem by_support {S : Set (I → ℝ)} (hs : IsClosed S) (hc : Convex ℝ S)
   have coord (a : I → ℝ) : f a = ∑ i, w i * a i := by
     have rep : (∑ i, a i • basis i) = a := by
       funext i
-      simp [sum_apply,basis]
+      simp [basis]
     calc
       _ = f (∑ i, a i • basis i) := by rw [rep]
       _ = _ := by

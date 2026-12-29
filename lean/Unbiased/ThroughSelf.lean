@@ -38,7 +38,7 @@ theorem join (h : ScalarOn P A) (g : ScalarOn P B) : ScalarOn P (A * P * B) := b
 theorem insert_power (all : ∀ m : ℕ, ScalarOn P (A^m)) (u : ℝ) (m : ℕ) :
     ScalarOn P ((A+u • P)^m) := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     cases m with
     | zero => simpa only [pow_zero] using all 0
     | succ m =>
@@ -71,7 +71,7 @@ theorem own_compression (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
   have mass : ∀ x, (normalized D).tr (P x) = freq L :=
     fun x => M.trace_outcome h hk x _
   have ext (j : ℕ) : ScalarOn (P i) (weighted P w (univ.erase i) ^ j) :=
-    ⟨_,(M.selected_laws h a).external_power _ mass w _ i (not_mem_erase _ _) j⟩
+    ⟨_,(M.selected_laws h a).external_power _ mass w _ i (notMem_erase _ _) j⟩
   have eq : M.pencil w a = weighted P w (univ.erase i) + w i • P i := by
     rw [pencil,weighted_apply,weighted]
     exact (sum_erase_add _ (fun x => w x • P x) (mem_univ i)).symm

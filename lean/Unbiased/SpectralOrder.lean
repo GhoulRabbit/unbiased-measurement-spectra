@@ -14,19 +14,13 @@ theorem root_iff (h : A.IsHermitian) (z : ℝ) :
   simp only [mem_univ,true_and,eval_sub,eval_X,eval_C,sub_eq_zero,Complex.ofReal_inj]
   exact exists_congr fun _ => eq_comm
 
-omit [DecidableEq D] in
-theorem ps_scale {c : ℝ} (hc : 0 ≤ c) (ha : A.PosSemidef) :
+omit [DecidableEq D] [Fintype D] in
+theorem ps_scale [Fintype D] {c : ℝ} (hc : 0 ≤ c) (ha : A.PosSemidef) :
     (c • A).PosSemidef := by
-  obtain ⟨Y,hY⟩ := Matrix.posSemidef_iff_eq_transpose_mul_self.mp ha
-  have e0 : star (Real.sqrt c • Y) * (Real.sqrt c • Y) = c • A := by
-    change A = star Y * Y at hY
-    rw [star_smul,star_trivial (Real.sqrt c),smul_mul_assoc,mul_smul_comm,smul_smul,
-      Real.mul_self_sqrt hc,← hY]
-  rw [← e0]
-  exact Matrix.posSemidef_conjTranspose_mul_self _
+  exact ha.smul hc
 
-omit [DecidableEq D] in
-theorem ps_sum {J : Type*} (T : Finset J) (F : J → Mat D)
+omit [DecidableEq D] [Fintype D] in
+theorem ps_sum [Fintype D] {J : Type*} (T : Finset J) (F : J → Mat D)
     (h : ∀ j ∈ T, (F j).PosSemidef) : (∑ j ∈ T, F j).PosSemidef := by
   classical
   induction T using Finset.induction_on with
@@ -38,7 +32,7 @@ theorem ps_sum {J : Type*} (T : Finset J) (F : J → Mat D)
 theorem spec_upper (h : A.IsHermitian) (z : ℝ) (hz : ∀ i, h.eigenvalues i ≤ z) :
     (z • (1:Mat D) - A).PosSemidef := by
   let U : Mat D := h.eigenvectorUnitary
-  have hu : U * star U = 1 := unitary.coe_mul_star_self _
+  have hu : U * star U = 1 := Unitary.coe_mul_star_self _
   have diag_ps : (z • (1:Mat D) - asDiag h.eigenvalues).PosSemidef := by
     have eq : z • (1:Mat D) - asDiag h.eigenvalues =
         asDiag (fun i => z - h.eigenvalues i) := by
@@ -46,7 +40,7 @@ theorem spec_upper (h : A.IsHermitian) (z : ℝ) (hz : ∀ i, h.eigenvalues i �
       intro i j
       by_cases hi : i = j
       · simp [hi,asDiag,Matrix.smul_apply,Complex.real_smul]
-      · simp [hi,asDiag,Matrix.one_apply,Matrix.diagonal_apply]
+      · simp [hi,asDiag]
     rw [eq,asDiag,Matrix.posSemidef_diagonal_iff]
     exact fun i => Complex.zero_le_real.mpr (sub_nonneg.mpr (hz i))
   have eq : U * (z • 1 - asDiag h.eigenvalues) * star U = z • (1:Mat D) - A := by

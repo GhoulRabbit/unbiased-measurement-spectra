@@ -1,6 +1,6 @@
 import Unbiased.Tracial
-import Mathlib.Data.Complex.Module
-import Mathlib.Data.Complex.BigOperators
+import Mathlib.LinearAlgebra.Complex.Module
+import Mathlib.Basic.Complex.BigOperators
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.Positivity
 
@@ -26,7 +26,7 @@ theorem trace_gram (M : Mat D) :
     (trace (star M * M)).re = ∑ i, ∑ j, Complex.normSq (M j i) := by
   have e : trace (star M * M) =
       ((∑ i, ∑ j, Complex.normSq (M j i) : ℝ) : ℂ) := by
-    simp only [trace,diag_apply,mul_apply,star_eq_conjTranspose,conjTranspose_apply,
+    simp only [trace,diag_apply,Matrix.mul_apply,star_eq_conjTranspose,conjTranspose_apply,
       Complex.star_def, Complex.ofReal_sum, Complex.normSq_eq_conj_mul_self]
   rw [e,Complex.ofReal_re]
 

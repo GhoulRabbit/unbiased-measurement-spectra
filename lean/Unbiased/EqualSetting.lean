@@ -73,7 +73,6 @@ theorem equation17 (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
     unfold freq Labels
     rw [Fintype.card_fun,Nat.cast_pow,step,inv_inv]
     field_simp
-    exact mul_comm _ _
   rw [sc] at eq
   exact eq
 end Measurements

@@ -50,7 +50,7 @@ theorem W_insert (P : I → L → R) (norm : ∀ i, ∑ b, P i b = 1)
       have hc : ((J.erase y).card : ℝ) + 1 = J.card := by
         exact_mod_cast card_erase_add_one hy
       simp_rw [same,erase_insert_of_ne (Ne.symm hne)]
-      rw [← mul_sum, ih _ (erase_ssubset hy) (not_mem_mono (erase_subset _ _) hx),
+      rw [← mul_sum, ih _ (erase_ssubset hy) (notMem_mono (erase_subset _ _) hx),
         hc, mul_smul_comm]
     rw [sum_congr rfl steps,← smul_sum,add_smul,one_smul,add_comm]
     rcases J.eq_empty_or_nonempty with e|ne

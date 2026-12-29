@@ -15,7 +15,7 @@ theorem center_zero_last (hn : 2 ≤ n) (k : ℕ) :
   cases n with
   | zero => omega
   | succ n =>
-    haveI : NeZero n := ⟨by omega⟩
+    have : NeZero n := ⟨by omega⟩
     have he : center (n+1) k = ratio n • center n k := by
       funext i
       simp only [center,Pi.smul_apply,smul_eq_mul,ratio,Nat.cast_succ]
@@ -43,7 +43,7 @@ theorem body_cut (hn : 2 ≤ n) (i : Fin k) : Body n (cut n i) := by
     exact center_zero_last hn _
 
 theorem body_span (hn : 2 ≤ n) (k : ℕ) : vectorSpan ℝ (K n k) = ⊤ := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   have hn' : (n:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
   apply top_unique
   intro u _
@@ -56,16 +56,16 @@ theorem body_span (hn : 2 ≤ n) (k : ℕ) : vectorSpan ℝ (K n k) = ⊤ := by
       funext j
       by_cases hj : j = i
       · subst j
-        simp [cut,center,mul_assoc,hn']
-      · simp [Pi.single_apply,hj,cut,center]
+        simp [cut,center,hn']
+      · simp [hj,cut,center]
     exact he.symm ▸ T.smul_mem _ hd
   have he : ∑ i, (Pi.single i (u i) : Vec k) = u := by
     funext i
-    simp [sum_apply,sum_pi_single]
+    simp [sum_pi_single]
   exact he ▸ T.sum_mem (fun i _ => h i)
 
 theorem interior_K (hn : 2 ≤ n) (k : ℕ) : (interior (K n k)).Nonempty := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   have he : (K n k).Nonempty := ⟨center n k,body_center _ _⟩
   have hc : Convex ℝ (K n k) := body_convex n k
   rw [hc.interior_nonempty_iff_affineSpan_eq_top,
@@ -74,7 +74,7 @@ theorem interior_K (hn : 2 ≤ n) (k : ℕ) : (interior (K n k)).Nonempty := by
 
 theorem supporting (hn : 2 ≤ n) (hu : u ∈ K n k) (h : u ∉ interior (K n k)) :
     ∃ w : Vec k, w ≠ 0 ∧ u ∈ Winners n w := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   have hc : Convex ℝ (K n k) := body_convex n k
   have hint := interior_K hn k
   obtain ⟨f,hf⟩ := geometric_hahn_banach_open_point hc.interior isOpen_interior h

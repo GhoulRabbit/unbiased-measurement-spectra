@@ -29,7 +29,7 @@ theorem positive_faces (hn : 2 ≤ n) (A : Set (Vec k)) :
     (Convex ℝ A ∧ IsExtreme ℝ (K n k) A ∧ 0 < dimA A ∧ A ≠ K n k) ↔
     ∃ J : Finset (Fin k), 1 ≤ J.card ∧ J.card ≤ min (n-2) (k-1) ∧ 0 < k ∧
       A = sectionSet n J ∧ IsExposed ℝ (K n k) A ∧ dimA A = k-J.card := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   rw [dimA_pos,face_classification hn]
   constructor
   · rintro ⟨J,hj,h1,h2,rfl⟩

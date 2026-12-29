@@ -25,7 +25,7 @@ theorem separate {S : Set (Vec k)} (hc : Convex ℝ S) (hs : IsClosed S)
   have eq (x : Vec k) : f x = score w x := by
     have e : (∑ i, x i • basis i) = x := by
       funext i
-      simp [sum_apply,basis]
+      simp [basis]
     calc
       _ = f (∑ i, x i • basis i) := by rw [e]
       _ = _ := by

@@ -20,7 +20,7 @@ theorem as_score (f : Vec k →L[ℝ] ℝ) : ∃ w : Vec k, ∀ x, f x = score w
   intro x
   have e : (∑ i, x i • basis i) = x := by
     funext i
-    simp [sum_apply,basis]
+    simp [basis]
   calc
     _ = f (∑ i, x i • basis i) := by rw [e]
     _ = _ := by
@@ -46,7 +46,7 @@ theorem exposed_winners [NeZero n] {A : Set (Vec k)} (h : IsExposed ℝ (K n k) 
   refine ⟨w,?_⟩
   rw [hf]
   ext u
-  simp only [Set.mem_setOf_eq,hw,mem_winners]
+  simp only [Set.mem_ofPred_eq,hw,mem_winners]
 
 theorem section_exposed (n : ℕ) [NeZero n] (J : Finset (Fin k)) :
     IsExposed ℝ (K n k) (sectionSet n J) := by

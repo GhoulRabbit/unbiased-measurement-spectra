@@ -1,6 +1,6 @@
 import LiftProof.Frame
 import LiftProof.Mix
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 /-! Majorization in an arbitrary orthonormal basis, including repeated eigenvalues. -/
 noncomputable section
@@ -9,7 +9,7 @@ namespace Lift96
 variable {n : ℕ} {A U R : Mat n} {x : Vec n}
 
 theorem dpos {A : Mat n} (h : A.PosSemidef) (i : Fin n) : 0 ≤ A i i := by
-  simpa using h.2 (Pi.single i (1:ℝ))
+  exact h.diag_nonneg
 
 theorem sandwich {A : Mat n} (h : A.PosSemidef) (R : Mat n) :
     (R * A * Rᵀ).PosSemidef := by

@@ -70,7 +70,7 @@ theorem remaining_image (n : ℕ) (J : Finset (Fin k)) :
 theorem coordinate_section (n : ℕ) (J : Finset (Fin k)) (h : J.card < n) :
     remaining J '' sectionSet n J =
       (fun v : Vec (k-J.card) => ((↑(n-J.card) : ℝ) / n) • v) '' {v | Body (n-J.card) v} := by
-  haveI : NeZero (n-J.card) := ⟨by omega⟩
+  have : NeZero (n-J.card) := ⟨by omega⟩
   rw [remaining_image]
   ext u
   have h0 := section_tail (n-J.card) J.card u
@@ -87,7 +87,7 @@ theorem section_nonempty (n : ℕ) [NeZero n] (J : Finset (Fin k)) :
     rw [arrange_zeros J hz] at hh
     exact empty_tail _ _ (NeZero.pos _) hm _ hh
   · intro h
-    haveI : NeZero (n-J.card) := ⟨by omega⟩
+    have : NeZero (n-J.card) := ⟨by omega⟩
     obtain ⟨v,hv,_⟩ := root_support (n := n-J.card) (0 : Vec (k-J.card))
     rw [← Set.image_nonempty (f := remaining J),coordinate_section n J h]
     exact Set.Nonempty.image _ ⟨v,rec_test hv⟩

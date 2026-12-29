@@ -26,7 +26,7 @@ theorem compress_N (x : I) (S : Finset I) (hx : x ∉ S) :
       unfold N conv
       rw [mul_sum,sum_mul,sum_mul]
       refine sum_congr rfl fun T ht => ?_
-      have eq := h x T (not_mem_mono (mem_powerset.mp ht) hx)
+      have eq := h x T (notMem_mono (mem_powerset.mp ht) hx)
       rw [constant_W]
       simp only [coeffId,mul_smul_comm,mul_one,smul_mul_assoc,eq,one_mul]
     _ = _ := by rw [eval,smul_mul_assoc,one_mul]
@@ -37,14 +37,13 @@ theorem conv_inside (x : I) (F : Finset I → R) (S : Finset I) (hx : x ∉ S) :
   unfold conv
   rw [mul_sum,mul_sum]
   refine sum_congr rfl fun T ht => ?_
-  rw [← mul_assoc,← mul_assoc,h x T (not_mem_mono (mem_powerset.mp ht) hx),constant_W]
+  rw [← mul_assoc,← mul_assoc,h x T (notMem_mono (mem_powerset.mp ht) hx),constant_W]
   simp only [smul_mul_assoc,mul_smul_comm,one_mul]
 
 theorem interior (x : I) (S : Finset I) (hx : x ∈ S) :
     P x * N P q S = 0 := by
-  have eq := congrArg (P x * ·) (N_insert P q x (S.erase x) (not_mem_erase _ _))
-  dsimp only at eq
-  rw [insert_erase hx,mul_add,h.conv_inside x _ _ (not_mem_erase _ _),
+  have eq := congrArg (P x * ·) (N_insert P q x (S.erase x) (notMem_erase _ _))
+  rw [insert_erase hx,mul_add,h.conv_inside x _ _ (notMem_erase _ _),
     ← H_as_conv] at eq
   exact add_right_cancel (eq.trans (zero_add _).symm)
 
@@ -56,7 +55,7 @@ theorem trace_N (mass : ∀ x, τ.tr (P x) = q) (S : Finset I) :
   calc
     _ = τ.tr (P y * N P q (S.erase y) * P y) := by
       rw [τ.cyclic _ (P y),← mul_assoc,h.square]
-    _ = _ := by rw [h.compress_N y _ (not_mem_erase _ _),map_smul,smul_eq_mul,mass,mul_comm]
+    _ = _ := by rw [h.compress_N y _ (notMem_erase _ _),map_smul,smul_eq_mul,mass,mul_comm]
 
 end Laws
 end Unbiased

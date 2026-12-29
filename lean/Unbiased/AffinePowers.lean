@@ -29,7 +29,7 @@ theorem pin_words (proj : M.Projective) (x : I) (S : Finset I) :
     apply smaller.other e0 _ (M.complete y)
     intro a b
     rw [eval_W,eval_W]
-    exact W_ignore M.effect a y b (S.erase y) (not_mem_erase _ _)
+    exact W_ignore M.effect a y b (S.erase y) (notMem_erase _ _)
 
 theorem pin_num (proj : M.Projective) (x : I) (S : Finset I) :
     AffineMean x (M.effect x) (N M.op (freq L) S) := by
@@ -65,6 +65,6 @@ theorem pin_power (h : M.Algebraic) (x : I) (w : I → ℝ) (S : Finset I)
 omit [Fintype I] [DecidableEq I] [Nonempty L] in
 theorem weighted_apply (w : I → ℝ) (S : Finset I) (a : Labels I L) :
     weighted M.op w S a = ∑ i ∈ S, w i • M.effect i (a i) := by
-  simp only [weighted,sum_apply,Pi.smul_apply,op,selected]
+  simp only [weighted,Finset.sum_apply,Pi.smul_apply,op,selected]
 
 end Unbiased.Measurements

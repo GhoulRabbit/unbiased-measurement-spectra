@@ -75,7 +75,7 @@ theorem body_ball (u : Vec k) : u ∈ K 2 k ↔ squares (radial u) ≤ 1 := by
     have he : score w (radial u) ≤ Real.sqrt (squares w) := by
       apply Real.le_sqrt_of_sq_le
       exact (sum_mul_sq_le_sq_mul_sq univ w (radial u)).trans (by
-        simpa only [mul_one] using mul_le_mul_of_nonneg_left hu (squares_pos w))
+        simpa only [mul_one] using! mul_le_mul_of_nonneg_left hu (squares_pos w))
     rw [radial_score] at he
     linarith
 

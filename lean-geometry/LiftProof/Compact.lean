@@ -1,6 +1,7 @@
 import LiftProof.Chain
+import Mathlib.Analysis.Matrix.Order
 import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 /-! Compactness of real density matrices via Gram factors. -/
 noncomputable section
 open Matrix Finset
@@ -11,7 +12,7 @@ def gram (M : Mat n) : Mat n := Mᵀ * M
 
 theorem gram_trace (M : Mat n) :
     (gram M).trace = ∑ j, ∑ i, M i j ^ 2 := by
-  simp only [gram,Matrix.trace,diag_apply,mul_apply,transpose_apply,pow_two]
+  simp only [gram,Matrix.trace,diag_apply,Matrix.mul_apply,Matrix.transpose_apply,pow_two]
 
 theorem gram_control {M : Mat n} (hm : (gram M).trace = 1) (i j : Fin n) :
     ‖M i j‖ ≤ 1 := by
@@ -26,14 +27,15 @@ theorem gram_control {M : Mat n} (hm : (gram M).trace = 1) (i j : Fin n) :
 theorem gram_cont : Continuous (gram : Mat n → Mat n) :=
   continuous_id.matrix_transpose.matrix_mul continuous_id
 
+open scoped MatrixOrder Matrix.Norms.Operator in
 theorem compact_dens (n : ℕ) : IsCompact {X : Mat n | Density X} := by
   have e : {X : Mat n | Density X} =
       gram '' {M : Mat n | (gram M).trace = 1} := by
     ext X
     constructor
     · intro h
-      obtain ⟨M,hm⟩ := Matrix.posSemidef_iff_eq_transpose_mul_self.mp
-        (show X.PosSemidef from h.1)
+      obtain ⟨M,hm⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp
+        (show X.PosSemidef from h.1).nonneg
       have he : X = gram M := by
         simpa only [gram,star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial] using hm
       exact ⟨M,show (gram M).trace = 1 by rw [← he]; exact h.2,he.symm⟩
@@ -62,7 +64,7 @@ theorem rotate_test {X : Mat n} {d : Vec n} :
     rw [hx.2.2,IsHermitian,conjTranspose_eq_transpose_of_trivial]
     have sta : (diagonal x)ᵀ = diagonal x := by
       ext i j
-      by_cases e : i = j <;> simp [diagonal_apply,e,Ne.symm]
+      by_cases e : i = j <;> simp [e,Ne.symm]
     simp only [transpose_mul,sta,transpose_transpose,Matrix.mul_assoc]
   rintro ⟨hx,he,h⟩
   obtain ⟨x,V,hr⟩ := exists_res hx

@@ -28,11 +28,11 @@ theorem single_row (d v : I → R) (i : I) :
       rw [updateRow_self, updateRow_self]
       simp [u]
     rw [updateRow_ne h,updateRow_ne h]
-    simp [u,h,diagonal_apply,one_apply]
+    simp [u,h,diagonal_apply,Matrix.one_apply,mul_ite]
   rw [e, det_mul, det_diagonal, unit_row, mul_comm, ← univ.mul_prod_erase u (mem_univ i)]
-  simp only [u,if_true,one_mul]
+  simp only [u,ite_true,one_mul]
   congr 1
-  exact prod_congr rfl fun j hj => if_neg (mem_erase.mp hj).1
+  exact prod_congr rfl fun j hj => ite_eq_right (mem_erase.mp hj).1
 
 def raised (d v : I → R) (J : Finset I) : Matrix I I R :=
   Matrix.of fun i j => diagonal d i j + if i ∈ J then v j else 0
@@ -73,7 +73,7 @@ theorem fixed_row (d v : I → R) (i : I) (J : Finset I) (hi : i ∉ J) :
         rw [updateRow_self,updateRow_self]
       rw [updateRow_ne h',updateRow_ne h',updateRow_ne h]
     rw [eq,det_updateRow_add_self _ ne]
-    exact ih (not_mem_mono (subset_insert _ _) hi)
+    exact ih (notMem_mono (subset_insert _ _) hi)
 
 theorem raised_det (d v : I → R) (J : Finset I) :
     det (raised d v J) = (∏ j, d j) + ∑ i ∈ J, v i * ∏ j ∈ univ.erase i, d j := by
@@ -115,7 +115,7 @@ theorem rank_one_step (a : I → R) (q : R) :
     intro i j
     by_cases h : i=j
     · subst j
-      simp [flatMatrix, raised, sub_eq_add_neg,add_assoc,add_comm,add_left_comm]
+      simp [flatMatrix, raised, sub_eq_add_neg,add_comm,add_left_comm]
     · simp [Matrix.charmatrix_apply_ne _ _ _ h, raised, flatMatrix,diagonal_apply_ne _ h]
   rw [charpoly, e, raised_det, deriv_diagonal, diag_polynomial, sub_eq_add_neg,
     ← neg_mul, mul_sum]

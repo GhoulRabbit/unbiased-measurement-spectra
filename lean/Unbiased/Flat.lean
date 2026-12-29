@@ -18,7 +18,7 @@ theorem diag_star (v : D → ℝ) : (asDiag v).IsHermitian := by
   intro i j
   by_cases h : i = j
   · subst j
-    simp [asDiag,Complex.star_def]
+    simp [asDiag]
   · simp [asDiag,diagonal_apply_ne _ h,diagonal_apply_ne _ (Ne.symm h)]
 
 omit [DecidableEq D] in

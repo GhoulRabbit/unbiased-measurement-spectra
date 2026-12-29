@@ -40,7 +40,7 @@ theorem mix_pos [NeZero n] (hp : ∀ i, 0 < x i) (hy : Body n y) :
 
 theorem mix_interior (hn : 2 ≤ n) (hx : x ∈ K n k) (hy : y ∈ K n k)
     (hne : x ≠ y) (hp : ∀ i, 0 < mix x y i) : mix x y ∈ interior (K n k) := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   by_contra h
   have hc : Convex ℝ (K n k) := body_convex n k
   obtain ⟨w,hw,hm⟩ := supporting hn (mix_in hc hx hy) h

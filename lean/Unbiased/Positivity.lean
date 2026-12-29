@@ -1,23 +1,24 @@
 import Unbiased.Measurements
+import Mathlib.Analysis.Matrix.Order
 
 /-! Vanishing deficit in the second moment forces every effect
 to be idempotent, including when ranks have not been specified. -/
 noncomputable section
 namespace Unbiased
 open Finset Matrix
-open scoped ComplexOrder
+open scoped ComplexOrder MatrixOrder
 variable {D : Type*} [Fintype D] [DecidableEq D] [Nonempty D]
 
 theorem overlap {P Q : Mat D} (h : P.PosSemidef) (g : Q.PosSemidef) :
     0 ≤ (normalized D).tr (P*Q) ∧ ((normalized D).tr (P*Q) = 0 → P*Q=0) := by
-  obtain ⟨X,hX⟩ := posSemidef_iff_eq_transpose_mul_self.mp h
-  obtain ⟨Y,hY⟩ := posSemidef_iff_eq_transpose_mul_self.mp g
+  obtain ⟨X,hX⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp h.nonneg
+  obtain ⟨Y,hY⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp g.nonneg
   change P = star X * X at hX
   change Q = star Y * Y at hY
   rw [hX,hY]
   have e : (normalized D).tr (star X * X * (star Y * Y)) =
       (normalized D).tr (star (X * star Y) * (X * star Y)) := by
-    rw [Matrix.star_mul,star_star,← mul_assoc (_ * X) _ _, (normalized D).cyclic _ Y]
+    rw [star_mul,star_star,← mul_assoc (_ * X) _ _, (normalized D).cyclic _ Y]
     simp only [mul_assoc]
   rw [e]
   refine ⟨(normalized D).positive _,fun hz => ?_⟩

@@ -11,12 +11,12 @@ theorem extreme_boundary {S : Set (Vec k)} (ht : S.Nontrivial)
   obtain ⟨x,hx,y,hy,hne⟩ := ht
   obtain ⟨a,ha,ha'⟩ := extend_through hi x
   obtain ⟨b,hb,hb'⟩ := extend_through hi y
-  exact hne ((hu.2 hx ha ha').1.trans (hu.2 hy hb hb').1.symm)
+  exact hne ((hu.2 hx ha ha').trans (hu.2 hy hb hb').symm)
 
 theorem nonexposed_iff (hn : 2 ≤ n) (hk : 0 < k) (hu : u ∈ (K n k).extremePoints ℝ) :
     u ∉ (K n k).exposedPoints ℝ ↔
     (zeros u).Nonempty ∧ (sectionSet n (zeros u)).Nontrivial := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   have hb : Body n u := hu.1
   constructor
   · intro h
@@ -39,12 +39,12 @@ theorem nonexposed_iff (hn : 2 ≤ n) (hk : 0 < k) (hu : u ∈ (K n k).extremePo
 theorem nonexposed_card (hn : 2 ≤ n) (hk : 0 < k) (hu : u ∈ (K n k).extremePoints ℝ) :
     u ∉ (K n k).exposedPoints ℝ ↔
     (zeros u).Nonempty ∧ (zeros u).card + 2 ≤ n ∧ (zeros u).card < k := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   rw [nonexposed_iff hn hk hu,section_nontrivial]
 
 theorem positive_extreme (hn : 2 ≤ n) (hk : 0 < k) :
     ∃ u ∈ (K n k).extremePoints ℝ, ∀ i, 0 < u i := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   let i : Fin k := ⟨0,hk⟩
   let w : Vec k := fun _ => 1
   obtain ⟨v,hv,hg,_⟩ := root_support (n:=n) w
@@ -59,7 +59,7 @@ theorem positive_extreme (hn : 2 ≤ n) (hk : 0 < k) :
 theorem put_extreme {J : Finset (Fin k)} (h : J.card < n)
     {x : Vec (k-J.card)} (hx : x ∈ (K (n-J.card) (k-J.card)).extremePoints ℝ) :
     put n J x ∈ (K n k).extremePoints ℝ := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   apply (section_extreme n J).extremePoints_subset_extremePoints
   rw [section_image n J h]
   refine ⟨⟨x,hx.1,rfl⟩,?_⟩
@@ -68,8 +68,7 @@ theorem put_extreme {J : Finset (Fin k)} (h : J.card < n)
     refine ⟨s,t,hs,ht,he,put_inj h ?_⟩
     rw [map_add,map_smul,map_smul]
     exact hst
-  obtain ⟨rfl,rfl⟩ := hx.2 ha hb hs'
-  exact ⟨rfl,rfl⟩
+  exact congrArg (put n J) (hx.2 ha hb hs')
 
 theorem put_support {J : Finset (Fin k)} (h : J.card < n)
     {x : Vec (k-J.card)} (hp : ∀ i, 0 < x i) : zeros (put n J x) = J := by

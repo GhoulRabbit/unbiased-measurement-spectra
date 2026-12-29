@@ -1,4 +1,5 @@
 import LiftProof.Major
+import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Data.Fin.Tuple.Sort
 
 /-! Orthogonal changes of coordinates and a sorted real spectral resolution. -/
@@ -20,7 +21,7 @@ theorem Orth.mul {U V : Mat n} (hu : Orth U) (hv : Orth V) : Orth (U*V) := by
 
 theorem Orth.cols {R : Mat n} (h : Orth R) (j : Fin n) : ∑ i, R i j ^ 2 = 1 := by
   have k := congrArg (fun A : Mat n => A j j) h.1
-  simpa only [mul_apply, transpose_apply, one_apply_eq,pow_two] using k
+  simpa only [Matrix.mul_apply, transpose_apply, Matrix.one_apply_eq,pow_two] using k
 
 theorem Orth.rows {R : Mat n} (h : Orth R) (j : Fin n) : ∑ i, R j i ^ 2 = 1 :=
   h.tr.cols j
@@ -30,7 +31,7 @@ def reorder (p : Equiv.Perm (Fin n)) (X : Mat n) : Mat n := X.submatrix p p
 theorem reindex_one (p : Equiv.Perm (Fin n)) :
     (1 : Mat n).submatrix p p = 1 := by
   ext i j
-  simp [submatrix_apply,one_apply]
+  simp [submatrix_apply, Matrix.one_apply]
 
 theorem Orth.perm {R : Mat n} (h : Orth R) (p q : Equiv.Perm (Fin n)) :
     Orth (R.submatrix p q) := by
@@ -63,15 +64,14 @@ theorem exists_res {A : Mat n} (h : A.IsHermitian) :
     ∃ x U, resolution A x U := by
   let V : Mat n := h.eigenvectorUnitary
   have hv : Orth V := by
-    have g : V ∈ Matrix.unitaryGroup (Fin n) ℝ := h.eigenvectorUnitary.property
     exact ⟨by simpa only [star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial]
-              using Matrix.mem_unitaryGroup_iff'.mp g,
+                using! Unitary.coe_star_mul_self h.eigenvectorUnitary,
            by simpa only [star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial]
-              using Matrix.mem_unitaryGroup_iff.mp g⟩
+                using! Unitary.coe_mul_star_self h.eigenvectorUnitary⟩
   let a := h.eigenvalues
   have ha : A = V * diagonal a * Vᵀ := by
     simpa only [star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial,
-      RCLike.ofReal_real_eq_id,Function.id_comp] using h.spectral_theorem
+      RCLike.ofReal_real_eq_id,Function.id_comp] using! h.spectral_theorem
   obtain ⟨p,hp⟩ := perm_desc a
   let e := Equiv.refl (Fin n)
   refine ⟨a ∘ p,V.submatrix e p,hp,hv.perm _ _,?_⟩

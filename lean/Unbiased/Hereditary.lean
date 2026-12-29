@@ -12,7 +12,7 @@ theorem drop_one (J : Finset I) (x y : I) (hxy : x ≠ y) (hy : y ∉ J)
     M.CyclicAt J x a := by
   have hh (b : L) := h (update a y b)
   unfold CyclicAt at hh ⊢
-  simp only [update_of_ne hxy,card_insert_of_not_mem hy] at hh
+  simp only [update_of_ne hxy,card_insert_of_notMem hy] at hh
   have e := sum_congr (s₁ := univ) rfl (fun b _ => hh b)
   rw [← sum_mul,← mul_sum, sum_const,card_univ] at e
   have hf : (Fintype.card L : ℝ) ≠ 0 := by positivity
@@ -21,7 +21,6 @@ theorem drop_one (J : Finset I) (x y : I) (hxy : x ≠ y) (hy : y ∉ J)
       (J.card+1:ℝ) * ((J.card.factorial:ℝ) / (Fintype.card L:ℝ)^J.card) := by
     rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,Nat.cast_one,pow_succ]
     field_simp
-    ring
   have g := W_insert M.effect M.complete a y J hy
   unfold chooseLabel at g
   rw [g,mul_smul_comm,smul_mul_assoc, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, coeff,

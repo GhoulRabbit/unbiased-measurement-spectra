@@ -71,7 +71,7 @@ theorem add_gap {p : ℕ} (ha : F.Good p) (hw : F.Weights T)
     (he : ∀ k ≤ 2*p+1, F.gap T J k = 0) (k : ℕ) (hk : k ≤ 2*p+1) :
     F.gap T (insert x J) (k+1) =
       F.gap T J (k+1) + if k=2*p+1 then (p+1:ℝ)*(F.add J x hx).error p else 0 := by
-  rw [gap, F.enlarged J x hx,card_insert_of_not_mem hx,T.transfer]
+  rw [gap, F.enlarged J x hx,card_insert_of_notMem hx,T.transfer]
   exact (F.add J x hx).compare_increment _ (ha J x hx) (T.scalar J.card)
     (hw J x hx) (fun i hi => sub_eq_zero.mp (he i hi)) k hk
 
@@ -84,14 +84,14 @@ theorem before {p : ℕ} (ha : F.Good p) (hw : F.Weights T)
     cases k with
     | zero => exact F.gap_zero T _
     | succ k =>
-      rw [F.add_gap T ha hw J x hx ih k (by omega), if_neg (by omega), add_zero]
+      rw [F.add_gap T ha hw J x hx ih k (by omega), ite_eq_right (by omega), add_zero]
       exact ih _ hk
 
 theorem at_order {p : ℕ} (ha : F.Good p) (hw : F.Weights T)
     (J : Finset I) (x : I) (hx : x ∉ J) :
     F.gap T (insert x J) (2*p+2) =
       F.gap T J (2*p+2) + (p+1:ℝ)*(F.add J x hx).error p := by
-  rw [F.add_gap T ha hw J x hx (F.before T ha hw J) (2*p+1) le_rfl, if_pos rfl]
+  rw [F.add_gap T ha hw J x hx (F.before T ha hw J) (2*p+1) le_rfl, ite_eq_left rfl]
 
 theorem gap_mono {p : ℕ} (ha : F.Good p) (hw : F.Weights T) :
     Monotone (fun J => F.gap T J (2*p+2)) := by

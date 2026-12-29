@@ -1,6 +1,7 @@
 import Unbiased.Concrete
 import Unbiased.RowDet
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Matrix.Spectrum
 
 /-! Relate ordinary trace powers to an explicit root list with multiplicity. -/
 noncomputable section
@@ -38,11 +39,12 @@ theorem same_spectrum {A : Mat D} (h : A.IsHermitian) :
     charpoly A = charpoly (asDiag h.eigenvalues) ∧
     ∀ k : ℕ, trace (A^k) = trace ((asDiag h.eigenvalues)^k) := by
   let U : Mat D := h.eigenvectorUnitary
-  have iv : star U * U = 1 := unitary.coe_star_mul_self _
-  have ri : U * star U = 1 := unitary.coe_mul_star_self _
+  have iv : star U * U = 1 := Unitary.coe_star_mul_self h.eigenvectorUnitary
+  have ri : U * star U = 1 := Unitary.coe_mul_star_self h.eigenvectorUnitary
+  have spec : A = U * asDiag h.eigenvalues * star U := h.spectral_theorem
   have hm : A * U = U * asDiag h.eigenvalues := by
     calc
-      _ = U * asDiag h.eigenvalues * star U * U := congrArg (· * U) h.spectral_theorem
+      _ = U * asDiag h.eigenvalues * star U * U := congrArg (· * U) spec
       _ = _ := by rw [mul_assoc,iv,mul_one]
   exact ⟨same_char hm iv,same_trace hm iv ri⟩
 

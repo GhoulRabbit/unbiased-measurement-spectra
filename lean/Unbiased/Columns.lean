@@ -35,7 +35,7 @@ theorem eig_intertwine (h : A.IsHermitian) :
     A * (h.eigenvectorUnitary : Mat D) =
       (h.eigenvectorUnitary : Mat D) * asDiag h.eigenvalues := by
   let U : Mat D := h.eigenvectorUnitary
-  have iv : star U * U = 1 := unitary.coe_star_mul_self _
+  have iv : star U * U = 1 := Unitary.coe_star_mul_self _
   calc
     _ = U * asDiag h.eigenvalues * star U * U :=
       congrArg (· * U) h.spectral_theorem
@@ -55,7 +55,7 @@ theorem by_columns {R S : Mat D} (h : A.IsHermitian)
   have eq := sum_congr (s₁ := univ) rfl (fun j _ => he j)
   rw [← mul_sum,← mul_sum,col_sum] at eq
   let U : Mat D := h.eigenvectorUnitary
-  have ri : U * star U = 1 := unitary.coe_mul_star_self _
+  have ri : U * star U = 1 := Unitary.coe_mul_star_self _
   have e2 := congrArg (· * star U) eq
   change R * U * star U = S * U * star U at e2
   rwa [mul_assoc,mul_assoc,ri,mul_one,mul_one] at e2

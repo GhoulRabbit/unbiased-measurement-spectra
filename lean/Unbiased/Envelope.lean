@@ -40,7 +40,7 @@ theorem envelope {g : X → E →L[ℝ] ℝ} (hg : Continuous g) (s : E → X)
   rw [inv_mul_le_iff₀ (norm_pos_iff.mpr (sub_ne_zero.mpr e))]
   rw [Real.norm_eq_abs, map_sub, abs_of_nonneg (by linarith [best z (s w)])]
   have bound := (g (s z) - g (s w)).le_opNorm (z-w)
-  rw [ContinuousLinearMap.sub_apply,map_sub,map_sub,Real.norm_eq_abs,mul_comm] at bound
+  rw [sub_apply,map_sub,map_sub,Real.norm_eq_abs,mul_comm] at bound
   linarith [le_abs_self (g (s z) z - g (s z) w - (g (s w) z - g (s w) w)),best w (s z)]
 
 end Unbiased

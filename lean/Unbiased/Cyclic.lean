@@ -24,14 +24,14 @@ theorem remove (J : Finset I) (x : I) (hx : x ∉ J) :
     F.law.tr (F.P x * W F.P J) = F.law.tr (F.P x) * F.law.tr (W F.P J) := by
   refine sub_eq_zero.mp (transfer_block F.P J.card (F.removeMap x) J ?_)
   intro U hu
-  exact sub_eq_zero.mpr (F.indep U x (not_mem_mono hu hx) J.card)
+  exact sub_eq_zero.mpr (F.indep U x (notMem_mono hu hx) J.card)
 
 theorem center {p : ℕ} (ha : F.Good p) (J : Finset I) (x : I) (hx : x ∉ J)
     (hj : J.card < p) :
     F.P x * W F.P J * F.P x = F.law.tr (W F.P J) • F.P x := by
   refine sub_eq_zero.mp (transfer_block F.P J.card (F.centerMap x) J ?_)
   intro U hu
-  exact sub_eq_zero.mpr (ha U x (not_mem_mono hu hx) J.card hj)
+  exact sub_eq_zero.mpr (ha U x (notMem_mono hu hx) J.card hj)
 
 theorem sym_trace (q : ℝ) (mass : ∀ x, F.law.tr (F.P x) = q) (J : Finset I) :
     F.law.tr (W F.P J) = (J.card.factorial:ℝ) * q^J.card := by
@@ -43,7 +43,7 @@ theorem sym_trace (q : ℝ) (mass : ∀ x, F.law.tr (F.P x) = q) (J : Finset I) 
     have one (x : I) (hx : x ∈ J) :
         F.law.tr (F.P x * W F.P (J.erase x)) =
           q * ((J.card-1).factorial * q^(J.card-1)) := by
-      rw [F.remove _ x (not_mem_erase _ _), mass, ih _ (erase_ssubset hx), card_erase_of_mem hx]
+      rw [F.remove _ x (notMem_erase _ _), mass, ih _ (erase_ssubset hx), card_erase_of_mem hx]
     rw [sum_congr rfl one,sum_const,nsmul_eq_mul]
     have hn := card_pos.mpr h
     have e : J.card - 1 + 1 = J.card := by omega

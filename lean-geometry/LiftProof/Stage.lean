@@ -41,7 +41,7 @@ theorem hits_trace (X : Mat n) (b : Vec n) (w : ℝ) :
 theorem stage_herm (b : Vec n) (w : ℝ) : (Stage b w).IsHermitian := by
   unfold IsHermitian
   ext i j
-  by_cases h : i=j <;> simp [Stage,flatMatrix,diagonal_apply,h,Ne.symm]
+  by_cases h : i=j <;> simp [Stage,flatMatrix,h,Ne.symm]
 
 theorem sorted_improves {b : Vec n} (hb : Antitone b)
     {X : Mat n} {p : Equiv.Perm (Fin n)} (hp : Antitone (X.diag ∘ p)) (w : ℝ) :

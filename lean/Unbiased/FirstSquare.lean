@@ -28,7 +28,7 @@ theorem P_centered (k : ℕ) : s.P * s.centered k = s.centered k := by
 theorem offset {p : ℕ} (ha : s.Accurate p) (k : ℕ) (hk : k ≤ p) :
     ∃ a : ℝ, s.D k = s.C k + a • s.P := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     cases k with
     | zero => exact ⟨0, by simp⟩
     | succ k =>

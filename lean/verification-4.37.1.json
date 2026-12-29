@@ -1,0 +1,2697 @@
+{
+  "auditImports": [
+    "Unbiased.lean"
+  ],
+  "axiomChanges": {
+    "Unbiased.raise_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Unbiased.raised": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Unbiased.raised_empty": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "Unbiased.AffineMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.other": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.smul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.AffineMean.zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Density.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.Cyclic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.Good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.Weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.add_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.at_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.centerMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.enlarged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.gap_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.gap_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.recover_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.remove": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.removeMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.start_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.sym_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.to_cyclic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Ensemble.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.H": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.H_as_conv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.H_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Labels": [],
+    "Unbiased.Largest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Largest.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.compress_N": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.conv_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.dev_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.external_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.interior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.power_dev": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.real_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Laws.trace_N": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Mat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.Algebraic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.CyclicAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.Dominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.EqualRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.EvenTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.Exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.Mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.Moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.Projective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.ScalarTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.ScalarTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.UniformSpectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.algebraic_proj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.algebraic_to_spectral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.all_weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.arbitrary_noise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.average_overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.closed_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.compatibility": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.compress_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.convex_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.criteria": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.deficit_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.deficit_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.dominates_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.dominates_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.drop_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.effect_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.enlarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.equal_ranks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.equal_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.equation17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.eval_pencil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.even_to_algebraic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exact_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exact_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exact_deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exact_iff_mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exact_iff_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exact_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.expect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.exposed_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.family_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.family_weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.from_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.function_laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.gradient_parent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.hereditary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.hermitian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.identify_affine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.independence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.mixed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.mixed_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.mixed_convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.mixed_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.mixed_region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.moment_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.no_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.op": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.own_compression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.peak_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.peak_gradient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pencil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pencil_hermitian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pencil_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pencil_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pick_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_filter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_isolate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_num": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_power_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.pin_words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.projection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.ps_other": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.raise_supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.rank_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.realize_field": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.rigidity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.score_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.score_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.score_pencil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.score_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.selected_laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.sign_comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.signed_compatibility": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.signed_region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.spectral_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.spectral_to_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.sumAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.sumAt_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.sum_hermitian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.supported_on_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.tests_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.top_freq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.top_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.top_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.top_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.top_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.trace_outcome": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.truncated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.unchanged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.unique_expect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.weighted_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.weighted_hermitian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Measurements.weighted_spectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.N": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.N_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.N_insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.N_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Parent.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.PositiveSupports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Reports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn.filter_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn.insert_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ScalarOn.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.State.mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.State.mixed_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.State.mixed_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.State.update_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.Accurate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.C": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.C_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.D": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.D_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.D_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.P_centered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.Scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.X": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.X_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.X_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.after_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.after_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.centered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.centered_cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.centered_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.compareX": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.compare_increment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.compress_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.cp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.defect_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.dp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.error_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.error_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.factor_of_early": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.first_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.increment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.m": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.m_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.pc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.scalar_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.telescoping": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.trC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.trD": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Step.w": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Supports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.Supports.perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.TopProjection.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.TopProjection.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.W": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.W_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.W_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.W_head": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.W_ignore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.W_insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.affine_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.all_ones": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.asDiag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.asDiag_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.avg_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.by_columns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.by_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.change_labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.channel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.channel_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.chooseLabel": [],
+    "Unbiased.coef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.coeffD": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.coeffId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.col": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.col_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.col_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.col_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.compact_parents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.compare_update": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.compress_flat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.constantFamily": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.constant_N": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.constant_W": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.conv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.conv_exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.conv_rec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.conv_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.density_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.deriv_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.deviation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.diag_polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.diag_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.e": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.e_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.e_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.eig_intertwine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.eigenList": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.eigenList_charpoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.eigen_col": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.eval_W": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.eval_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.exchange": [],
+    "Unbiased.exchange_heads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.factor_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.fields_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.fixed_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.flat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.flatMatrix": [
+      "Quot.sound"
+    ],
+    "Unbiased.flat_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.flat_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.flat_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.flat_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.freq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.freq_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.freq_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.freq_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.from_traces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.gram_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.gram_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.gram_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.gram_cts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.gram_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.has_largest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.invol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_evaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_kills": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_preserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.isolate_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.linScore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.linScore_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.linScore_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.marginal_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.marginal_smul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.match_char": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.match_fiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.max_continuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.max_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.mean_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.mean_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.model_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.model_m": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.model_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.model_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.mul_col": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.norm_cts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.normalized_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.order_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.otherRoots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pair_subsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.peak_perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.peak_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pick": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pick_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.piece_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pin_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pin_as_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pin_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.pin_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.powerSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.powerSum_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.powerSum_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.powerSum_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.power_root_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.projection_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ps_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ps_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raiseFloor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raise_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raised": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raised_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raised_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.rank_one_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.real_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.real_trace_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.refValues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ref_after": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.ref_char": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.reference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.reference_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.remove_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.resample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.resample_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.restrict_subsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.reverse_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.reverse_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.root_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.same_char": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.same_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.same_spectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.same_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.scalar_rec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.scaled_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.scaled_hermitian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.selected": [],
+    "Unbiased.short_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.single_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.spec_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.split_words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.standardModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.state_from_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.sum_extensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.sum_omit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.sum_pin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.supportPoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.support_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.support_largest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.supporting_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.testProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.test_fiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.test_ind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.test_insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.total_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.tr_pos_of_ps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.trace_filter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.trace_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.trace_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.transfer_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.unit_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.updateSpec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.updated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.weightedTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Unbiased/Tracial.lean",
+      "sha256": "d6ebb5a6c5682cd58fdb69fd1bef541c621a0fe92c2f43b44da4814abb03c267",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Unbiased/Words.lean",
+      "sha256": "72efdf03f18f904ae22c39def8c679b73ba32494e9490a9dfb116cacc0e6504f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Unbiased/Envelope.lean",
+      "sha256": "1548bf1e2e76b95857acc919607afa4cf4f1ae4b9887a6c86a44407ced036a93",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Unbiased/MaxContinuity.lean",
+      "sha256": "fd1cbaacd2d9d48182ba7385baaec00eaf7a65ca7a1c257d709479ca039f3d51",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Unbiased/RowDet.lean",
+      "sha256": "631f0938d20d929a717769a652f116602fccf8054075bb9a5a89479149aae345",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Tracial.lean"
+      ],
+      "path": "Unbiased/Concrete.lean",
+      "sha256": "edcce025875a770756e7fc2281b14820ad02f449babf28636d6266f5fc44fe91",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Tracial.lean"
+      ],
+      "path": "Unbiased/FirstSquare.lean",
+      "sha256": "5b7e0492e1c5fdd18726e536b0e2ea5668264b99d5907c5eb36d6c3e8c3130b4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Tracial.lean",
+        "Unbiased/Words.lean"
+      ],
+      "path": "Unbiased/Subsets.lean",
+      "sha256": "fbe9bbd87ccb6a28fd8aafadd681277905862c55548fa3c3bf75501c02eb5afb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Concrete.lean",
+        "Unbiased/RowDet.lean"
+      ],
+      "path": "Unbiased/SpecMoments.lean",
+      "sha256": "3af0eedaf513473680c67c7000c0918d995cac75211b2ae759a9bab57ebe7801",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/FirstSquare.lean"
+      ],
+      "path": "Unbiased/CompareStep.lean",
+      "sha256": "05a63ca8b40c087c9b6405b0b529d5b4e312a3d8033d01d11aa96b59a20de360",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Subsets.lean"
+      ],
+      "path": "Unbiased/Convolution.lean",
+      "sha256": "32c700326e5a4d2b7d641b42e07aae740114398de1c8bda2e48929c7146c4ae0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/CompareStep.lean"
+      ],
+      "path": "Unbiased/Ensemble.lean",
+      "sha256": "d78913e94a8750c2900e4414e38ce65be79afe1d5ee055de6d3503196ac703b4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Convolution.lean"
+      ],
+      "path": "Unbiased/Numerators.lean",
+      "sha256": "c7dad88f3208ff29bc1e65a78ad1d87f74f6e9e82bdbc546dea2cc83eb410832",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Concrete.lean",
+        "Unbiased/Ensemble.lean"
+      ],
+      "path": "Unbiased/Average.lean",
+      "sha256": "4ea8659ff4fa08576ef464f22628a63bf4fac30a6dfee26a6b2ee1a99e68c077",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Ensemble.lean",
+        "Unbiased/Words.lean"
+      ],
+      "path": "Unbiased/Cyclic.lean",
+      "sha256": "f1d1437ab179d8cb170dca5389246dcd7ad89b4d3a0f80e4b6a4988b504e5e10",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Ensemble.lean",
+        "Unbiased/SpecMoments.lean"
+      ],
+      "path": "Unbiased/Flat.lean",
+      "sha256": "062dac5899fd0fcea236f0cd1cda713b87a354e1b7d510f5ccf2979d112e1ac0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Numerators.lean"
+      ],
+      "path": "Unbiased/Cancellation.lean",
+      "sha256": "1b3f51e217bb32ede044e189014205fd5fcfc71fefaa29d5c0e020e78ce29199",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Average.lean"
+      ],
+      "path": "Unbiased/PinnedMean.lean",
+      "sha256": "8ba14618528b61d62f84ff9f2994eed38444f97461b547407dd780f8db392c16",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Flat.lean"
+      ],
+      "path": "Unbiased/Identify.lean",
+      "sha256": "a09383f0b75c2debd92be9bf3a54196b9e06c34e8e0c377d34cad4cba4a311ea",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Flat.lean"
+      ],
+      "path": "Unbiased/Target.lean",
+      "sha256": "7f3020b42055df502829bf9d97d125a751242d5c509bfe20f27e11e21012ed0d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Cancellation.lean"
+      ],
+      "path": "Unbiased/Pencil.lean",
+      "sha256": "9312a879ad9ac35677e43a0e79752c63dcd296d083649fe4da4d0888d822e29c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Average.lean",
+        "Unbiased/Target.lean"
+      ],
+      "path": "Unbiased/Measurements.lean",
+      "sha256": "2cd7764365753748d297d735a130319218f20f0ee28bb0a5cf34cb9cc1240859",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Pencil.lean"
+      ],
+      "path": "Unbiased/Exterior.lean",
+      "sha256": "af357238d38416d7f2c04ee4929bede6533b593624985c9396c798929c9b469b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Measurements.lean"
+      ],
+      "path": "Unbiased/Positivity.lean",
+      "sha256": "42b8a8fe5dd8ffbc1d61e9eefd72b16e83625df00cc0e6b7f5039e0ba551370f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Exterior.lean",
+        "Unbiased/Flat.lean"
+      ],
+      "path": "Unbiased/UpdatePower.lean",
+      "sha256": "2a762dbc2c6e443ea361bfa6b17ea6f374f172f5c31256483ab7bf300420011f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Cyclic.lean",
+        "Unbiased/Positivity.lean"
+      ],
+      "path": "Unbiased/Second.lean",
+      "sha256": "2b3cfbb149b894db7713c46c5ecbcfdf82d56017739257dd9c78101bbfe7f5ed",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Target.lean",
+        "Unbiased/UpdatePower.lean"
+      ],
+      "path": "Unbiased/Operators.lean",
+      "sha256": "8f19b522bd2f05cf6c902327715c9bb2d53e7ae6d1e207575f6ad821d28edfb8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Second.lean"
+      ],
+      "path": "Unbiased/Recover.lean",
+      "sha256": "6d9d04f202e1dfb034b6ddcf529142389346d3a277aaced8442c8f4425463f53",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Recover.lean"
+      ],
+      "path": "Unbiased/FromSpectrum.lean",
+      "sha256": "8b6973c4624bc9f459da2898ad0a377c5afaa9242dd60d668fff6641f07bd025",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/FromSpectrum.lean",
+        "Unbiased/Identify.lean"
+      ],
+      "path": "Unbiased/FromTraces.lean",
+      "sha256": "6e2d688504f3e4f76c8efc4ea8344ff3e9c161929e17ce3ed060dca3c127f24c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/FromSpectrum.lean"
+      ],
+      "path": "Unbiased/Insertion.lean",
+      "sha256": "eca977244d16d8c613c3649b2f27a3b12ee8c079bdfab445fcad5a1e4f151ff3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Insertion.lean",
+        "Unbiased/PinnedMean.lean"
+      ],
+      "path": "Unbiased/AffineMean.lean",
+      "sha256": "a01c99b33e437fa6e8dd6ad2ac34b0a9de13a13835e76c4a5128d5b40f738829",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Insertion.lean"
+      ],
+      "path": "Unbiased/Hereditary.lean",
+      "sha256": "3edd94dbbef120e1b804423e6640cc6d6f971ace153b11dfea14f6c85ac8b8c6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Hereditary.lean"
+      ],
+      "path": "Unbiased/OutcomeRanks.lean",
+      "sha256": "4bd8a3d5001d50956a5410d4dd7f76cbd7a737e88272dc3544fc159cfeea07f2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/FromTraces.lean",
+        "Unbiased/Operators.lean",
+        "Unbiased/OutcomeRanks.lean"
+      ],
+      "path": "Unbiased/Arbitrary.lean",
+      "sha256": "0a3a0231a4ee95f0562ed63baaba0cbd5f2f855b3f5c327c47b696bdb5744c1d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/AffineMean.lean",
+        "Unbiased/Arbitrary.lean"
+      ],
+      "path": "Unbiased/AffinePowers.lean",
+      "sha256": "f6438d41a46edd3ef77707da2691c96a83ae405e83e61fccafb967cb8de6f56e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Arbitrary.lean"
+      ],
+      "path": "Unbiased/Equivalence.lean",
+      "sha256": "276258eda5118cb1810232fbf127bbcec2dde52eca4d25bd6d9bc50e7737dd8b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/AffinePowers.lean"
+      ],
+      "path": "Unbiased/FilterPoly.lean",
+      "sha256": "d1dbb488b4e0ccb24b54992d7ca3ded76b79dfb58e24aa31b8e444a4e62d80ed",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Equivalence.lean"
+      ],
+      "path": "Unbiased/Rigidity.lean",
+      "sha256": "89ef479d6cdc11504943b8384a2f599a7c1e270c2506146b0c88d5fa89c1b70c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/FilterPoly.lean"
+      ],
+      "path": "Unbiased/Columns.lean",
+      "sha256": "8a0de7f35f0dd2a33c0b9f18c8bdc45540bc64ce67974d7171593beac5dca08d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Columns.lean"
+      ],
+      "path": "Unbiased/SpectralOrder.lean",
+      "sha256": "73d1d4d23344cf6ebb77d4db3c42254167e60a0400d41e59eabbeb5d17dabba6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/SpectralOrder.lean"
+      ],
+      "path": "Unbiased/Projection.lean",
+      "sha256": "a7250980c346bc0224e230614ea76aa5432f1064a25752eae237cb725ecec27d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Equivalence.lean",
+        "Unbiased/Projection.lean"
+      ],
+      "path": "Unbiased/Boundary.lean",
+      "sha256": "af83ff23eabd660e57e3d7dd288a0dea1c785deb99627689d42185d89002a062",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Boundary.lean"
+      ],
+      "path": "Unbiased/Parents.lean",
+      "sha256": "99d573fcf50f48a8a129aacacd1cd9112e64c6ad595408a9b1e01221843699b8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Parents.lean"
+      ],
+      "path": "Unbiased/CompactFields.lean",
+      "sha256": "dfb815a6654adcadf0ea470016a24b4d8ab973348381101cc6f80a3f42cc36c1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Parents.lean"
+      ],
+      "path": "Unbiased/Realize.lean",
+      "sha256": "9a43ac8ee8e59d61acd19386606099c6807290b29e1c3141d8f878b66fbea85f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Realize.lean"
+      ],
+      "path": "Unbiased/Signed.lean",
+      "sha256": "5273a3364855e0424bd0e5a01c79a2464445f30a4a10b30420920767ddc680fd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/CompactFields.lean",
+        "Unbiased/Signed.lean"
+      ],
+      "path": "Unbiased/ClosedExact.lean",
+      "sha256": "b307cdc97736900a96b39a5b1024136090ea52eb700c3cd72e60d6951b70a985",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/ClosedExact.lean"
+      ],
+      "path": "Unbiased/SignedRegion.lean",
+      "sha256": "fa372032a757daab6f0ddb692285eb00d4a857066ac1cb933d0ba02076442c5f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/ClosedExact.lean"
+      ],
+      "path": "Unbiased/States.lean",
+      "sha256": "7b87b60b29db02ce6db0ca849956d0240349751c7b01d1aea9f870469b7510a1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/SignedRegion.lean",
+        "Unbiased/States.lean"
+      ],
+      "path": "Unbiased/MixedSpace.lean",
+      "sha256": "70e2e9e0608027ec427ff7b17827e7b284a5d240fbacffe399ff376f4cc8096a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/MixedSpace.lean"
+      ],
+      "path": "Unbiased/ThroughSelf.lean",
+      "sha256": "58a82d473a921dec875ccd127d7b4337696e3ed6d6ef20753276f8d01c9e98d1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/MixedSpace.lean"
+      ],
+      "path": "Unbiased/Truncating.lean",
+      "sha256": "058f2ac9fdf9d601a9e95237f5a5582b20de559d631436572b13f506eb3ba120",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/ThroughSelf.lean"
+      ],
+      "path": "Unbiased/Improvement.lean",
+      "sha256": "9d0dcc6c7a76978fd691864f596eb914c0a002058e7eb4d78b82d02f36211921",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Truncating.lean"
+      ],
+      "path": "Unbiased/Compatibility.lean",
+      "sha256": "2ccde7a8a81a43ba4ac5b340f0eb4d9701c547babdce477a62ad494cd0ecaed8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Improvement.lean"
+      ],
+      "path": "Unbiased/TwoSides.lean",
+      "sha256": "dd11130f93a9c17e856c8b3415dd2b5e44b75009321442dc3434d7ec11569fd7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/OutcomeRanks.lean",
+        "Unbiased/TwoSides.lean"
+      ],
+      "path": "Unbiased/TopRank.lean",
+      "sha256": "c92ecacc0e8fc0f1663271af00861b5f6b75f7d1ca65b8974ff40832bed80792",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/TopRank.lean"
+      ],
+      "path": "Unbiased/UniqueExpect.lean",
+      "sha256": "527752028f5258a01b5e7257618812e3db4680d458fae46939ccbbcdbfc90f05",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/MaxContinuity.lean",
+        "Unbiased/MixedSpace.lean",
+        "Unbiased/UniqueExpect.lean"
+      ],
+      "path": "Unbiased/PeakDeriv.lean",
+      "sha256": "b45ff43c1deb67ea84188f46ce0d2f53e46dcdf948e55b45e9f9bcc265be6cd7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Compatibility.lean",
+        "Unbiased/PeakDeriv.lean"
+      ],
+      "path": "Unbiased/ExposedDirection.lean",
+      "sha256": "2e3fccfe5c4c98d1fd03ded7d0901d90dba788a51138108abdcd7e495cabebd3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Envelope.lean",
+        "Unbiased/ExposedDirection.lean"
+      ],
+      "path": "Unbiased/Gradient.lean",
+      "sha256": "f1feb28c3339e6e4d498bb3d6d462d4558e6cdb5a747e0f64353c1b3e7b599d2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/Gradient.lean"
+      ],
+      "path": "Unbiased/EqualSetting.lean",
+      "sha256": "03e8b438f75d5b28e6dea23a1a601759b5f2c0083364bcd3f3764b4b739ee515",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Unbiased/EqualSetting.lean",
+        "Unbiased/Rigidity.lean"
+      ],
+      "path": "Unbiased.lean",
+      "sha256": "e5ec65b7c85c1691d08ea6a6c06a5fe3d1db0b14462980bf2f1870d0fc1c5a63",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "2.0",
+  "previousCommit": "9133ff24fff0383f2fb535ce5e1822e47d0b1c93",
+  "priorAxiomCount": 413,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 63,
+  "warningCount": 0
+}

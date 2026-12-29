@@ -39,7 +39,7 @@ omit [Algebra ℝ R] in
 theorem sum_omit (f : Finset I → R) (J : Finset I) (x : I) (hx : x ∈ J)
     (hz : ∀ T, x ∈ T → f T = 0) :
     ∑ T ∈ J.powerset, f T = ∑ T ∈ (J.erase x).powerset, f T := by
-  conv => lhs; rw [← insert_erase hx, sum_powerset_insert (not_mem_erase x J)]
+  conv => lhs; rw [← insert_erase hx, sum_powerset_insert (notMem_erase x J)]
   rw [sum_eq_zero (fun T _ => hz (insert x T) (mem_insert_self _ _)),add_zero]
 
 namespace Laws

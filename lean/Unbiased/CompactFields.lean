@@ -1,5 +1,6 @@
 import Unbiased.Parents
 import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.Matrix.Order
 
 /-! A common compactness argument for parents and individual states.
 Normalize the total trace, then work on the bounded set of Gram
@@ -54,10 +55,11 @@ theorem gram_compact :
     isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => hk
   apply hb.of_isClosed_subset
   · exact isClosed_eq (norm_cts.comp
-      (continuous_finset_sum _ fun a _ => (continuous_apply a).comp gram_cts)) continuous_const
+      (continuous_finsetSum _ fun a _ => (continuous_apply a).comp gram_cts)) continuous_const
   · intro M hm a _ i _ j _
     exact Metric.mem_closedBall.mpr (by rw [dist_zero_right]; exact gram_control M hm a i j)
 
+open scoped MatrixOrder Matrix.Norms.Operator in
 theorem fields_compact :
     IsCompact {F : Ω → Mat D | (∀ a, (F a).PosSemidef) ∧
       (normalized D).tr (∑ a, F a) = 1} := by
@@ -67,7 +69,7 @@ theorem fields_compact :
     ext F
     constructor
     · rintro ⟨hp,hs⟩
-      choose M hm using fun a => Matrix.posSemidef_iff_eq_transpose_mul_self.mp (hp a)
+      choose M hm using fun a => CStarAlgebra.nonneg_iff_eq_star_mul_self.mp (hp a).nonneg
       have e1 : gram M = F := funext fun i => (hm i).symm
       exact ⟨M,by change (normalized D).tr (∑ a, gram M a) = 1; rwa [e1],e1⟩
     · rintro ⟨M,hm,rfl⟩

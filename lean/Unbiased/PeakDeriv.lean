@@ -13,11 +13,11 @@ theorem peak_deriv (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
     (s : Density T) (ht : ∑ i, w i * M.expect a T i = peak L w) (v : I → ℝ) :
     HasDerivAt (fun t : ℝ => peak L (w + t • v)) (∑ i, v i * M.expect a T i) 0 := by
   let K := {u | M.Mixed a u}
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp (M.mixed_compact a)
+  let : CompactSpace K := isCompact_iff_compactSpace.mp (M.mixed_compact a)
   let F (q : I → ℝ) (u : K) := ∑ i, q i * u.val i
   have ct (q : I → ℝ) : Continuous (F q) :=
-    continuous_finset_sum _ fun i _ =>
-      continuous_const.mul ((continuous_apply i).comp continuous_subtype_val)
+    continuous_finsetSum _ fun i _ =>
+      continuous_const.mul ((continuous_apply i).comp continuous_subtypeVal)
   have lin (t : ℝ) (u : K) : F (w + t • v) u = F w u + t * F v u := by
     simp only [F,Pi.add_apply,Pi.smul_apply,smul_eq_mul,add_mul,mul_assoc,
       Finset.sum_add_distrib,Finset.mul_sum]

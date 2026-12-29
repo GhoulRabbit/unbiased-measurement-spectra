@@ -7,7 +7,7 @@ open Matrix Finset Polynomial
 variable {k n : ℕ}
 
 theorem hit_nonneg {X : Mat n} (hx : X.PosSemidef) : 0 ≤ hit X := by
-  have h := hx.2 (fun _ => (1:ℝ))
+  have h := hx.dotProduct_mulVec_nonneg (fun _ => (1:ℝ))
   simp [dotProduct,mulVec] at h
   rw [hit,sum_comm]
   exact mul_nonneg (by positivity) h
@@ -68,7 +68,7 @@ def penalty (J : Finset (Fin k)) : Vec k := fun i => if i ∈ J then -1 else 0
 
 theorem score_penalty (J : Finset (Fin k)) (u : Vec k) :
     score (penalty J) u = -∑ i ∈ J, u i := by
-  simp [score,penalty,ite_mul,← sum_filter]
+  simp [score,penalty,ite_mul]
 
 theorem penalty_max (J : Finset (Fin k)) [NeZero n] {u : Vec k} (hu : Body n u) :
     score (penalty J) u ≤ 0 ∧ (score (penalty J) u = 0 ↔ ∀ i ∈ J, u i = 0) := by

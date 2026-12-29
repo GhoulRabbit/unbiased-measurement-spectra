@@ -31,7 +31,7 @@ theorem common_zeros [NeZero n] (ha : A ⊆ K n k) (hc : Convex ℝ A) (ht : A.N
 
 theorem pull_positive (hn : J.card < n) {a : Vec (k-J.card)} (ha : Body (n-J.card) a)
     (hz : J = zeros (put n J a)) : ∀ i, 0 < a i := by
-  haveI : NeZero (n-J.card) := ⟨by omega⟩
+  have : NeZero (n-J.card) := ⟨by omega⟩
   intro i
   apply (body_nonneg ha i).lt_of_ne
   intro h
@@ -45,7 +45,7 @@ theorem fills_section [NeZero n] (hf : IsExtreme ℝ (K n k) A) (hc : Convex ℝ
   have hm := ht.mono ha
   obtain ⟨hn,_⟩ := (section_nontrivial n J).mp hm
   have h : J.card < n := by omega
-  haveI : NeZero (n-J.card) := ⟨by omega⟩
+  have : NeZero (n-J.card) := ⟨by omega⟩
   have hy' : ∃ y ∈ A, x ≠ y := by
     obtain ⟨a,ha',b,hb,hne⟩ := ht
     by_cases he : x = a
@@ -69,7 +69,7 @@ theorem fills_section [NeZero n] (hf : IsExtreme ℝ (K n k) A) (hc : Convex ℝ
       rw [section_image n J h]
       exact ⟨v,hv,rfl⟩
     exact hv'.1
-  refine (hf.2 (mem c hc') (mem d hd) hz' ⟨s,t,hs,ht',he,?_⟩).1
+  refine hf.2 (mem c hc') (mem d hd) hz' ⟨s,t,hs,ht',he,?_⟩
   rw [← hst,map_add,map_smul,map_smul]
 
 theorem proper_section [NeZero n] (hj : J.Nonempty) : sectionSet n J ≠ K n k := by
@@ -81,7 +81,7 @@ theorem proper_section [NeZero n] (hj : J.Nonempty) : sectionSet n J ≠ K n k :
 theorem face_classification (hn : 2 ≤ n) (A : Set (Vec k)) :
     (Convex ℝ A ∧ IsExtreme ℝ (K n k) A ∧ A.Nontrivial ∧ A ≠ K n k) ↔
     ∃ J : Finset (Fin k), J.Nonempty ∧ J.card + 2 ≤ n ∧ J.card < k ∧ A = sectionSet n J := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   constructor
   · rintro ⟨hc,hf,ht,hp⟩
     obtain ⟨x,hx,ha⟩ := common_zeros hf.1 hc ht.nonempty

@@ -6,10 +6,7 @@ namespace Lift96
 variable {n k : ℕ} {a b : ℝ} {X Y : Mat n} {d e : Vec n}
 
 theorem scale_psd (ha : 0 ≤ a) (hx : X.PosSemidef) : (a • X).PosSemidef := by
-  refine ⟨?_,fun v => ?_⟩
-  · rw [IsHermitian,conjTranspose_smul, star_trivial, hx.1.eq]
-  · rw [Matrix.smul_mulVec_assoc,dotProduct_smul,smul_eq_mul]
-    exact mul_nonneg ha (hx.2 v)
+  exact hx.smul ha
 
 theorem both_density (ha : 0 ≤ a) (hb : 0 ≤ b) (he : a+b=1)
     (hx : Density X) (hy : Density Y) : Density (a • X + b • Y) := by

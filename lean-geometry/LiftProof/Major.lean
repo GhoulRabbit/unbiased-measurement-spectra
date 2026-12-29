@@ -19,12 +19,12 @@ def Dominated (x y : Vec n) : Prop :=
 
 theorem initial_all (x : Vec n) {t : ℕ} (ht : n ≤ t) :
     initial x t = ∑ i, x i := by
-  exact sum_congr rfl fun i _ => if_pos (lt_of_lt_of_le i.isLt ht)
+  exact sum_congr rfl fun i _ => ite_eq_left (lt_of_lt_of_le i.isLt ht)
 
 theorem initial_step (x : Vec (n+1)) {t : ℕ} (ht : t ≤ n) :
     initial x t = initial (fun i : Fin n => x i.castSucc) t := by
   unfold initial
-  rw [Fin.sum_univ_castSucc, if_neg (show ¬(Fin.last n).val < t from not_lt.mpr ht), add_zero]
+  rw [Fin.sum_univ_castSucc, ite_eq_right (show ¬(Fin.last n).val < t from not_lt.mpr ht), add_zero]
   rfl
 
 theorem truncate_le {x y : Vec (n+1)}
@@ -86,11 +86,11 @@ theorem cap_aux (x a : Vec n) (hx : Antitone x)
     dsimp [s]
     split
     · exact hx (Fin.le_def.mpr hi.le)
-    · rw [dif_pos (show 0 < n by omega)]
+    · rw [dite_eq_left (show 0 < n by omega)]
       exact hx (Fin.le_def.mpr (by simp; omega))
   have right (i : Fin n) (hi : ¬ i.val < t) : x i ≤ s := by
     dsimp [s]
-    rw [dif_pos (show t < n by omega)]
+    rw [dite_eq_left (show t < n by omega)]
     exact hx (Fin.le_def.mpr (le_of_not_gt hi))
   have h (i : Fin n) :
       a i * (x i - s) ≤ (if i.val < t then x i else 0) -

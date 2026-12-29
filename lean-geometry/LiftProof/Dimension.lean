@@ -70,7 +70,7 @@ theorem section_dimension {J : Finset (Fin k)} (hn : J.card+2 ≤ n) :
   rw [section_image n J h]
   have he : Submodule.map (put n J) (vectorSpan ℝ (K (n-J.card) (k-J.card))) =
       vectorSpan ℝ (put n J '' K (n-J.card) (k-J.card)) :=
-    (put n J).toAffineMap.vectorSpan_image_eq_submodule_map
+    (put n J).toAffineMap.map_vectorSpan
   rw [← he,body_span (by omega : 2 ≤ n-J.card),Submodule.map_top,
     LinearMap.finrank_range_of_inj (put_inj h)]
   exact finrank_fin_fun ℝ
@@ -91,13 +91,13 @@ theorem K_nontrivial (n k : ℕ) [NeZero n] :
     refine ⟨center n k,body_center _ _,cut n i,body_cut hn i,?_⟩
     intro he
     have hi := congrFun he i
-    rw [cut,if_pos rfl] at hi
+    rw [cut,ite_eq_left rfl] at hi
     exact (center_pos n k i).ne' hi
 
 theorem section_nontrivial (n : ℕ) [NeZero n] (J : Finset (Fin k)) :
     (sectionSet n J).Nontrivial ↔ J.card+2 ≤ n ∧ J.card < k := by
   by_cases h : J.card < n
-  · haveI : NeZero (n-J.card) := ⟨by omega⟩
+  · have : NeZero (n-J.card) := ⟨by omega⟩
     rw [section_image n J h,Set.image_nontrivial (put_inj h),K_nontrivial]
     omega
   · refine ⟨fun ht => (h ((section_nonempty n J).mp ht.nonempty)).elim,?_⟩

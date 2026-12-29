@@ -16,11 +16,11 @@ theorem restrict_subsets (J : Finset I) (x : I) (hx : x ∈ J)
       (∑ T ∈ (insert x A).powerset, if x ∈ T then f (T.erase x) else 0) =
         ∑ T ∈ A.powerset, f T := by
     rw [sum_powerset_insert ha]
-    have z : ∀ T ∈ A.powerset, x ∉ T := fun _ h => not_mem_mono (mem_powerset.mp h) ha
-    rw [sum_eq_zero (fun T h => if_neg (z T h)), zero_add]
+    have z : ∀ T ∈ A.powerset, x ∉ T := fun _ h => notMem_mono (mem_powerset.mp h) ha
+    rw [sum_eq_zero (fun T h => ite_eq_right (z T h)), zero_add]
     refine sum_congr rfl fun T h => ?_
-    rw [if_pos (mem_insert_self _ _),erase_insert (z T h)]
-  simpa only [insert_erase hx] using aux (J.erase x) (not_mem_erase _ _)
+    rw [ite_eq_left (mem_insert_self _ _),erase_insert (z T h)]
+  simpa only [insert_erase hx] using aux (J.erase x) (notMem_erase _ _)
 
 theorem sum_extensions (J : Finset I) (f : I → Finset I → R) :
     (∑ T ∈ J.powerset, ∑ x ∈ T, f x (T.erase x)) =
@@ -45,7 +45,7 @@ theorem conv_rec (P : I → R) (F : Finset I → R) (S : Finset I) :
       (if T = ∅ then F S else 0) + ∑ x ∈ T, g x (T.erase x) := by
     rcases T.eq_empty_or_nonempty with e|ne
     · simp [e]
-    rw [if_neg ne.ne_empty,zero_add,W_head P T ne,sum_mul]
+    rw [ite_eq_right ne.ne_empty,zero_add,W_head P T ne,sum_mul]
     refine sum_congr rfl fun x hx => ?_
     have h : S.erase x \ T.erase x = S \ T := by
       ext y
@@ -55,7 +55,7 @@ theorem conv_rec (P : I → R) (F : Finset I → R) (S : Finset I) :
     simp only [g,h,mul_assoc]
   unfold conv
   rw [sum_congr rfl (fun T _ => step T),sum_add_distrib,sum_extensions]
-  simp only [g,← mul_sum,sum_ite_eq',empty_mem_powerset,if_true]
+  simp only [g,← mul_sum,sum_ite_eq',empty_mem_powerset,ite_true]
 
 theorem conv_unique (P : I → R) (F G : Finset I → R) (J : Finset I)
     (rec : ∀ S ⊆ J, G S = F S + ∑ x ∈ S, P x * G (S.erase x)) :

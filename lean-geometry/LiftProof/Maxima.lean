@@ -44,14 +44,14 @@ theorem winners_section [NeZero n] (hu : u ∈ Winners n w)
 
 theorem joint_section (hn : 2 ≤ n) (hu : u ∈ Winners n w) (hv : v ∈ Winners n w)
     (hne : u ≠ v) : Winners n w = sectionSet n (active w) := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   have h0 : (derivative (rootPoly n w)).eval (score w u) = 0 :=
     Classical.byContradiction fun h => hne (simple_single hu.2 h hu hv)
   exact winners_section hu (multiple_nonpos hn hu.2 h0)
 
 theorem zero_section (hn : 2 ≤ n) (hu : u ∈ Winners n w) (hz : (zeros u).Nonempty) :
     sectionSet n (zeros u) ⊆ Winners n w := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   obtain ⟨i,hi⟩ := hz
   have e := winners_section hu (touches_zero hn hu i (mem_zeros.mp hi))
   have hm := hu
@@ -61,7 +61,7 @@ theorem zero_section (hn : 2 ≤ n) (hu : u ∈ Winners n w) (hz : (zeros u).Non
 theorem exposed_multiple (hn : 2 ≤ n) {A : Set (Vec k)}
     (h : IsExposed ℝ (K n k) A) (hm : A.Nontrivial) (hp : A ≠ K n k) :
     ∃ J : Finset (Fin k), J.Nonempty ∧ A = sectionSet n J := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   obtain ⟨w,rfl⟩ := exposed_winners h hm.nonempty
   obtain ⟨u,hu,v,hv,hne⟩ := hm
   have hz : w ≠ 0 := by
@@ -73,7 +73,7 @@ theorem exposed_multiple (hn : 2 ≤ n) {A : Set (Vec k)}
 
 theorem singleton_forced (hn : 2 ≤ n) (hu : u ∈ (K n k).exposedPoints ℝ)
     (hz : (zeros u).Nonempty) : (sectionSet n (zeros u)).Subsingleton := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   obtain ⟨w,hw⟩ := exposed_winners (mem_exposedPoints_iff_exposed_singleton.mp hu)
     (Set.singleton_nonempty _)
   have hm : u ∈ Winners n w := hw ▸ Set.mem_singleton _
@@ -91,7 +91,7 @@ theorem positive_winner_unique (hn : 2 ≤ n) (hw : w ≠ 0) (hu : u ∈ Winners
 
 theorem positive_winner_exposed (hn : 2 ≤ n) (hw : w ≠ 0) (hu : u ∈ Winners n w)
     (hpos : ∀ i, 0 < u i) : u ∈ (K n k).exposedPoints ℝ := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   have hs : Winners n w = {u} :=
     Set.eq_singleton_iff_unique_mem.mpr ⟨hu,fun _ h => positive_winner_unique hn hw hu hpos h⟩
   rw [mem_exposedPoints_iff_exposed_singleton,← hs]

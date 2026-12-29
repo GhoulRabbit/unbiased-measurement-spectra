@@ -9,10 +9,10 @@ def linScore (u : I → ℝ) : (I → ℝ) →L[ℝ] ℝ :=
   ∑ i, u i • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : I => ℝ) i
 
 theorem linScore_apply (u w : I → ℝ) : linScore u w = ∑ i, w i * u i := by
-  simp [linScore, ContinuousLinearMap.sum_apply, mul_comm]
+  simp [linScore, sum_apply, mul_comm]
 
 theorem linScore_cont : Continuous (linScore (I := I)) :=
-  continuous_finset_sum _ fun i _ => (continuous_apply i).smul continuous_const
+  continuous_finsetSum _ fun i _ => (continuous_apply i).smul continuous_const
 
 namespace Measurements
 variable {D : Type*} [Fintype D] [Nonempty D] [DecidableEq D]
@@ -25,7 +25,7 @@ theorem peak_gradient (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
     HasFDerivAt (peak L) (linScore u) w := by
   let a : Labels I L := fun _ => Classical.arbitrary L
   let K := {v | M.Mixed a v}
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp (M.mixed_compact a)
+  let : CompactSpace K := isCompact_iff_compactSpace.mp (M.mixed_compact a)
   let g : K → (I → ℝ) →L[ℝ] ℝ := fun v => linScore v.val
   have attain (q : I → ℝ) : ∃ v : K, g v q = peak L q := by
     obtain ⟨T,s,e⟩ := M.mixed_max h hk a q
@@ -40,7 +40,7 @@ theorem peak_gradient (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
     have e : g y w = peak L w := (le_antisymm (best w y) hy).trans (ex w)
     exact (uniq _ ((M.exact_iff_mixed h hk n2 a _).mpr y.property)
       ((linScore_apply _ _).symm.trans e)).trans (uniq u hu hit).symm
-  have diff := envelope (g := g) (linScore_cont.comp continuous_subtype_val) x best w
+  have diff := envelope (g := g) (linScore_cont.comp continuous_subtypeVal) x best w
     (fun y hy => Subtype.ext ((only y hy).trans (only (x w) le_rfl).symm))
   have e : g (x w) = linScore u := congrArg linScore (only (x w) le_rfl)
   rw [e,funext ex] at diff

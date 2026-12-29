@@ -1,0 +1,2089 @@
+{
+  "auditImports": [
+    "LiftProof.lean"
+  ],
+  "axiomChanges": {
+    "Lift96.leftIx": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Lift96.rightIx": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Unbiased.raise_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Unbiased.raised": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Unbiased.raised_empty": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "Lift96.Block": [],
+    "Lift96.Body": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.DirectSpectra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Dominated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Dominated.refl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Dominated.trans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Edge": [],
+    "Lift96.Feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.K": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.K_empty_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.K_nontrivial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.K_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Mat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.cols": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.sand_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.tr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Orth.trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Permitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Permitted.prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Rec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Rec.char_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Rec.sorted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Represents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.RootSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Stoch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Vec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Winners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Winners.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.Winners.pull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.abel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.abel_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.above_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.act": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.act_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.active": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.active_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.after": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.after_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.after_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.apex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.apex_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.approach_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrange_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrange_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrange_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrow_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrow_herm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrow_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.arrows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.as_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.at_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.at_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.backtrack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.block_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.blocks_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_ball": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_pull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_reindex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.body_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.both_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.cap_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.center_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.center_zero_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.chain_attains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.chain_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.chain_convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.chain_indexed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.chain_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.closed_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.closed_every": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.closed_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.closed_permitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.common_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.compact_dens": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.compress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.cont_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.cont_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.coordinate_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.critical_approach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.critical_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.critical_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.density_of_res": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.derivative_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.derivative_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.derivative_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.diag_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.diag_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.diag_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.diag_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dimA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dimA_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.direct_chord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.direct_exposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.direct_iff_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.direct_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dom_apex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dom_test_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dominate_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dominate_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.dpos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.drop_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.drop_stationary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.empty_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.eval_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.eval_incr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.exact_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.exists_nonexposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.exists_res": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.exposed_multiple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.exposed_winners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extend_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extend_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extend_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extend_through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extend_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extreme_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.extreme_geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.face_classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.fan_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.fan_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.fills_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.fold_perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.gram_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.gram_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.gram_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.greatest_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.has_rec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.hit_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.hit_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.hit_reorder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.hits_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.increasing_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.increasing_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.initial_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.initial_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.initial_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.initial_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.interior_K": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.joint_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.largest_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.last_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.le_of_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.leftIx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.lift_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mem_active": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mem_winners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mem_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mix_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mix_interior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mix_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mix_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.mix_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.monotone_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.multiple_nonpos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.nonexposed_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.nonexposed_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.nullSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.nullSum_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.nullSum_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.nullSum_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.off_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.off_col": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.off_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.off_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.off_vector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.one_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pad_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pad_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pad_smul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.penalty_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pencil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.perm_desc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.perm_maj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.perm_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.permitted_apex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.permitted_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.permitted_sdp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.poly_fold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.poly_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.poly_reindex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pos_eventually": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.positive_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.positive_extreme": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.positive_faces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.positive_winner_exposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.positive_winner_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.proper_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.pull_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.put": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.put_extreme": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.put_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.put_keep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.put_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.put_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.quadratic_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.radial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.radial_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.ratioJ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.ratioJ_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.ratio_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.realizes_sdp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.realizes_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.rec_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.reindex_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.remaining": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.remaining_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.remaining_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.remaining_put": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.reorder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.char": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.extract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.resolution.trace_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.rightIx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.rootPoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.root_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.root_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.roots_by_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.rotate_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.scale_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_apex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_extend_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_incr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_reindex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_smul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.score_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.sectionSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_convex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_exposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_extreme": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_nontrivial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.section_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.shiftPoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.shrink_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.shrink_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.simple_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.singleton_forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.slope_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.snoc_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.sorted_improves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.split_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.square_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.squares": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.squares_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.squares_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.stage_herm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.stage_opt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.support_sdp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.supporting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.suppress_many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.suppression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.test_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.test_of_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.top_above_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.top_last_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.total_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.touches_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.trace_res": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.truncate_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.weighted_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.winner_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.winners_exposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.winners_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.zero_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift96.zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.deriv_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.diag_polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.fixed_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.flatMatrix": [
+      "Quot.sound"
+    ],
+    "Unbiased.raise_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raised": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raised_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.raised_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.rank_one_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.single_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unbiased.unit_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "LiftProof/Major.lean",
+      "sha256": "d075919a7988d26fd195c477bbc941b46cae9ebc32e801dd1ff9ce42c97c503e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "LiftProof/RowDet.lean",
+      "sha256": "865e8f8806e5db819310bbc7d98172fdae0c5ea97d24fa346ab564e2f92d659b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Major.lean"
+      ],
+      "path": "LiftProof/Frame.lean",
+      "sha256": "35b3bac6221942341f46f3b61970a96778c7ce40dd6d8ca7d10ffb9a69498c8d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Major.lean"
+      ],
+      "path": "LiftProof/Mix.lean",
+      "sha256": "0506e4b70ba202c48637ce67a9f0e35d5f02a11a42eabc6b124178de4d97b8dd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Frame.lean",
+        "LiftProof/Mix.lean"
+      ],
+      "path": "LiftProof/Diagonal.lean",
+      "sha256": "ecaf30b24b6cb669de372b45de4c48450b41373b3636846f0c200bd44d6b4150",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Diagonal.lean"
+      ],
+      "path": "LiftProof/Blocks.lean",
+      "sha256": "cdfedcfbc5068577cd1a12b8c40506b4820c23b1f7850158a5dcc0350a817dbb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Blocks.lean",
+        "LiftProof/RowDet.lean"
+      ],
+      "path": "LiftProof/Stage.lean",
+      "sha256": "0396a43b736cb6a266ebb88594f254c1fb60d2ffbcc1de90081b31aff1c30d39",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Stage.lean"
+      ],
+      "path": "LiftProof/Chain.lean",
+      "sha256": "bd6a2c9a8879351cdbef199d7c18b15ec67915e765333b99fbad713ba2a40318",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Chain.lean"
+      ],
+      "path": "LiftProof/Compact.lean",
+      "sha256": "a4025fae819cd4fb13dd6ca2f23cc5c6923aa9ad8c19bfaf6c7ebe11448b2f13",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Chain.lean"
+      ],
+      "path": "LiftProof/Roots.lean",
+      "sha256": "aa3ca53d26035641b3849125bac3c4ef6d06a7661a50ce4c6ec92d1c424b4d7b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Compact.lean"
+      ],
+      "path": "LiftProof/Closed.lean",
+      "sha256": "5bb661165fc0a7366c081a4600dd08fbcf88adf990a0d151315a513eb79a3bba",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Compact.lean"
+      ],
+      "path": "LiftProof/ConvexChain.lean",
+      "sha256": "97da282e725439541da021de7176c12e3a210f692b9cdf413428255af53dd19a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Roots.lean"
+      ],
+      "path": "LiftProof/Critical.lean",
+      "sha256": "924a49caff8180e3007808f4f8001eae7c04ed04d3f7df158fb8e00de77e10d0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Roots.lean"
+      ],
+      "path": "LiftProof/Form.lean",
+      "sha256": "1159a4b4fe9f16c2845c4c7975ca8973308b175afaa30da902abb9180a0ef1f3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/ConvexChain.lean"
+      ],
+      "path": "LiftProof/Domination.lean",
+      "sha256": "7617344d2780b2f73859a4ce946f692b274a21ce5400f432b18e5335c2ca005d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Closed.lean",
+        "LiftProof/ConvexChain.lean",
+        "LiftProof/Roots.lean"
+      ],
+      "path": "LiftProof/Exact.lean",
+      "sha256": "e5180078989e05a91e9ec89e024350df6d1a140df270fa602505f5991f9366d2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Critical.lean"
+      ],
+      "path": "LiftProof/Penalty.lean",
+      "sha256": "11b37eaf59515cbafb901bdc6c09f518b580a435aeed6db1f0ff5dbe91c01e84",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Exact.lean",
+        "LiftProof/Form.lean"
+      ],
+      "path": "LiftProof/LiftMain.lean",
+      "sha256": "14c713e51869b0fba9726c2baad2b62d84852ba60711fcbacef2621549d0f9a5",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Exact.lean",
+        "LiftProof/Penalty.lean"
+      ],
+      "path": "LiftProof/Suppression.lean",
+      "sha256": "f2c8e407e1defe924a69de1e06f4385163705d92f0a194e05162135f58d06a1d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Suppression.lean"
+      ],
+      "path": "LiftProof/Reindex.lean",
+      "sha256": "534ea5c9022d5232e18ec8bc05f85edb708b3bf6304884b7062c24eb08c92745",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Suppression.lean"
+      ],
+      "path": "LiftProof/ZeroTail.lean",
+      "sha256": "fd4ed24ce989195e3fe42df66210ab737009bb8b30c63bc2ac37d064fe0a1c9f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Reindex.lean",
+        "LiftProof/ZeroTail.lean"
+      ],
+      "path": "LiftProof/Sections.lean",
+      "sha256": "9404ebbd1211194138cfaa4d1a66eea80ef779c95a6864687138152455782697",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Form.lean",
+        "LiftProof/Sections.lean"
+      ],
+      "path": "LiftProof/Bounds.lean",
+      "sha256": "6177521f0801957176992a910d3b51a382d8a211ee26ff86aa155bd5de471559",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Bounds.lean"
+      ],
+      "path": "LiftProof/Slope.lean",
+      "sha256": "60fb12a3716078a5dcf2855190f2334bfe5439630842e69488f6a13ce30536d1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Slope.lean"
+      ],
+      "path": "LiftProof/WeightedRoot.lean",
+      "sha256": "89711a07f151c1ba5d43d7361350a2d2f5c0fd92a731ec2e386fbbc11896a1e8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/WeightedRoot.lean"
+      ],
+      "path": "LiftProof/Exposure.lean",
+      "sha256": "a8d77306bce32fcd3761f72ae308606bf8676e51f825a4e51dd0510f282aec5f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/WeightedRoot.lean"
+      ],
+      "path": "LiftProof/Singular.lean",
+      "sha256": "95b43749a223aa1fbe6022d8b5d0291e10b3d15fb3329e3161dfdb5d46169cde",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Exposure.lean"
+      ],
+      "path": "LiftProof/Ball.lean",
+      "sha256": "e812dffea69ab03632579236fbc01c8d9cd7b08a6457c91674c56a3f8f2bbf92",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Exposure.lean"
+      ],
+      "path": "LiftProof/Breadth.lean",
+      "sha256": "45df839c419fb12c7b3fd404207cfd1d50d48d5e77ce38554cde99604a8b96b1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Exposure.lean",
+        "LiftProof/Singular.lean"
+      ],
+      "path": "LiftProof/Maxima.lean",
+      "sha256": "9080d8ed1b5816e595361ed98fe4d5365012860201437421b53c699a1f32a086",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Ball.lean"
+      ],
+      "path": "LiftProof/Arrow.lean",
+      "sha256": "5683f6e1f519a959fbb2e5a0805a9da72212a9f9e3aba5cf5ff5e2412b5fa6a2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Breadth.lean"
+      ],
+      "path": "LiftProof/Dimension.lean",
+      "sha256": "96b568017f9db4ff5ef7b862dfb1bc4e8ea06c3eeab2e68862f1a6b81de116a7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Domination.lean",
+        "LiftProof/Maxima.lean"
+      ],
+      "path": "LiftProof/KernelTrace.lean",
+      "sha256": "138e05a1a75bd11aa3c1149c0cc2f48693e7f4e3e4d7eb7b29544b0bf5614f10",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Dimension.lean",
+        "LiftProof/Maxima.lean"
+      ],
+      "path": "LiftProof/Interior.lean",
+      "sha256": "78af253e947df414c90c53bfb716b76126bc4222031beb9eddac2d1767f32ac3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Interior.lean"
+      ],
+      "path": "LiftProof/ExtremePoints.lean",
+      "sha256": "4d018ef4e05277f7ceabc2b7b781abc3ea864c4f3563f3ea46321ee0e1c0a179",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Interior.lean"
+      ],
+      "path": "LiftProof/Faces.lean",
+      "sha256": "7adcf9002e6ed24bb570eaac4176f7ee861e64e567d0a81423b6f2eb2c193248",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Arrow.lean",
+        "LiftProof/ExtremePoints.lean",
+        "LiftProof/KernelTrace.lean"
+      ],
+      "path": "LiftProof/Spectra.lean",
+      "sha256": "0a1593e0ddbbb82d62edfd59b8378747b9c995050b52fbe9df95c7ab48d624f4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/ExtremePoints.lean",
+        "LiftProof/Faces.lean"
+      ],
+      "path": "LiftProof/FaceDimension.lean",
+      "sha256": "9fc602ac1334f0cd83798bf00ed2fb811e2c89ecb7825e6830f1a369e6db493e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/FaceDimension.lean",
+        "LiftProof/LiftMain.lean",
+        "LiftProof/Spectra.lean"
+      ],
+      "path": "LiftProof/Geometry.lean",
+      "sha256": "deda5a0dc6e909bcc87038766164fed110b5dfd0a029c958f1779cd97384f647",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "LiftProof/Geometry.lean"
+      ],
+      "path": "LiftProof.lean",
+      "sha256": "3ba6301976260fbcba4d6efa74ba6b5b5cddd204cba6c2f5741905c1562a8a08",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "2.0",
+  "previousCommit": "9133ff24fff0383f2fb535ce5e1822e47d0b1c93",
+  "priorAxiomCount": 327,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 40,
+  "warningCount": 0
+}

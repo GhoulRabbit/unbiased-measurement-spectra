@@ -46,7 +46,7 @@ def arrow (v : Vec k) : Mat (k+1) := 1 + off v
 theorem arrow_herm (v : Vec k) : (arrow v).IsHermitian := by
   unfold IsHermitian
   ext i j
-  simp only [arrow,conjTranspose_add,conjTranspose_one,Matrix.add_apply,conjTranspose_apply,
+  simp only [arrow,Matrix.add_apply,conjTranspose_apply,
     star_trivial,off,Matrix.of_apply]
   rw [add_comm (if j = _ then _ else _)]
   simp [Matrix.one_apply,eq_comm]
@@ -77,11 +77,11 @@ theorem arrow_eval (v : Vec k) (x : Vec (k+1)) :
 theorem arrow_psd (v : Vec k) : (arrow v).PosSemidef ↔ squares v ≤ 1 := by
   constructor
   · intro h
-    have H := h.2 (extend (-v) 1)
+    have H := h.dotProduct_mulVec_nonneg (extend (-v) 1)
     rw [arrow_eval,drop_extend,extend_last,one_smul,neg_add_cancel] at H
     simpa [squares] using H
   · intro h
-    refine ⟨arrow_herm v,fun x => ?_⟩
+    refine Matrix.posSemidef_iff_dotProduct_mulVec.mpr ⟨arrow_herm v,fun x => ?_⟩
     rw [arrow_eval]
     exact add_nonneg (squares_pos _) (mul_nonneg (sq_nonneg _) (sub_nonneg.mpr h))
 
@@ -97,6 +97,7 @@ theorem direct_two (k : ℕ) : DirectSpectra (K 2 k) := by
     rw [hr,map_add,map_smul,add_assoc]
   refine ⟨k+1,arrow c,L,fun x => by rw [he]; exact arrow_herm _,?_⟩
   ext u
-  rw [Set.mem_setOf_eq,he,arrow_psd,body_ball]
+  change u ∈ K 2 k ↔ (arrow c + L u).PosSemidef
+  rw [he,arrow_psd,body_ball]
 
 end Lift96

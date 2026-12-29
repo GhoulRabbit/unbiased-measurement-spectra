@@ -43,7 +43,7 @@ theorem critical_lower (hy : IsGreatest (RootSet n (ratio n • w)) y)
     by_contra! hx'
     have hinc := increasing_tail (Q := rootPoly (n+1) w) (a := y)
       (fun _ ht => critical_pos hy ht)
-    have hq := hp.trans_le (hinc (Set.left_mem_Ici) hx' hx')
+    have hq := hp.trans_le (hinc (Set.mem_Ici.mpr le_rfl) hx' hx')
     exact (ne_of_gt hq) hx.1
   exact (ne_of_gt (derivative_above hx hxy)) hd
 

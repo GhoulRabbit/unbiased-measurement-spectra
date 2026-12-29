@@ -70,7 +70,7 @@ theorem N_insert (P : I → R) (q : ℝ) (x : I) (S : Finset I) (hx : x ∉ S) :
   change V S = _
   apply conv_unique
   intro T ht
-  have hy := not_mem_mono ht hx
+  have hy := notMem_mono ht hx
   have one (y : I) (h : y ∈ T) :
       P y * N P q ((insert x T).erase y) + P y * H P q (T.erase y) =
       P y * V (T.erase y) := by
@@ -78,7 +78,7 @@ theorem N_insert (P : I → R) (q : ℝ) (x : I) (S : Finset I) (hx : x ∉ S) :
     exact (mul_add _ _ _).symm
   dsimp only [V]
   rw [N_step P q (insert x T),H_step P q T,sum_insert hy,erase_insert hy,
-    card_insert_of_not_mem hy,e,neg_smul]
+    card_insert_of_notMem hy,e,neg_smul]
   rw [← sum_congr rfl one]
   rw [sum_add_distrib]
   abel

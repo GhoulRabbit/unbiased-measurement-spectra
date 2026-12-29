@@ -36,7 +36,6 @@ theorem unique_expect (h : M.Algebraic) (hk : 2 ≤ Fintype.card I)
       rw [star_mul,v,z] at e
       exact e
     have e := congrArg (fun X => (normalized D).tr (X * V)) hc
-    dsimp only at e
     rw [mul_assoc _ (M.top w a) V,hv,mul_assoc,(normalized D).cyclic,
       mul_assoc,right,smul_mul_assoc,hv,map_smul,smul_eq_mul,d.mass,mul_one] at e
     exact e

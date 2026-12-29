@@ -55,8 +55,8 @@ theorem direct_exposed {S : Set (Vec k)} (hS : DirectSpectra S)
     have hv' := hm x hA
     have hle : g (A + L v) ≤ 0 := by rw [he]; linarith
     obtain ⟨r,hp,hd⟩ := dominate_kernel hA hv hr hle
-    exact Set.mem_singleton_iff.mpr
-      (hx.2 hv (direct_chord hA hp hd) (backtrack (inv_pos.mpr hp) x v)).1
+    exact Set.mem_singleton_iff.mpr <|
+      hx.2 hv (direct_chord hA hp hd) (backtrack (inv_pos.mpr hp) x v)
 
 theorem direct_iff_two (hn : 2 ≤ n) (hk : 2 ≤ k) : DirectSpectra (K n k) ↔ n = 2 := by
   constructor

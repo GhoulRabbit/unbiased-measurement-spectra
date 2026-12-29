@@ -67,7 +67,7 @@ theorem pin_as_sum [DecidableEq L] (x : I) (b : L) (F : Labels I L → R) :
     rw [sum_eq_single b]
     · simp [pin_apply,G]
     · intro c _ hn
-      simp only [pin_apply,G,update_self,if_neg hn,mean_const]
+      simp only [pin_apply,G,update_self,ite_eq_right hn,mean_const]
     · simp
   rw [← hex,sum_pin,mean_apply,sum_filter]
 

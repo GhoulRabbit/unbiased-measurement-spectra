@@ -58,7 +58,6 @@ theorem shrink_step (n m : ℕ) [NeZero n] :
   have hp : 0 < (n:ℝ) := Nat.cast_pos.mpr (NeZero.pos _)
   rw [Nat.cast_add]
   field_simp
-  ring
 
 theorem suppress_many (n m : ℕ) [NeZero n] (u : Vec k) :
     Body (n+m) (pad m (shrink n m • u)) ↔ Body n u := by
@@ -68,7 +67,7 @@ theorem suppress_many (n m : ℕ) [NeZero n] (u : Vec k) :
     rw [e,one_smul]
     rfl
   | succ m ih =>
-    haveI : NeZero (n+m) := ⟨by have := NeZero.pos n; omega⟩
+    have : NeZero (n+m) := ⟨by have := NeZero.pos n; omega⟩
     rw [pad,shrink_step,mul_smul,pad_smul _ _ (ratio _)]
     exact (suppression (n+m) _).trans ih
 
@@ -119,7 +118,7 @@ theorem empty_tail (n m : ℕ) (hn : 0 < n) (hm : n ≤ m) (u : Vec k) :
       · subst n
         have hh := (body_one _).mp h (Fin.last (k+m))
         exact zero_ne_one ((extend_last (pad m u) 0).symm.trans hh)
-      · haveI : NeZero n := ⟨hz⟩
+      · have : NeZero n := ⟨hz⟩
         obtain ⟨v,hv,he⟩ := (one_section n _).mp h
         have eq : pad m ((ratio n)⁻¹ • u) = v := by
           rw [pad_smul,he,inv_smul_smul₀ (ratio_pos n).ne']

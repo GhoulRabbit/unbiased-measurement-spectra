@@ -64,7 +64,7 @@ theorem isolate_top (h : A.IsHermitian) {z : ℝ} (hz : Largest A.charpoly z)
     have ht := isolate_preserves he t out
     intro hz0
     rw [hz0,zero_mul] at ht
-    exact col_nonzero (unitary.coe_star_mul_self h.eigenvectorUnitary) i ht.symm
+    exact col_nonzero (Unitary.coe_star_mul_self h.eigenvectorUnitary) i ht.symm
 
 theorem TopProjection.unique {z : ℝ} {Z T : Mat D} (h : TopProjection A z Z)
     (g : TopProjection A z T) : Z = T := by

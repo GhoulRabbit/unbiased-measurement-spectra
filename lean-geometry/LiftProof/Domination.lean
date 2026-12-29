@@ -8,9 +8,10 @@ variable {d : ℕ} {B : Mat d} {x : Vec d}
 theorem square_sum (f : Vec d) : (∑ j, f j)^2 ≤ (d:ℝ) * ∑ j, f j ^ 2 := by
   simpa using sum_mul_sq_le_sq_mul_sq univ (fun _ => (1:ℝ)) f
 
+open scoped MatrixOrder Matrix.Norms.Operator in
 theorem quadratic_bound (hB : B.PosSemidef) (v : Vec d) :
     v ⬝ᵥ (B *ᵥ v) ≤ ∑ j, (d:ℝ) * B j j * (v j)^2 := by
-  obtain ⟨M,hm⟩ := Matrix.posSemidef_iff_eq_transpose_mul_self.mp hB
+  obtain ⟨M,hm⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hB.nonneg
   have e : B = Mᵀ * M := by
     simpa only [star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial] using hm
   rw [e,← mulVec_mulVec,dotProduct_mulVec,vecMul_transpose]
@@ -36,10 +37,10 @@ theorem dominate_diagonal (hx : ∀ i, 0 ≤ x i) (hB : B.PosSemidef)
     · apply (div_le_iff₀ h).mp
       exact (single_le_sum (f:=f) (fun j _ => hf j) (mem_univ i)).trans
         (le_add_of_nonneg_right zero_le_one)
-  refine ⟨r,hr,?_,fun v => ?_⟩
+  refine ⟨r,hr,Matrix.posSemidef_iff_dotProduct_mulVec.mpr ⟨?_,fun v => ?_⟩⟩
   · rw [IsHermitian,conjTranspose_sub,conjTranspose_smul,star_trivial,
       hB.1.eq,conjTranspose_eq_transpose_of_trivial,diagonal_transpose]
-  · rw [star_trivial,sub_mulVec,dotProduct_sub,sub_nonneg,Matrix.smul_mulVec_assoc,
+  · rw [star_trivial,sub_mulVec,dotProduct_sub,sub_nonneg,Matrix.smul_mulVec,
       dotProduct_smul,smul_eq_mul]
     apply (quadratic_bound hB v).trans
     simp only [dotProduct,mulVec_diagonal,mul_sum]

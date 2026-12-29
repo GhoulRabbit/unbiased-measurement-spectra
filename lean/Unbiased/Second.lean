@@ -43,7 +43,7 @@ theorem exact_deficit (J : Finset I) :
   induction J using Finset.induction_on with
   | empty => simp [sumAt,Model.start]
   | @insert x J hx ih =>
-    rw [card_insert_of_not_mem hx,model_second,M.second J x hx,sum_insert hx,← ih]
+    rw [card_insert_of_notMem hx,model_second,M.second J x hx,sum_insert hx,← ih]
     ring
 
 def Moment (m : ℕ) : Prop :=

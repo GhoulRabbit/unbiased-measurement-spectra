@@ -23,7 +23,6 @@ theorem derivative_root (n : ℕ) [NeZero n] (w : Vec k) :
     have e : (ratio n • w) (Fin.last k) / (n:ℝ) = w (Fin.last k) / ↑(n+1) := by
       rw [Pi.smul_apply,smul_eq_mul,ratio,Nat.cast_succ]
       field_simp
-      ring
     have h : drop (ratio n • w) = ratio n • drop w := rfl
     rw [rootPoly,derivative_sub,derivative_C_mul,ih,derivative_C_mul,
       rootPoly,h,e,mul_sub,mul_left_comm (C (w (Fin.last k) / ↑(n+1)))]
@@ -46,7 +45,7 @@ theorem derivative_above [NeZero n] {w : Vec k} {a t : ℝ}
     (ha : IsGreatest (RootSet n w) a) (ht : a < t) :
     0 < (derivative (rootPoly n w)).eval t := by
   obtain ⟨x,r⟩ := has_rec (0 : Vec n) w
-  rw [r.char_eq,deriv_diagonal,eval_finset_sum]
+  rw [r.char_eq,deriv_diagonal,eval_finsetSum]
   refine sum_pos ?_ univ_nonempty
   intro i _
   rw [eval_prod]
@@ -60,7 +59,7 @@ theorem monotone_above {w : Vec k} {a : ℝ}
   obtain ⟨x,r⟩ := has_rec (0 : Vec n) w
   intro t ht s _ h
   simp only [r.char_eq,diag_polynomial,eval_prod,eval_sub,eval_X,eval_C]
-  refine prod_le_prod ?_ fun i _ => sub_le_sub_right h (x i)
+  refine prod_le_prod₀ ?_ fun i _ => sub_le_sub_right h (x i)
   intro i _
   exact sub_nonneg.mpr ((ha.2 (show x i ∈ RootSet n w from
     (roots_by_index r _).mpr ⟨i,rfl⟩)).trans ht)
